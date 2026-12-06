@@ -1,0 +1,6 @@
+- id: fast-sqlformat
+  name: fast-sqlformat
+  entry: fast-sqlformat
+  language: python
+  types: [sql]
+  args: [--in-place, --reindent]

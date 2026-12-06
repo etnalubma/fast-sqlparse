@@ -1,0 +1,109 @@
+title = "fast-sqlparse secret scanning"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+  [[rules.allowlists]]
+  description = "Historical benchmark token-output SHA-256 digests, including staged merges"
+  condition = "AND"
+  paths = [
+    '''^benchmarks/issue-17-(scaling-memory|upstream-pathology)\.json$''',
+    '''^benchmarks/issue-20/scaling-memory\.json$''',
+    '''^benchmarks/issue-21/(scaling-memory-0\.6\.1|upstream-pathology-0\.6\.1)\.json$''',
+    '''^benchmarks/issue-29/(scaling-memory|upstream-pathology-release)\.json$''',
+  ]
+  regexTarget = "line"
+  regexes = ['''^\s*"(native_|reference_)?token_sha256":\s*"[0-9a-f]{64}"\s*,?\s*$''']
+
+  [[rules.allowlists]]
+  description = "Historical formatting benchmark reference-file SHA-256 digests, including staged merges"
+  condition = "AND"
+  paths = ['''^benchmarks/issue-52-formatting(-single-statement)?-linux\.json$''']
+  regexTarget = "line"
+  regexes = [
+    '''^\s*"filters/tokens\.py":\s*"099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9"\s*,?\s*$''',
+    '''^\s*"tokens\.py":\s*"83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a"\s*,?\s*$''',
+  ]
+
+  [[rules.allowlists]]
+  description = "Retained S8 formatting source-file SHA-256 digests, including staged merges"
+  condition = "AND"
+  paths = ['''^benchmarks/issue-69-s8-formatting-rss-20261109\.json$''']
+  regexTarget = "line"
+  regexes = [
+    '''^\s*"filters/tokens\.py":\s*"57f03e0a745c4a5233c92c2598cf10675dfa28d0a11ee9d71bb33ff216c1475d"\s*,?\s*$''',
+    '''^\s*"filters/tokens\.py":\s*"099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9"\s*,?\s*$''',
+    '''^\s*"tokens\.py":\s*"83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a"\s*,?\s*$''',
+  ]
+
+  [[rules.allowlists]]
+  description = "Issue 77 benchmark source-file SHA-256 digests"
+  condition = "AND"
+  paths = ['''^benchmarks/issue-77-owned-(profile-20261113|bridge-20261113|bridge-repeat-20261113|bridge-rerun-20261114)\.json$''']
+  regexTarget = "line"
+  regexes = [
+    '''^\s*"python/fast_sqlparse/filters/tokens\.py":\s*"57f03e0a745c4a5233c92c2598cf10675dfa28d0a11ee9d71bb33ff216c1475d"\s*,?\s*$''',
+    '''^\s*"python/fast_sqlparse/tokens\.py":\s*"83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a"\s*,?\s*$''',
+  ]
+
+  [[rules.allowlists]]
+  description = "M3-B formatting report source-file SHA-256 fingerprints"
+  condition = "AND"
+  paths = ['''^benchmarks/m3-b-formatting-.*\.json$''']
+  regexTarget = "line"
+  regexes = [
+    '''^\s*"filters/tokens\.py":\s*"(57f03e0a745c4a5233c92c2598cf10675dfa28d0a11ee9d71bb33ff216c1475d|099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9)"\s*,?\s*$''',
+    '''^\s*"tokens\.py":\s*"83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a"\s*,?\s*$''',
+  ]
+
+  [[rules.allowlists]]
+  description = "M3-C grouping benchmark source-file SHA-256 fingerprints"
+  condition = "AND"
+  paths = ['''^benchmarks/m3-c-.*\.json$''']
+  regexTarget = "line"
+  regexes = [
+    '''^\s*"filters/tokens\.py":\s*"57f03e0a745c4a5233c92c2598cf10675dfa28d0a11ee9d71bb33ff216c1475d"\s*,?\s*$''',
+    '''^\s*"tokens\.py":\s*"83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a"\s*,?\s*$''',
+  ]
+
+  [[rules.allowlists]]
+  description = "M3-A token-delivery report source-file SHA-256 fingerprints"
+  condition = "AND"
+  paths = ['''^benchmarks/m3-a-token-delivery-run[1-8]-20261117\.json$''']
+  regexTarget = "line"
+  regexes = [
+    '''^\s*"python/fast_sqlparse/filters/tokens\.py":\s*"57f03e0a745c4a5233c92c2598cf10675dfa28d0a11ee9d71bb33ff216c1475d"\s*,?\s*$''',
+    '''^\s*"python/fast_sqlparse/tokens\.py":\s*"83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a"\s*,?\s*$''',
+  ]
+
+  [[rules.allowlists]]
+  description = "M3-D acceptance report source-file SHA-256 fingerprints"
+  condition = "AND"
+  paths = ['''^benchmarks/m3-d-(owned-acceptance|parsing-memory)-20261117\.json$''']
+  regexTarget = "line"
+  regexes = [
+    '''^\s*"filters/tokens\.py":\s*"(57f03e0a745c4a5233c92c2598cf10675dfa28d0a11ee9d71bb33ff216c1475d|099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9)"\s*,?\s*$''',
+    '''^\s*"tokens\.py":\s*"83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a"\s*,?\s*$''',
+  ]
+
+  [[rules.allowlists]]
+  description = "Retained M3 installed, follow-through and controlled evidence source-file SHA-256 fingerprints"
+  condition = "AND"
+  paths = [
+    '''^benchmarks/m3-a-installed-20261117(-final)?/.*\.json$''',
+    '''^benchmarks/m3-followthrough-20261117/.*\.json$''',
+    '''^benchmarks/m3-controlled-20261118/.*\.json$''',
+  ]
+  regexTarget = "line"
+  regexes = [
+    '''^\s*"(python/fast_sqlparse/)?filters/tokens\.py":\s*"57f03e0a745c4a5233c92c2598cf10675dfa28d0a11ee9d71bb33ff216c1475d"\s*,?\s*$''',
+    '''^\s*"filters/tokens\.py":\s*"099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9"\s*,?\s*$''',
+    '''^\s*"(python/fast_sqlparse/)?tokens\.py":\s*"83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a"\s*,?\s*$''',
+    '''^\s*"benchmarks/successor-reference-0\.6\.1/adapted/tests/test_tokenize\.py":\s*"d4a04a3287fd37fb4c4333d6f30a0bd20bc57fc7f2cad966aeea79deb91b0bde"\s*,?\s*$''',
+    '''^\s*"tests/test_m3a_token_delivery\.py":\s*"6a245570a988204c2696c782990c27e243594370b3fcdf85b3d3b16eb5f23f10"\s*,?\s*$''',
+    '''^\s*"(source/|final-source/|(format-v2-run[12]|kernel-run[12])/source/)python/fast_sqlparse/filters/tokens\.py\.txt":\s*"57f03e0a745c4a5233c92c2598cf10675dfa28d0a11ee9d71bb33ff216c1475d"\s*,?\s*$''',
+    '''^\s*"(source/|final-source/|(format-v2-run[12]|kernel-run[12])/source/)python/fast_sqlparse/tokens\.py\.txt":\s*"83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a"\s*,?\s*$''',
+  ]

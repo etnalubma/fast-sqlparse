@@ -1,0 +1,3069 @@
+dispatch-profile
+================
+
+Number of benchmarks: 75
+Total duration: 5 min 31.7 sec
+Start date: 2026-11-03 15:44:00
+End date: 2026-11-03 16:23:51
+
+python_dispatch_configuration_snapshot
+--------------------------------------
+
+Total duration: 4.1 sec
+Start date: 2026-11-03 15:44:00
+End date: 2026-11-03 15:44:30
+Raw value minimum: 86.2 ms
+Raw value maximum: 121 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 4096
+Total number of values: 30
+
+Minimum:         21.0 us
+Median +- MAD:   22.3 us +- 0.4 us
+Mean +- std dev: 22.9 us +- 1.8 us
+Maximum:         29.6 us
+
+  0th percentile: 21.0 us (-8% of the mean) -- minimum
+  5th percentile: 21.2 us (-7% of the mean)
+ 25th percentile: 22.0 us (-4% of the mean) -- Q1
+ 50th percentile: 22.3 us (-2% of the mean) -- median
+ 75th percentile: 22.9 us (+0% of the mean) -- Q3
+ 95th percentile: 26.0 us (+14% of the mean)
+100th percentile: 29.6 us (+30% of the mean) -- maximum
+
+Number of outlier (out of 20.5 us..24.4 us): 5
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+python_dispatch_configuration_sorted_baseline
+---------------------------------------------
+
+Total duration: 4.2 sec
+Start date: 2026-11-03 15:44:33
+End date: 2026-11-03 15:45:02
+Raw value minimum: 90.2 ms
+Raw value maximum: 110 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1024
+Total number of values: 30
+
+Minimum:         88.1 us
+Median +- MAD:   90.1 us +- 0.5 us
+Mean +- std dev: 91.3 us +- 4.0 us
+Maximum:         107 us
+
+  0th percentile: 88.1 us (-4% of the mean) -- minimum
+  5th percentile: 88.5 us (-3% of the mean)
+ 25th percentile: 89.5 us (-2% of the mean) -- Q1
+ 50th percentile: 90.1 us (-1% of the mean) -- median
+ 75th percentile: 90.5 us (-1% of the mean) -- Q3
+ 95th percentile: 98.2 us (+8% of the mean)
+100th percentile: 107 us (+17% of the mean) -- maximum
+
+Number of outlier (out of 88.0 us..92.0 us): 5
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+python_dispatch_surrogate_scan_simple_1000
+------------------------------------------
+
+Total duration: 3.9 sec
+Start date: 2026-11-03 15:45:06
+End date: 2026-11-03 15:45:37
+Raw value minimum: 81.5 ms
+Raw value maximum: 137 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 32
+Total number of values: 30
+
+Minimum:         2.55 ms
+Median +- MAD:   2.72 ms +- 0.15 ms
+Mean +- std dev: 2.79 ms +- 0.32 ms
+Maximum:         4.28 ms
+
+  0th percentile: 2.55 ms (-9% of the mean) -- minimum
+  5th percentile: 2.55 ms (-9% of the mean)
+ 25th percentile: 2.63 ms (-6% of the mean) -- Q1
+ 50th percentile: 2.72 ms (-3% of the mean) -- median
+ 75th percentile: 2.89 ms (+4% of the mean) -- Q3
+ 95th percentile: 3.06 ms (+9% of the mean)
+100th percentile: 4.28 ms (+53% of the mean) -- maximum
+
+Number of outlier (out of 2.23 ms..3.29 ms): 1
+
+WARNING: the benchmark result may be unstable
+* the standard deviation (320 us) is 11% of the mean (2.79 ms)
+* the maximum (4.28 ms) is 53% greater than the mean (2.79 ms)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+public_simple_1000
+------------------
+
+Total duration: 3.3 sec
+Start date: 2026-11-03 15:45:40
+End date: 2026-11-03 15:46:09
+Raw value minimum: 70.5 ms
+Raw value maximum: 78.9 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 16
+Total number of values: 30
+
+Minimum:         4.41 ms
+Median +- MAD:   4.57 ms +- 0.12 ms
+Mean +- std dev: 4.57 ms +- 0.14 ms
+Maximum:         4.93 ms
+
+  0th percentile: 4.41 ms (-3% of the mean) -- minimum
+  5th percentile: 4.41 ms (-3% of the mean)
+ 25th percentile: 4.44 ms (-3% of the mean) -- Q1
+ 50th percentile: 4.57 ms (+0% of the mean) -- median
+ 75th percentile: 4.66 ms (+2% of the mean) -- Q3
+ 95th percentile: 4.78 ms (+5% of the mean)
+100th percentile: 4.93 ms (+8% of the mean) -- maximum
+
+Number of outlier (out of 4.11 ms..4.99 ms): 0
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+sorted_baseline_simple_1000
+---------------------------
+
+Total duration: 2.8 sec
+Start date: 2026-11-03 15:46:13
+End date: 2026-11-03 15:46:41
+Raw value minimum: 56.7 ms
+Raw value maximum: 78.8 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 8
+Total number of values: 30
+
+Minimum:         7.09 ms
+Median +- MAD:   7.46 ms +- 0.20 ms
+Mean +- std dev: 7.62 ms +- 0.66 ms
+Maximum:         9.86 ms
+
+  0th percentile: 7.09 ms (-7% of the mean) -- minimum
+  5th percentile: 7.12 ms (-7% of the mean)
+ 25th percentile: 7.21 ms (-5% of the mean) -- Q1
+ 50th percentile: 7.46 ms (-2% of the mean) -- median
+ 75th percentile: 7.56 ms (-1% of the mean) -- Q3
+ 95th percentile: 9.01 ms (+18% of the mean)
+100th percentile: 9.86 ms (+29% of the mean) -- maximum
+
+Number of outlier (out of 6.69 ms..8.08 ms): 5
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+surrogate_scan_baseline_simple_1000
+-----------------------------------
+
+Total duration: 2.6 sec
+Start date: 2026-11-03 15:46:45
+End date: 2026-11-03 15:47:13
+Raw value minimum: 54.6 ms
+Raw value maximum: 73.2 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 8
+Total number of values: 30
+
+Minimum:         6.83 ms
+Median +- MAD:   7.40 ms +- 0.21 ms
+Mean +- std dev: 7.46 ms +- 0.46 ms
+Maximum:         9.15 ms
+
+  0th percentile: 6.83 ms (-9% of the mean) -- minimum
+  5th percentile: 6.86 ms (-8% of the mean)
+ 25th percentile: 7.21 ms (-3% of the mean) -- Q1
+ 50th percentile: 7.40 ms (-1% of the mean) -- median
+ 75th percentile: 7.62 ms (+2% of the mean) -- Q3
+ 95th percentile: 8.06 ms (+8% of the mean)
+100th percentile: 9.15 ms (+23% of the mean) -- maximum
+
+Number of outlier (out of 6.60 ms..8.22 ms): 1
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+native_binding_simple_1000
+--------------------------
+
+Total duration: 3.1 sec
+Start date: 2026-11-03 15:47:16
+End date: 2026-11-03 15:47:44
+Raw value minimum: 66.5 ms
+Raw value maximum: 88.9 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 16
+Total number of values: 30
+
+Minimum:         4.15 ms
+Median +- MAD:   4.33 ms +- 0.06 ms
+Mean +- std dev: 4.42 ms +- 0.31 ms
+Maximum:         5.56 ms
+
+  0th percentile: 4.15 ms (-6% of the mean) -- minimum
+  5th percentile: 4.17 ms (-6% of the mean)
+ 25th percentile: 4.29 ms (-3% of the mean) -- Q1
+ 50th percentile: 4.33 ms (-2% of the mean) -- median
+ 75th percentile: 4.40 ms (-0% of the mean) -- Q3
+ 95th percentile: 5.10 ms (+16% of the mean)
+100th percentile: 5.56 ms (+26% of the mean) -- maximum
+
+Number of outlier (out of 4.11 ms..4.58 ms): 4
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+public_simple_10000
+-------------------
+
+Total duration: 4.0 sec
+Start date: 2026-11-03 15:47:47
+End date: 2026-11-03 15:48:15
+Raw value minimum: 85.2 ms
+Raw value maximum: 93.8 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2
+Total number of values: 30
+
+Minimum:         42.6 ms
+Median +- MAD:   44.3 ms +- 0.3 ms
+Mean +- std dev: 44.3 ms +- 0.7 ms
+Maximum:         46.9 ms
+
+  0th percentile: 42.6 ms (-4% of the mean) -- minimum
+  5th percentile: 43.4 ms (-2% of the mean)
+ 25th percentile: 43.9 ms (-1% of the mean) -- Q1
+ 50th percentile: 44.3 ms (+0% of the mean) -- median
+ 75th percentile: 44.6 ms (+1% of the mean) -- Q3
+ 95th percentile: 45.3 ms (+2% of the mean)
+100th percentile: 46.9 ms (+6% of the mean) -- maximum
+
+Number of outlier (out of 42.8 ms..45.7 ms): 2
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+sorted_baseline_simple_10000
+----------------------------
+
+Total duration: 3.0 sec
+Start date: 2026-11-03 15:48:18
+End date: 2026-11-03 15:48:44
+Raw value minimum: 67.7 ms
+Raw value maximum: 70.5 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         67.7 ms
+Median +- MAD:   69.4 ms +- 0.5 ms
+Mean +- std dev: 69.1 ms +- 0.7 ms
+Maximum:         70.5 ms
+
+  0th percentile: 67.7 ms (-2% of the mean) -- minimum
+  5th percentile: 67.8 ms (-2% of the mean)
+ 25th percentile: 68.8 ms (-0% of the mean) -- Q1
+ 50th percentile: 69.4 ms (+0% of the mean) -- median
+ 75th percentile: 69.6 ms (+1% of the mean) -- Q3
+ 95th percentile: 70.0 ms (+1% of the mean)
+100th percentile: 70.5 ms (+2% of the mean) -- maximum
+
+Number of outlier (out of 67.6 ms..70.8 ms): 0
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+surrogate_scan_baseline_simple_10000
+------------------------------------
+
+Total duration: 3.2 sec
+Start date: 2026-11-03 15:48:47
+End date: 2026-11-03 15:49:14
+Raw value minimum: 68.2 ms
+Raw value maximum: 127 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         68.2 ms
+Median +- MAD:   68.9 ms +- 0.5 ms
+Mean +- std dev: 76.1 ms +- 17.5 ms
+Maximum:         127 ms
+
+  0th percentile: 68.2 ms (-10% of the mean) -- minimum
+  5th percentile: 68.2 ms (-10% of the mean)
+ 25th percentile: 68.5 ms (-10% of the mean) -- Q1
+ 50th percentile: 68.9 ms (-9% of the mean) -- median
+ 75th percentile: 69.4 ms (-9% of the mean) -- Q3
+ 95th percentile: 120 ms (+58% of the mean)
+100th percentile: 127 ms (+67% of the mean) -- maximum
+
+Number of outlier (out of 67.2 ms..70.8 ms): 5
+
+WARNING: the benchmark result may be unstable
+* the standard deviation (17.5 ms) is 23% of the mean (76.1 ms)
+* the maximum (127 ms) is 67% greater than the mean (76.1 ms)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+native_binding_simple_10000
+---------------------------
+
+Total duration: 4.0 sec
+Start date: 2026-11-03 15:49:17
+End date: 2026-11-03 15:49:45
+Raw value minimum: 87.2 ms
+Raw value maximum: 129 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2
+Total number of values: 30
+
+Minimum:         43.6 ms
+Median +- MAD:   44.9 ms +- 0.2 ms
+Mean +- std dev: 46.8 ms +- 5.1 ms
+Maximum:         64.7 ms
+
+  0th percentile: 43.6 ms (-7% of the mean) -- minimum
+  5th percentile: 43.6 ms (-7% of the mean)
+ 25th percentile: 44.8 ms (-4% of the mean) -- Q1
+ 50th percentile: 44.9 ms (-4% of the mean) -- median
+ 75th percentile: 45.2 ms (-3% of the mean) -- Q3
+ 95th percentile: 58.1 ms (+24% of the mean)
+100th percentile: 64.7 ms (+38% of the mean) -- maximum
+
+Number of outlier (out of 44.2 ms..45.7 ms): 9
+
+WARNING: the benchmark result may be unstable
+* the standard deviation (5.07 ms) is 11% of the mean (46.8 ms)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+public_join_1000
+----------------
+
+Total duration: 3.1 sec
+Start date: 2026-11-03 15:49:49
+End date: 2026-11-03 15:50:15
+Raw value minimum: 68.7 ms
+Raw value maximum: 78.8 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 8
+Total number of values: 30
+
+Minimum:         8.59 ms
+Median +- MAD:   8.74 ms +- 0.06 ms
+Mean +- std dev: 8.86 ms +- 0.31 ms
+Maximum:         9.85 ms
+
+  0th percentile: 8.59 ms (-3% of the mean) -- minimum
+  5th percentile: 8.65 ms (-2% of the mean)
+ 25th percentile: 8.69 ms (-2% of the mean) -- Q1
+ 50th percentile: 8.74 ms (-1% of the mean) -- median
+ 75th percentile: 8.92 ms (+1% of the mean) -- Q3
+ 95th percentile: 9.62 ms (+9% of the mean)
+100th percentile: 9.85 ms (+11% of the mean) -- maximum
+
+Number of outlier (out of 8.35 ms..9.27 ms): 3
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+sorted_baseline_join_1000
+-------------------------
+
+Total duration: 2.3 sec
+Start date: 2026-11-03 15:50:18
+End date: 2026-11-03 15:50:44
+Raw value minimum: 51.3 ms
+Raw value maximum: 53.6 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 4
+Total number of values: 30
+
+Minimum:         12.8 ms
+Median +- MAD:   13.0 ms +- 0.1 ms
+Mean +- std dev: 13.1 ms +- 0.2 ms
+Maximum:         13.4 ms
+
+  0th percentile: 12.8 ms (-2% of the mean) -- minimum
+  5th percentile: 12.9 ms (-2% of the mean)
+ 25th percentile: 12.9 ms (-1% of the mean) -- Q1
+ 50th percentile: 13.0 ms (-0% of the mean) -- median
+ 75th percentile: 13.2 ms (+1% of the mean) -- Q3
+ 95th percentile: 13.4 ms (+2% of the mean)
+100th percentile: 13.4 ms (+2% of the mean) -- maximum
+
+Number of outlier (out of 12.5 ms..13.6 ms): 0
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+surrogate_scan_baseline_join_1000
+---------------------------------
+
+Total duration: 2.3 sec
+Start date: 2026-11-03 15:50:47
+End date: 2026-11-03 15:51:13
+Raw value minimum: 51.0 ms
+Raw value maximum: 53.6 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 4
+Total number of values: 30
+
+Minimum:         12.8 ms
+Median +- MAD:   13.1 ms +- 0.1 ms
+Mean +- std dev: 13.1 ms +- 0.2 ms
+Maximum:         13.4 ms
+
+  0th percentile: 12.8 ms (-3% of the mean) -- minimum
+  5th percentile: 12.8 ms (-2% of the mean)
+ 25th percentile: 12.9 ms (-1% of the mean) -- Q1
+ 50th percentile: 13.1 ms (+0% of the mean) -- median
+ 75th percentile: 13.2 ms (+1% of the mean) -- Q3
+ 95th percentile: 13.3 ms (+2% of the mean)
+100th percentile: 13.4 ms (+2% of the mean) -- maximum
+
+Number of outlier (out of 12.5 ms..13.6 ms): 0
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+native_binding_join_1000
+------------------------
+
+Total duration: 3.3 sec
+Start date: 2026-11-03 15:51:17
+End date: 2026-11-03 15:51:43
+Raw value minimum: 68.3 ms
+Raw value maximum: 111 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 8
+Total number of values: 30
+
+Minimum:         8.53 ms
+Median +- MAD:   8.95 ms +- 0.06 ms
+Mean +- std dev: 9.48 ms +- 1.35 ms
+Maximum:         13.9 ms
+
+  0th percentile: 8.53 ms (-10% of the mean) -- minimum
+  5th percentile: 8.61 ms (-9% of the mean)
+ 25th percentile: 8.91 ms (-6% of the mean) -- Q1
+ 50th percentile: 8.95 ms (-6% of the mean) -- median
+ 75th percentile: 9.02 ms (-5% of the mean) -- Q3
+ 95th percentile: 12.6 ms (+33% of the mean)
+100th percentile: 13.9 ms (+47% of the mean) -- maximum
+
+Number of outlier (out of 8.76 ms..9.17 ms): 10
+
+WARNING: the benchmark result may be unstable
+* the standard deviation (1.35 ms) is 14% of the mean (9.48 ms)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+public_join_10000
+-----------------
+
+Total duration: 4.2 sec
+Start date: 2026-11-03 15:51:47
+End date: 2026-11-03 15:52:15
+Raw value minimum: 88.9 ms
+Raw value maximum: 191 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         88.9 ms
+Median +- MAD:   89.5 ms +- 0.3 ms
+Mean +- std dev: 101 ms +- 28 ms
+Maximum:         191 ms
+
+  0th percentile: 88.9 ms (-12% of the mean) -- minimum
+  5th percentile: 89.0 ms (-12% of the mean)
+ 25th percentile: 89.3 ms (-12% of the mean) -- Q1
+ 50th percentile: 89.5 ms (-12% of the mean) -- median
+ 75th percentile: 89.8 ms (-11% of the mean) -- Q3
+ 95th percentile: 163 ms (+61% of the mean)
+100th percentile: 191 ms (+89% of the mean) -- maximum
+
+Number of outlier (out of 88.4 ms..90.7 ms): 6
+
+WARNING: the benchmark result may be unstable
+* the standard deviation (28.1 ms) is 28% of the mean (101 ms)
+* the maximum (191 ms) is 89% greater than the mean (101 ms)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+sorted_baseline_join_10000
+--------------------------
+
+Total duration: 5.8 sec
+Start date: 2026-11-03 15:52:19
+End date: 2026-11-03 15:52:48
+Raw value minimum: 127 ms
+Raw value maximum: 142 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         127 ms
+Median +- MAD:   131 ms +- 3 ms
+Mean +- std dev: 132 ms +- 4 ms
+Maximum:         142 ms
+
+  0th percentile: 127 ms (-4% of the mean) -- minimum
+  5th percentile: 127 ms (-3% of the mean)
+ 25th percentile: 129 ms (-2% of the mean) -- Q1
+ 50th percentile: 131 ms (-1% of the mean) -- median
+ 75th percentile: 134 ms (+1% of the mean) -- Q3
+ 95th percentile: 137 ms (+4% of the mean)
+100th percentile: 142 ms (+8% of the mean) -- maximum
+
+Number of outlier (out of 122 ms..141 ms): 1
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+surrogate_scan_baseline_join_10000
+----------------------------------
+
+Total duration: 5.5 sec
+Start date: 2026-11-03 15:52:52
+End date: 2026-11-03 15:53:20
+Raw value minimum: 126 ms
+Raw value maximum: 132 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         126 ms
+Median +- MAD:   128 ms +- 1 ms
+Mean +- std dev: 128 ms +- 1 ms
+Maximum:         132 ms
+
+  0th percentile: 126 ms (-1% of the mean) -- minimum
+  5th percentile: 127 ms (-1% of the mean)
+ 25th percentile: 127 ms (-1% of the mean) -- Q1
+ 50th percentile: 128 ms (-0% of the mean) -- median
+ 75th percentile: 129 ms (+1% of the mean) -- Q3
+ 95th percentile: 131 ms (+2% of the mean)
+100th percentile: 132 ms (+3% of the mean) -- maximum
+
+Number of outlier (out of 124 ms..132 ms): 0
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+native_binding_join_10000
+-------------------------
+
+Total duration: 3.8 sec
+Start date: 2026-11-03 15:53:23
+End date: 2026-11-03 15:53:50
+Raw value minimum: 87.2 ms
+Raw value maximum: 90.6 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         87.2 ms
+Median +- MAD:   88.2 ms +- 0.5 ms
+Mean +- std dev: 88.3 ms +- 0.9 ms
+Maximum:         90.6 ms
+
+  0th percentile: 87.2 ms (-1% of the mean) -- minimum
+  5th percentile: 87.3 ms (-1% of the mean)
+ 25th percentile: 87.7 ms (-1% of the mean) -- Q1
+ 50th percentile: 88.2 ms (-0% of the mean) -- median
+ 75th percentile: 88.5 ms (+0% of the mean) -- Q3
+ 95th percentile: 90.0 ms (+2% of the mean)
+100th percentile: 90.6 ms (+3% of the mean) -- maximum
+
+Number of outlier (out of 86.4 ms..89.8 ms): 2
+
+public_subquery_1000
+--------------------
+
+Total duration: 3.9 sec
+Start date: 2026-11-03 15:53:54
+End date: 2026-11-03 15:54:21
+Raw value minimum: 84.7 ms
+Raw value maximum: 97.6 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 8
+Total number of values: 30
+
+Minimum:         10.6 ms
+Median +- MAD:   10.9 ms +- 0.1 ms
+Mean +- std dev: 11.0 ms +- 0.3 ms
+Maximum:         12.2 ms
+
+  0th percentile: 10.6 ms (-4% of the mean) -- minimum
+  5th percentile: 10.7 ms (-3% of the mean)
+ 25th percentile: 10.8 ms (-2% of the mean) -- Q1
+ 50th percentile: 10.9 ms (-1% of the mean) -- median
+ 75th percentile: 11.1 ms (+1% of the mean) -- Q3
+ 95th percentile: 11.7 ms (+6% of the mean)
+100th percentile: 12.2 ms (+11% of the mean) -- maximum
+
+Number of outlier (out of 10.4 ms..11.5 ms): 2
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+sorted_baseline_subquery_1000
+-----------------------------
+
+Total duration: 3.1 sec
+Start date: 2026-11-03 15:54:24
+End date: 2026-11-03 15:54:50
+Raw value minimum: 65.7 ms
+Raw value maximum: 104 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 4
+Total number of values: 30
+
+Minimum:         16.4 ms
+Median +- MAD:   16.8 ms +- 0.2 ms
+Mean +- std dev: 18.0 ms +- 2.5 ms
+Maximum:         26.1 ms
+
+  0th percentile: 16.4 ms (-9% of the mean) -- minimum
+  5th percentile: 16.5 ms (-8% of the mean)
+ 25th percentile: 16.6 ms (-7% of the mean) -- Q1
+ 50th percentile: 16.8 ms (-7% of the mean) -- median
+ 75th percentile: 18.0 ms (+0% of the mean) -- Q3
+ 95th percentile: 23.8 ms (+32% of the mean)
+100th percentile: 26.1 ms (+45% of the mean) -- maximum
+
+Number of outlier (out of 14.5 ms..20.1 ms): 5
+
+WARNING: the benchmark result may be unstable
+* the standard deviation (2.54 ms) is 14% of the mean (18.0 ms)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+surrogate_scan_baseline_subquery_1000
+-------------------------------------
+
+Total duration: 3.0 sec
+Start date: 2026-11-03 15:54:54
+End date: 2026-11-03 15:55:20
+Raw value minimum: 65.4 ms
+Raw value maximum: 69.8 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 4
+Total number of values: 30
+
+Minimum:         16.3 ms
+Median +- MAD:   16.6 ms +- 0.1 ms
+Mean +- std dev: 16.7 ms +- 0.3 ms
+Maximum:         17.5 ms
+
+  0th percentile: 16.3 ms (-2% of the mean) -- minimum
+  5th percentile: 16.4 ms (-2% of the mean)
+ 25th percentile: 16.6 ms (-1% of the mean) -- Q1
+ 50th percentile: 16.6 ms (-0% of the mean) -- median
+ 75th percentile: 16.7 ms (+0% of the mean) -- Q3
+ 95th percentile: 17.2 ms (+3% of the mean)
+100th percentile: 17.5 ms (+5% of the mean) -- maximum
+
+Number of outlier (out of 16.3 ms..17.0 ms): 5
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+native_binding_subquery_1000
+----------------------------
+
+Total duration: 3.8 sec
+Start date: 2026-11-03 15:55:23
+End date: 2026-11-03 15:55:49
+Raw value minimum: 85.3 ms
+Raw value maximum: 101 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 8
+Total number of values: 30
+
+Minimum:         10.7 ms
+Median +- MAD:   11.0 ms +- 0.1 ms
+Mean +- std dev: 11.0 ms +- 0.4 ms
+Maximum:         12.7 ms
+
+  0th percentile: 10.7 ms (-3% of the mean) -- minimum
+  5th percentile: 10.7 ms (-3% of the mean)
+ 25th percentile: 10.9 ms (-1% of the mean) -- Q1
+ 50th percentile: 11.0 ms (-1% of the mean) -- median
+ 75th percentile: 11.1 ms (+0% of the mean) -- Q3
+ 95th percentile: 11.6 ms (+5% of the mean)
+100th percentile: 12.7 ms (+15% of the mean) -- maximum
+
+Number of outlier (out of 10.7 ms..11.3 ms): 3
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+public_subquery_10000
+---------------------
+
+Total duration: 4.6 sec
+Start date: 2026-11-03 15:55:53
+End date: 2026-11-03 15:56:20
+Raw value minimum: 106 ms
+Raw value maximum: 113 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         106 ms
+Median +- MAD:   108 ms +- 2 ms
+Mean +- std dev: 108 ms +- 2 ms
+Maximum:         113 ms
+
+  0th percentile: 106 ms (-2% of the mean) -- minimum
+  5th percentile: 106 ms (-2% of the mean)
+ 25th percentile: 106 ms (-2% of the mean) -- Q1
+ 50th percentile: 108 ms (-0% of the mean) -- median
+ 75th percentile: 110 ms (+2% of the mean) -- Q3
+ 95th percentile: 110 ms (+2% of the mean)
+100th percentile: 113 ms (+4% of the mean) -- maximum
+
+Number of outlier (out of 101 ms..115 ms): 0
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+sorted_baseline_subquery_10000
+------------------------------
+
+Total duration: 7.0 sec
+Start date: 2026-11-03 15:56:24
+End date: 2026-11-03 15:56:54
+Raw value minimum: 160 ms
+Raw value maximum: 182 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         160 ms
+Median +- MAD:   165 ms +- 1 ms
+Mean +- std dev: 165 ms +- 4 ms
+Maximum:         182 ms
+
+  0th percentile: 160 ms (-3% of the mean) -- minimum
+  5th percentile: 161 ms (-3% of the mean)
+ 25th percentile: 164 ms (-1% of the mean) -- Q1
+ 50th percentile: 165 ms (-0% of the mean) -- median
+ 75th percentile: 166 ms (+0% of the mean) -- Q3
+ 95th percentile: 171 ms (+3% of the mean)
+100th percentile: 182 ms (+10% of the mean) -- maximum
+
+Number of outlier (out of 161 ms..169 ms): 4
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+surrogate_scan_baseline_subquery_10000
+--------------------------------------
+
+Total duration: 7.1 sec
+Start date: 2026-11-03 15:56:57
+End date: 2026-11-03 15:57:27
+Raw value minimum: 162 ms
+Raw value maximum: 217 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         162 ms
+Median +- MAD:   166 ms +- 1 ms
+Mean +- std dev: 169 ms +- 10 ms
+Maximum:         217 ms
+
+  0th percentile: 162 ms (-4% of the mean) -- minimum
+  5th percentile: 162 ms (-4% of the mean)
+ 25th percentile: 165 ms (-2% of the mean) -- Q1
+ 50th percentile: 166 ms (-1% of the mean) -- median
+ 75th percentile: 167 ms (-1% of the mean) -- Q3
+ 95th percentile: 183 ms (+8% of the mean)
+100th percentile: 217 ms (+29% of the mean) -- maximum
+
+Number of outlier (out of 162 ms..170 ms): 6
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+native_binding_subquery_10000
+-----------------------------
+
+Total duration: 4.6 sec
+Start date: 2026-11-03 15:57:30
+End date: 2026-11-03 15:57:57
+Raw value minimum: 105 ms
+Raw value maximum: 119 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         105 ms
+Median +- MAD:   109 ms +- 0 ms
+Mean +- std dev: 108 ms +- 3 ms
+Maximum:         119 ms
+
+  0th percentile: 105 ms (-3% of the mean) -- minimum
+  5th percentile: 106 ms (-3% of the mean)
+ 25th percentile: 106 ms (-2% of the mean) -- Q1
+ 50th percentile: 109 ms (+0% of the mean) -- median
+ 75th percentile: 109 ms (+1% of the mean) -- Q3
+ 95th percentile: 111 ms (+2% of the mean)
+100th percentile: 119 ms (+9% of the mean) -- maximum
+
+Number of outlier (out of 102 ms..113 ms): 1
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+public_comments_1000
+--------------------
+
+Total duration: 2.4 sec
+Start date: 2026-11-03 15:58:00
+End date: 2026-11-03 15:58:25
+Raw value minimum: 52.6 ms
+Raw value maximum: 55.2 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 8
+Total number of values: 30
+
+Minimum:         6.57 ms
+Median +- MAD:   6.70 ms +- 0.05 ms
+Mean +- std dev: 6.71 ms +- 0.08 ms
+Maximum:         6.91 ms
+
+  0th percentile: 6.57 ms (-2% of the mean) -- minimum
+  5th percentile: 6.60 ms (-2% of the mean)
+ 25th percentile: 6.65 ms (-1% of the mean) -- Q1
+ 50th percentile: 6.70 ms (-0% of the mean) -- median
+ 75th percentile: 6.76 ms (+1% of the mean) -- Q3
+ 95th percentile: 6.86 ms (+2% of the mean)
+100th percentile: 6.91 ms (+3% of the mean) -- maximum
+
+Number of outlier (out of 6.50 ms..6.91 ms): 0
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+sorted_baseline_comments_1000
+-----------------------------
+
+Total duration: 2.5 sec
+Start date: 2026-11-03 15:58:28
+End date: 2026-11-03 15:58:54
+Raw value minimum: 54.3 ms
+Raw value maximum: 60.9 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 4
+Total number of values: 30
+
+Minimum:         13.6 ms
+Median +- MAD:   13.9 ms +- 0.1 ms
+Mean +- std dev: 14.0 ms +- 0.3 ms
+Maximum:         15.2 ms
+
+  0th percentile: 13.6 ms (-3% of the mean) -- minimum
+  5th percentile: 13.7 ms (-2% of the mean)
+ 25th percentile: 13.8 ms (-1% of the mean) -- Q1
+ 50th percentile: 13.9 ms (-0% of the mean) -- median
+ 75th percentile: 14.1 ms (+1% of the mean) -- Q3
+ 95th percentile: 14.3 ms (+2% of the mean)
+100th percentile: 15.2 ms (+9% of the mean) -- maximum
+
+Number of outlier (out of 13.5 ms..14.4 ms): 1
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+surrogate_scan_baseline_comments_1000
+-------------------------------------
+
+Total duration: 2.5 sec
+Start date: 2026-11-03 15:58:58
+End date: 2026-11-03 15:59:24
+Raw value minimum: 53.3 ms
+Raw value maximum: 56.6 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 4
+Total number of values: 30
+
+Minimum:         13.3 ms
+Median +- MAD:   13.8 ms +- 0.2 ms
+Mean +- std dev: 13.8 ms +- 0.2 ms
+Maximum:         14.2 ms
+
+  0th percentile: 13.3 ms (-3% of the mean) -- minimum
+  5th percentile: 13.5 ms (-2% of the mean)
+ 25th percentile: 13.6 ms (-1% of the mean) -- Q1
+ 50th percentile: 13.8 ms (+0% of the mean) -- median
+ 75th percentile: 13.9 ms (+1% of the mean) -- Q3
+ 95th percentile: 14.0 ms (+2% of the mean)
+100th percentile: 14.2 ms (+3% of the mean) -- maximum
+
+Number of outlier (out of 13.2 ms..14.4 ms): 0
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+native_binding_comments_1000
+----------------------------
+
+Total duration: 2.5 sec
+Start date: 2026-11-03 15:59:28
+End date: 2026-11-03 15:59:54
+Raw value minimum: 54.9 ms
+Raw value maximum: 58.2 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 8
+Total number of values: 30
+
+Minimum:         6.86 ms
+Median +- MAD:   6.96 ms +- 0.04 ms
+Mean +- std dev: 6.97 ms +- 0.08 ms
+Maximum:         7.28 ms
+
+  0th percentile: 6.86 ms (-2% of the mean) -- minimum
+  5th percentile: 6.87 ms (-1% of the mean)
+ 25th percentile: 6.92 ms (-1% of the mean) -- Q1
+ 50th percentile: 6.96 ms (-0% of the mean) -- median
+ 75th percentile: 7.00 ms (+0% of the mean) -- Q3
+ 95th percentile: 7.08 ms (+2% of the mean)
+100th percentile: 7.28 ms (+4% of the mean) -- maximum
+
+Number of outlier (out of 6.82 ms..7.10 ms): 1
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+public_comments_10000
+---------------------
+
+Total duration: 3.1 sec
+Start date: 2026-11-03 15:59:57
+End date: 2026-11-03 16:00:24
+Raw value minimum: 70.6 ms
+Raw value maximum: 73.0 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         70.6 ms
+Median +- MAD:   71.6 ms +- 0.5 ms
+Mean +- std dev: 71.5 ms +- 0.6 ms
+Maximum:         73.0 ms
+
+  0th percentile: 70.6 ms (-1% of the mean) -- minimum
+  5th percentile: 70.6 ms (-1% of the mean)
+ 25th percentile: 71.0 ms (-1% of the mean) -- Q1
+ 50th percentile: 71.6 ms (+0% of the mean) -- median
+ 75th percentile: 72.0 ms (+1% of the mean) -- Q3
+ 95th percentile: 72.4 ms (+1% of the mean)
+100th percentile: 73.0 ms (+2% of the mean) -- maximum
+
+Number of outlier (out of 69.6 ms..73.4 ms): 0
+
+sorted_baseline_comments_10000
+------------------------------
+
+Total duration: 6.0 sec
+Start date: 2026-11-03 16:00:27
+End date: 2026-11-03 16:00:56
+Raw value minimum: 137 ms
+Raw value maximum: 168 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         137 ms
+Median +- MAD:   139 ms +- 1 ms
+Mean +- std dev: 141 ms +- 5 ms
+Maximum:         168 ms
+
+  0th percentile: 137 ms (-3% of the mean) -- minimum
+  5th percentile: 138 ms (-2% of the mean)
+ 25th percentile: 139 ms (-1% of the mean) -- Q1
+ 50th percentile: 139 ms (-1% of the mean) -- median
+ 75th percentile: 141 ms (-0% of the mean) -- Q3
+ 95th percentile: 144 ms (+2% of the mean)
+100th percentile: 168 ms (+19% of the mean) -- maximum
+
+Number of outlier (out of 136 ms..143 ms): 3
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+surrogate_scan_baseline_comments_10000
+--------------------------------------
+
+Total duration: 6.1 sec
+Start date: 2026-11-03 16:01:00
+End date: 2026-11-03 16:01:29
+Raw value minimum: 138 ms
+Raw value maximum: 149 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         138 ms
+Median +- MAD:   141 ms +- 1 ms
+Mean +- std dev: 142 ms +- 3 ms
+Maximum:         149 ms
+
+  0th percentile: 138 ms (-2% of the mean) -- minimum
+  5th percentile: 139 ms (-2% of the mean)
+ 25th percentile: 139 ms (-2% of the mean) -- Q1
+ 50th percentile: 141 ms (-1% of the mean) -- median
+ 75th percentile: 144 ms (+2% of the mean) -- Q3
+ 95th percentile: 148 ms (+4% of the mean)
+100th percentile: 149 ms (+5% of the mean) -- maximum
+
+Number of outlier (out of 133 ms..150 ms): 0
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+native_binding_comments_10000
+-----------------------------
+
+Total duration: 3.3 sec
+Start date: 2026-11-03 16:01:33
+End date: 2026-11-03 16:01:59
+Raw value minimum: 68.0 ms
+Raw value maximum: 135 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         68.0 ms
+Median +- MAD:   72.2 ms +- 1.3 ms
+Mean +- std dev: 75.6 ms +- 13.2 ms
+Maximum:         135 ms
+
+  0th percentile: 68.0 ms (-10% of the mean) -- minimum
+  5th percentile: 69.2 ms (-9% of the mean)
+ 25th percentile: 71.2 ms (-6% of the mean) -- Q1
+ 50th percentile: 72.2 ms (-5% of the mean) -- median
+ 75th percentile: 73.6 ms (-3% of the mean) -- Q3
+ 95th percentile: 95.5 ms (+26% of the mean)
+100th percentile: 135 ms (+79% of the mean) -- maximum
+
+Number of outlier (out of 67.6 ms..77.2 ms): 3
+
+WARNING: the benchmark result may be unstable
+* the standard deviation (13.2 ms) is 18% of the mean (75.6 ms)
+* the maximum (135 ms) is 79% greater than the mean (75.6 ms)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+public_unicode_1000
+-------------------
+
+Total duration: 3.1 sec
+Start date: 2026-11-03 16:02:03
+End date: 2026-11-03 16:02:29
+Raw value minimum: 67.7 ms
+Raw value maximum: 88.8 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 16
+Total number of values: 30
+
+Minimum:         4.23 ms
+Median +- MAD:   4.42 ms +- 0.07 ms
+Mean +- std dev: 4.49 ms +- 0.25 ms
+Maximum:         5.55 ms
+
+  0th percentile: 4.23 ms (-6% of the mean) -- minimum
+  5th percentile: 4.32 ms (-4% of the mean)
+ 25th percentile: 4.36 ms (-3% of the mean) -- Q1
+ 50th percentile: 4.42 ms (-2% of the mean) -- median
+ 75th percentile: 4.53 ms (+1% of the mean) -- Q3
+ 95th percentile: 4.85 ms (+8% of the mean)
+100th percentile: 5.55 ms (+24% of the mean) -- maximum
+
+Number of outlier (out of 4.10 ms..4.79 ms): 2
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+sorted_baseline_unicode_1000
+----------------------------
+
+Total duration: 2.6 sec
+Start date: 2026-11-03 16:02:33
+End date: 2026-11-03 16:02:59
+Raw value minimum: 56.4 ms
+Raw value maximum: 62.3 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 8
+Total number of values: 30
+
+Minimum:         7.05 ms
+Median +- MAD:   7.35 ms +- 0.08 ms
+Mean +- std dev: 7.36 ms +- 0.19 ms
+Maximum:         7.78 ms
+
+  0th percentile: 7.05 ms (-4% of the mean) -- minimum
+  5th percentile: 7.07 ms (-4% of the mean)
+ 25th percentile: 7.27 ms (-1% of the mean) -- Q1
+ 50th percentile: 7.35 ms (-0% of the mean) -- median
+ 75th percentile: 7.43 ms (+1% of the mean) -- Q3
+ 95th percentile: 7.71 ms (+5% of the mean)
+100th percentile: 7.78 ms (+6% of the mean) -- maximum
+
+Number of outlier (out of 7.04 ms..7.66 ms): 3
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+surrogate_scan_baseline_unicode_1000
+------------------------------------
+
+Total duration: 2.6 sec
+Start date: 2026-11-03 16:03:03
+End date: 2026-11-03 16:03:29
+Raw value minimum: 56.1 ms
+Raw value maximum: 61.1 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 8
+Total number of values: 30
+
+Minimum:         7.01 ms
+Median +- MAD:   7.21 ms +- 0.04 ms
+Mean +- std dev: 7.23 ms +- 0.11 ms
+Maximum:         7.64 ms
+
+  0th percentile: 7.01 ms (-3% of the mean) -- minimum
+  5th percentile: 7.10 ms (-2% of the mean)
+ 25th percentile: 7.18 ms (-1% of the mean) -- Q1
+ 50th percentile: 7.21 ms (-0% of the mean) -- median
+ 75th percentile: 7.27 ms (+0% of the mean) -- Q3
+ 95th percentile: 7.38 ms (+2% of the mean)
+100th percentile: 7.64 ms (+6% of the mean) -- maximum
+
+Number of outlier (out of 7.05 ms..7.40 ms): 2
+
+native_binding_unicode_1000
+---------------------------
+
+Total duration: 3.2 sec
+Start date: 2026-11-03 16:03:32
+End date: 2026-11-03 16:03:59
+Raw value minimum: 68.9 ms
+Raw value maximum: 120 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 16
+Total number of values: 30
+
+Minimum:         4.31 ms
+Median +- MAD:   4.43 ms +- 0.04 ms
+Mean +- std dev: 4.71 ms +- 0.72 ms
+Maximum:         7.52 ms
+
+  0th percentile: 4.31 ms (-9% of the mean) -- minimum
+  5th percentile: 4.32 ms (-8% of the mean)
+ 25th percentile: 4.40 ms (-7% of the mean) -- Q1
+ 50th percentile: 4.43 ms (-6% of the mean) -- median
+ 75th percentile: 4.49 ms (-5% of the mean) -- Q3
+ 95th percentile: 6.02 ms (+28% of the mean)
+100th percentile: 7.52 ms (+60% of the mean) -- maximum
+
+Number of outlier (out of 4.27 ms..4.61 ms): 6
+
+WARNING: the benchmark result may be unstable
+* the standard deviation (718 us) is 15% of the mean (4.71 ms)
+* the maximum (7.52 ms) is 60% greater than the mean (4.71 ms)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+public_unicode_10000
+--------------------
+
+Total duration: 4.3 sec
+Start date: 2026-11-03 16:04:03
+End date: 2026-11-03 16:04:32
+Raw value minimum: 95.2 ms
+Raw value maximum: 121 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2
+Total number of values: 30
+
+Minimum:         47.6 ms
+Median +- MAD:   48.6 ms +- 0.5 ms
+Mean +- std dev: 49.2 ms +- 2.4 ms
+Maximum:         60.7 ms
+
+  0th percentile: 47.6 ms (-3% of the mean) -- minimum
+  5th percentile: 47.8 ms (-3% of the mean)
+ 25th percentile: 48.3 ms (-2% of the mean) -- Q1
+ 50th percentile: 48.6 ms (-1% of the mean) -- median
+ 75th percentile: 49.2 ms (-0% of the mean) -- Q3
+ 95th percentile: 51.8 ms (+5% of the mean)
+100th percentile: 60.7 ms (+23% of the mean) -- maximum
+
+Number of outlier (out of 47.0 ms..50.5 ms): 2
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+sorted_baseline_unicode_10000
+-----------------------------
+
+Total duration: 3.4 sec
+Start date: 2026-11-03 16:04:36
+End date: 2026-11-03 16:05:04
+Raw value minimum: 76.2 ms
+Raw value maximum: 85.4 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         76.2 ms
+Median +- MAD:   79.3 ms +- 1.3 ms
+Mean +- std dev: 79.7 ms +- 2.3 ms
+Maximum:         85.4 ms
+
+  0th percentile: 76.2 ms (-4% of the mean) -- minimum
+  5th percentile: 76.5 ms (-4% of the mean)
+ 25th percentile: 77.9 ms (-2% of the mean) -- Q1
+ 50th percentile: 79.3 ms (-1% of the mean) -- median
+ 75th percentile: 80.5 ms (+1% of the mean) -- Q3
+ 95th percentile: 83.6 ms (+5% of the mean)
+100th percentile: 85.4 ms (+7% of the mean) -- maximum
+
+Number of outlier (out of 74.1 ms..84.4 ms): 1
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+surrogate_scan_baseline_unicode_10000
+-------------------------------------
+
+Total duration: 3.3 sec
+Start date: 2026-11-03 16:05:08
+End date: 2026-11-03 16:05:36
+Raw value minimum: 73.3 ms
+Raw value maximum: 96.8 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         73.3 ms
+Median +- MAD:   75.4 ms +- 1.2 ms
+Mean +- std dev: 77.4 ms +- 5.6 ms
+Maximum:         96.8 ms
+
+  0th percentile: 73.3 ms (-5% of the mean) -- minimum
+  5th percentile: 73.7 ms (-5% of the mean)
+ 25th percentile: 74.2 ms (-4% of the mean) -- Q1
+ 50th percentile: 75.4 ms (-3% of the mean) -- median
+ 75th percentile: 77.2 ms (-0% of the mean) -- Q3
+ 95th percentile: 88.9 ms (+15% of the mean)
+100th percentile: 96.8 ms (+25% of the mean) -- maximum
+
+Number of outlier (out of 69.6 ms..81.9 ms): 4
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+native_binding_unicode_10000
+----------------------------
+
+Total duration: 4.0 sec
+Start date: 2026-11-03 16:05:39
+End date: 2026-11-03 16:06:07
+Raw value minimum: 90.2 ms
+Raw value maximum: 99.8 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2
+Total number of values: 30
+
+Minimum:         45.1 ms
+Median +- MAD:   46.2 ms +- 0.4 ms
+Mean +- std dev: 46.3 ms +- 0.9 ms
+Maximum:         49.9 ms
+
+  0th percentile: 45.1 ms (-3% of the mean) -- minimum
+  5th percentile: 45.2 ms (-2% of the mean)
+ 25th percentile: 45.9 ms (-1% of the mean) -- Q1
+ 50th percentile: 46.2 ms (-0% of the mean) -- median
+ 75th percentile: 46.7 ms (+1% of the mean) -- Q3
+ 95th percentile: 46.9 ms (+1% of the mean)
+100th percentile: 49.9 ms (+8% of the mean) -- maximum
+
+Number of outlier (out of 44.9 ms..47.8 ms): 1
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+public_procedural_1000
+----------------------
+
+Total duration: 3.3 sec
+Start date: 2026-11-03 16:06:10
+End date: 2026-11-03 16:06:37
+Raw value minimum: 72.9 ms
+Raw value maximum: 77.0 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2
+Total number of values: 30
+
+Minimum:         36.5 ms
+Median +- MAD:   37.5 ms +- 0.4 ms
+Mean +- std dev: 37.4 ms +- 0.5 ms
+Maximum:         38.5 ms
+
+  0th percentile: 36.5 ms (-2% of the mean) -- minimum
+  5th percentile: 36.6 ms (-2% of the mean)
+ 25th percentile: 37.1 ms (-1% of the mean) -- Q1
+ 50th percentile: 37.5 ms (+0% of the mean) -- median
+ 75th percentile: 37.6 ms (+1% of the mean) -- Q3
+ 95th percentile: 38.0 ms (+2% of the mean)
+100th percentile: 38.5 ms (+3% of the mean) -- maximum
+
+Number of outlier (out of 36.3 ms..38.4 ms): 1
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+sorted_baseline_procedural_1000
+-------------------------------
+
+Total duration: 2.6 sec
+Start date: 2026-11-03 16:06:40
+End date: 2026-11-03 16:07:06
+Raw value minimum: 55.8 ms
+Raw value maximum: 87.6 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         55.8 ms
+Median +- MAD:   56.7 ms +- 0.7 ms
+Mean +- std dev: 60.5 ms +- 8.7 ms
+Maximum:         87.6 ms
+
+  0th percentile: 55.8 ms (-8% of the mean) -- minimum
+  5th percentile: 55.9 ms (-8% of the mean)
+ 25th percentile: 56.2 ms (-7% of the mean) -- Q1
+ 50th percentile: 56.7 ms (-6% of the mean) -- median
+ 75th percentile: 57.4 ms (-5% of the mean) -- Q3
+ 95th percentile: 80.4 ms (+33% of the mean)
+100th percentile: 87.6 ms (+45% of the mean) -- maximum
+
+Number of outlier (out of 54.3 ms..59.3 ms): 6
+
+WARNING: the benchmark result may be unstable
+* the standard deviation (8.72 ms) is 14% of the mean (60.5 ms)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+surrogate_scan_baseline_procedural_1000
+---------------------------------------
+
+Total duration: 2.6 sec
+Start date: 2026-11-03 16:07:09
+End date: 2026-11-03 16:07:35
+Raw value minimum: 56.1 ms
+Raw value maximum: 80.5 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         56.1 ms
+Median +- MAD:   56.9 ms +- 0.4 ms
+Mean +- std dev: 59.5 ms +- 6.4 ms
+Maximum:         80.5 ms
+
+  0th percentile: 56.1 ms (-6% of the mean) -- minimum
+  5th percentile: 56.1 ms (-6% of the mean)
+ 25th percentile: 56.6 ms (-5% of the mean) -- Q1
+ 50th percentile: 56.9 ms (-4% of the mean) -- median
+ 75th percentile: 57.3 ms (-4% of the mean) -- Q3
+ 95th percentile: 74.4 ms (+25% of the mean)
+100th percentile: 80.5 ms (+35% of the mean) -- maximum
+
+Number of outlier (out of 55.5 ms..58.5 ms): 5
+
+WARNING: the benchmark result may be unstable
+* the standard deviation (6.41 ms) is 11% of the mean (59.5 ms)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+native_binding_procedural_1000
+------------------------------
+
+Total duration: 3.2 sec
+Start date: 2026-11-03 16:07:39
+End date: 2026-11-03 16:08:06
+Raw value minimum: 71.8 ms
+Raw value maximum: 75.3 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2
+Total number of values: 30
+
+Minimum:         35.9 ms
+Median +- MAD:   37.1 ms +- 0.1 ms
+Mean +- std dev: 37.1 ms +- 0.4 ms
+Maximum:         37.7 ms
+
+  0th percentile: 35.9 ms (-3% of the mean) -- minimum
+  5th percentile: 36.2 ms (-2% of the mean)
+ 25th percentile: 37.0 ms (-0% of the mean) -- Q1
+ 50th percentile: 37.1 ms (+0% of the mean) -- median
+ 75th percentile: 37.4 ms (+1% of the mean) -- Q3
+ 95th percentile: 37.6 ms (+1% of the mean)
+100th percentile: 37.7 ms (+2% of the mean) -- maximum
+
+Number of outlier (out of 36.5 ms..37.9 ms): 4
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+public_procedural_10000
+-----------------------
+
+Total duration: 17.4 sec
+Start date: 2026-11-03 16:08:11
+End date: 2026-11-03 16:08:53
+Raw value minimum: 392 ms
+Raw value maximum: 694 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         392 ms
+Median +- MAD:   400 ms +- 2 ms
+Mean +- std dev: 416 ms +- 59 ms
+Maximum:         694 ms
+
+  0th percentile: 392 ms (-6% of the mean) -- minimum
+  5th percentile: 396 ms (-5% of the mean)
+ 25th percentile: 398 ms (-4% of the mean) -- Q1
+ 50th percentile: 400 ms (-4% of the mean) -- median
+ 75th percentile: 401 ms (-4% of the mean) -- Q3
+ 95th percentile: 490 ms (+18% of the mean)
+100th percentile: 694 ms (+67% of the mean) -- maximum
+
+Number of outlier (out of 394 ms..405 ms): 7
+
+WARNING: the benchmark result may be unstable
+* the standard deviation (59.3 ms) is 14% of the mean (416 ms)
+* the maximum (694 ms) is 67% greater than the mean (416 ms)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+sorted_baseline_procedural_10000
+--------------------------------
+
+Total duration: 26.2 sec
+Start date: 2026-11-03 16:08:57
+End date: 2026-11-03 16:09:48
+Raw value minimum: 586 ms
+Raw value maximum: 836 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         586 ms
+Median +- MAD:   625 ms +- 25 ms
+Mean +- std dev: 628 ms +- 47 ms
+Maximum:         836 ms
+
+  0th percentile: 586 ms (-7% of the mean) -- minimum
+  5th percentile: 588 ms (-6% of the mean)
+ 25th percentile: 594 ms (-5% of the mean) -- Q1
+ 50th percentile: 625 ms (-1% of the mean) -- median
+ 75th percentile: 646 ms (+3% of the mean) -- Q3
+ 95th percentile: 668 ms (+6% of the mean)
+100th percentile: 836 ms (+33% of the mean) -- maximum
+
+Number of outlier (out of 518 ms..722 ms): 1
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+surrogate_scan_baseline_procedural_10000
+----------------------------------------
+
+Total duration: 27.1 sec
+Start date: 2026-11-03 16:09:52
+End date: 2026-11-03 16:10:43
+Raw value minimum: 591 ms
+Raw value maximum: 1.13 sec
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         591 ms
+Median +- MAD:   626 ms +- 24 ms
+Mean +- std dev: 651 ms +- 106 ms
+Maximum:         1.13 sec
+
+  0th percentile: 591 ms (-9% of the mean) -- minimum
+  5th percentile: 595 ms (-9% of the mean)
+ 25th percentile: 603 ms (-7% of the mean) -- Q1
+ 50th percentile: 626 ms (-4% of the mean) -- median
+ 75th percentile: 649 ms (-0% of the mean) -- Q3
+ 95th percentile: 802 ms (+23% of the mean)
+100th percentile: 1.13 sec (+73% of the mean) -- maximum
+
+Number of outlier (out of 534 ms..717 ms): 2
+
+WARNING: the benchmark result may be unstable
+* the standard deviation (106 ms) is 16% of the mean (651 ms)
+* the maximum (1.13 sec) is 73% greater than the mean (651 ms)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+native_binding_procedural_10000
+-------------------------------
+
+Total duration: 17.5 sec
+Start date: 2026-11-03 16:10:45
+End date: 2026-11-03 16:11:27
+Raw value minimum: 390 ms
+Raw value maximum: 781 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1
+Total number of values: 30
+
+Minimum:         390 ms
+Median +- MAD:   401 ms +- 6 ms
+Mean +- std dev: 422 ms +- 71 ms
+Maximum:         781 ms
+
+  0th percentile: 390 ms (-8% of the mean) -- minimum
+  5th percentile: 393 ms (-7% of the mean)
+ 25th percentile: 398 ms (-6% of the mean) -- Q1
+ 50th percentile: 401 ms (-5% of the mean) -- median
+ 75th percentile: 416 ms (-1% of the mean) -- Q3
+ 95th percentile: 468 ms (+11% of the mean)
+100th percentile: 781 ms (+85% of the mean) -- maximum
+
+Number of outlier (out of 372 ms..442 ms): 4
+
+WARNING: the benchmark result may be unstable
+* the standard deviation (70.7 ms) is 17% of the mean (422 ms)
+* the maximum (781 ms) is 85% greater than the mean (422 ms)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+public_short_simple
+-------------------
+
+Total duration: 2.3 sec
+Start date: 2026-11-03 16:11:29
+End date: 2026-11-03 16:11:56
+Raw value minimum: 49.1 ms
+Raw value maximum: 63.7 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2048
+Total number of values: 30
+
+Minimum:         24.0 us
+Median +- MAD:   25.0 us +- 0.3 us
+Mean +- std dev: 25.3 us +- 1.4 us
+Maximum:         31.1 us
+
+  0th percentile: 24.0 us (-5% of the mean) -- minimum
+  5th percentile: 24.1 us (-5% of the mean)
+ 25th percentile: 24.7 us (-2% of the mean) -- Q1
+ 50th percentile: 25.0 us (-1% of the mean) -- median
+ 75th percentile: 25.4 us (+1% of the mean) -- Q3
+ 95th percentile: 27.5 us (+9% of the mean)
+100th percentile: 31.1 us (+23% of the mean) -- maximum
+
+Number of outlier (out of 23.7 us..26.5 us): 2
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+sorted_baseline_short_simple
+----------------------------
+
+Total duration: 4.3 sec
+Start date: 2026-11-03 16:12:00
+End date: 2026-11-03 16:12:28
+Raw value minimum: 92.1 ms
+Raw value maximum: 160 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1024
+Total number of values: 30
+
+Minimum:         90.0 us
+Median +- MAD:   92.2 us +- 1.1 us
+Mean +- std dev: 97.9 us +- 16.0 us
+Maximum:         156 us
+
+  0th percentile: 90.0 us (-8% of the mean) -- minimum
+  5th percentile: 90.1 us (-8% of the mean)
+ 25th percentile: 91.0 us (-7% of the mean) -- Q1
+ 50th percentile: 92.2 us (-6% of the mean) -- median
+ 75th percentile: 93.2 us (-5% of the mean) -- Q3
+ 95th percentile: 135 us (+38% of the mean)
+100th percentile: 156 us (+59% of the mean) -- maximum
+
+Number of outlier (out of 87.7 us..96.5 us): 5
+
+WARNING: the benchmark result may be unstable
+* the standard deviation (16.0 us) is 16% of the mean (97.9 us)
+* the maximum (156 us) is 59% greater than the mean (97.9 us)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+surrogate_scan_baseline_short_simple
+------------------------------------
+
+Total duration: 2.3 sec
+Start date: 2026-11-03 16:12:31
+End date: 2026-11-03 16:12:57
+Raw value minimum: 49.6 ms
+Raw value maximum: 61.2 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2048
+Total number of values: 30
+
+Minimum:         24.2 us
+Median +- MAD:   24.7 us +- 0.2 us
+Mean +- std dev: 24.9 us +- 1.0 us
+Maximum:         29.9 us
+
+  0th percentile: 24.2 us (-3% of the mean) -- minimum
+  5th percentile: 24.4 us (-2% of the mean)
+ 25th percentile: 24.6 us (-1% of the mean) -- Q1
+ 50th percentile: 24.7 us (-1% of the mean) -- median
+ 75th percentile: 25.0 us (+0% of the mean) -- Q3
+ 95th percentile: 25.4 us (+2% of the mean)
+100th percentile: 29.9 us (+20% of the mean) -- maximum
+
+Number of outlier (out of 23.9 us..25.7 us): 1
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+native_binding_short_simple
+---------------------------
+
+Total duration: 2.5 sec
+Start date: 2026-11-03 16:13:01
+End date: 2026-11-03 16:13:27
+Raw value minimum: 54.3 ms
+Raw value maximum: 57.7 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2^15
+Total number of values: 30
+
+Minimum:         1.66 us
+Median +- MAD:   1.70 us +- 0.02 us
+Mean +- std dev: 1.70 us +- 0.02 us
+Maximum:         1.76 us
+
+  0th percentile: 1.66 us (-3% of the mean) -- minimum
+  5th percentile: 1.67 us (-2% of the mean)
+ 25th percentile: 1.69 us (-1% of the mean) -- Q1
+ 50th percentile: 1.70 us (-0% of the mean) -- median
+ 75th percentile: 1.72 us (+1% of the mean) -- Q3
+ 95th percentile: 1.74 us (+2% of the mean)
+100th percentile: 1.76 us (+4% of the mean) -- maximum
+
+Number of outlier (out of 1.65 us..1.75 us): 1
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+public_short_join
+-----------------
+
+Total duration: 2.7 sec
+Start date: 2026-11-03 16:13:31
+End date: 2026-11-03 16:13:57
+Raw value minimum: 54.5 ms
+Raw value maximum: 74.0 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2048
+Total number of values: 30
+
+Minimum:         26.6 us
+Median +- MAD:   28.4 us +- 0.8 us
+Mean +- std dev: 28.8 us +- 2.2 us
+Maximum:         36.1 us
+
+  0th percentile: 26.6 us (-8% of the mean) -- minimum
+  5th percentile: 26.6 us (-8% of the mean)
+ 25th percentile: 27.7 us (-4% of the mean) -- Q1
+ 50th percentile: 28.4 us (-2% of the mean) -- median
+ 75th percentile: 29.4 us (+2% of the mean) -- Q3
+ 95th percentile: 33.7 us (+17% of the mean)
+100th percentile: 36.1 us (+25% of the mean) -- maximum
+
+Number of outlier (out of 25.0 us..32.0 us): 3
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+sorted_baseline_short_join
+--------------------------
+
+Total duration: 4.4 sec
+Start date: 2026-11-03 16:14:00
+End date: 2026-11-03 16:14:28
+Raw value minimum: 97.5 ms
+Raw value maximum: 120 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1024
+Total number of values: 30
+
+Minimum:         95.2 us
+Median +- MAD:   96.9 us +- 1.1 us
+Mean +- std dev: 98.0 us +- 4.0 us
+Maximum:         117 us
+
+  0th percentile: 95.2 us (-3% of the mean) -- minimum
+  5th percentile: 95.3 us (-3% of the mean)
+ 25th percentile: 96.0 us (-2% of the mean) -- Q1
+ 50th percentile: 96.9 us (-1% of the mean) -- median
+ 75th percentile: 98.4 us (+0% of the mean) -- Q3
+ 95th percentile: 101 us (+3% of the mean)
+100th percentile: 117 us (+20% of the mean) -- maximum
+
+Number of outlier (out of 92.4 us..102.0 us): 1
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+surrogate_scan_baseline_short_join
+----------------------------------
+
+Total duration: 2.9 sec
+Start date: 2026-11-03 16:14:31
+End date: 2026-11-03 16:14:59
+Raw value minimum: 62.1 ms
+Raw value maximum: 72.0 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2048
+Total number of values: 30
+
+Minimum:         30.3 us
+Median +- MAD:   31.6 us +- 0.8 us
+Mean +- std dev: 31.9 us +- 1.2 us
+Maximum:         35.2 us
+
+  0th percentile: 30.3 us (-5% of the mean) -- minimum
+  5th percentile: 30.5 us (-4% of the mean)
+ 25th percentile: 31.1 us (-2% of the mean) -- Q1
+ 50th percentile: 31.6 us (-1% of the mean) -- median
+ 75th percentile: 32.6 us (+2% of the mean) -- Q3
+ 95th percentile: 33.8 us (+6% of the mean)
+100th percentile: 35.2 us (+10% of the mean) -- maximum
+
+Number of outlier (out of 28.9 us..34.9 us): 1
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+native_binding_short_join
+-------------------------
+
+Total duration: 4.1 sec
+Start date: 2026-11-03 16:15:02
+End date: 2026-11-03 16:15:31
+Raw value minimum: 88.6 ms
+Raw value maximum: 104 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2^14
+Total number of values: 30
+
+Minimum:         5.41 us
+Median +- MAD:   5.62 us +- 0.15 us
+Mean +- std dev: 5.72 us +- 0.25 us
+Maximum:         6.35 us
+
+  0th percentile: 5.41 us (-6% of the mean) -- minimum
+  5th percentile: 5.43 us (-5% of the mean)
+ 25th percentile: 5.56 us (-3% of the mean) -- Q1
+ 50th percentile: 5.62 us (-2% of the mean) -- median
+ 75th percentile: 5.91 us (+3% of the mean) -- Q3
+ 95th percentile: 6.16 us (+8% of the mean)
+100th percentile: 6.35 us (+11% of the mean) -- maximum
+
+Number of outlier (out of 5.04 us..6.44 us): 0
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+public_short_subquery
+---------------------
+
+Total duration: 2.8 sec
+Start date: 2026-11-03 16:15:35
+End date: 2026-11-03 16:16:03
+Raw value minimum: 58.7 ms
+Raw value maximum: 70.1 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2048
+Total number of values: 30
+
+Minimum:         28.7 us
+Median +- MAD:   30.2 us +- 0.6 us
+Mean +- std dev: 30.5 us +- 1.4 us
+Maximum:         34.2 us
+
+  0th percentile: 28.7 us (-6% of the mean) -- minimum
+  5th percentile: 28.8 us (-6% of the mean)
+ 25th percentile: 29.6 us (-3% of the mean) -- Q1
+ 50th percentile: 30.2 us (-1% of the mean) -- median
+ 75th percentile: 30.7 us (+1% of the mean) -- Q3
+ 95th percentile: 33.4 us (+9% of the mean)
+100th percentile: 34.2 us (+12% of the mean) -- maximum
+
+Number of outlier (out of 27.8 us..32.5 us): 4
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+sorted_baseline_short_subquery
+------------------------------
+
+Total duration: 2.5 sec
+Start date: 2026-11-03 16:16:07
+End date: 2026-11-03 16:16:37
+Raw value minimum: 51.5 ms
+Raw value maximum: 68.4 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 512
+Total number of values: 30
+
+Minimum:         101 us
+Median +- MAD:   108 us +- 6 us
+Mean +- std dev: 111 us +- 10 us
+Maximum:         134 us
+
+  0th percentile: 101 us (-9% of the mean) -- minimum
+  5th percentile: 101 us (-8% of the mean)
+ 25th percentile: 102 us (-8% of the mean) -- Q1
+ 50th percentile: 108 us (-2% of the mean) -- median
+ 75th percentile: 118 us (+7% of the mean) -- Q3
+ 95th percentile: 130 us (+17% of the mean)
+100th percentile: 134 us (+21% of the mean) -- maximum
+
+Number of outlier (out of 78.5 us..141.7 us): 0
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+surrogate_scan_baseline_short_subquery
+--------------------------------------
+
+Total duration: 3.0 sec
+Start date: 2026-11-03 16:16:41
+End date: 2026-11-03 16:17:09
+Raw value minimum: 65.1 ms
+Raw value maximum: 75.1 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2048
+Total number of values: 30
+
+Minimum:         31.8 us
+Median +- MAD:   33.4 us +- 0.7 us
+Mean +- std dev: 33.4 us +- 1.1 us
+Maximum:         36.7 us
+
+  0th percentile: 31.8 us (-5% of the mean) -- minimum
+  5th percentile: 32.1 us (-4% of the mean)
+ 25th percentile: 32.5 us (-3% of the mean) -- Q1
+ 50th percentile: 33.4 us (-0% of the mean) -- median
+ 75th percentile: 34.0 us (+2% of the mean) -- Q3
+ 95th percentile: 34.8 us (+4% of the mean)
+100th percentile: 36.7 us (+10% of the mean) -- maximum
+
+Number of outlier (out of 30.2 us..36.3 us): 1
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+native_binding_short_subquery
+-----------------------------
+
+Total duration: 2.4 sec
+Start date: 2026-11-03 16:17:13
+End date: 2026-11-03 16:17:40
+Raw value minimum: 52.4 ms
+Raw value maximum: 56.3 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 8192
+Total number of values: 30
+
+Minimum:         6.39 us
+Median +- MAD:   6.61 us +- 0.11 us
+Mean +- std dev: 6.62 us +- 0.14 us
+Maximum:         6.87 us
+
+  0th percentile: 6.39 us (-3% of the mean) -- minimum
+  5th percentile: 6.40 us (-3% of the mean)
+ 25th percentile: 6.51 us (-2% of the mean) -- Q1
+ 50th percentile: 6.61 us (-0% of the mean) -- median
+ 75th percentile: 6.73 us (+2% of the mean) -- Q3
+ 95th percentile: 6.82 us (+3% of the mean)
+100th percentile: 6.87 us (+4% of the mean) -- maximum
+
+Number of outlier (out of 6.19 us..7.05 us): 0
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+public_short_comments
+---------------------
+
+Total duration: 2.3 sec
+Start date: 2026-11-03 16:17:43
+End date: 2026-11-03 16:18:10
+Raw value minimum: 49.3 ms
+Raw value maximum: 56.4 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2048
+Total number of values: 30
+
+Minimum:         24.1 us
+Median +- MAD:   24.8 us +- 0.4 us
+Mean +- std dev: 25.1 us +- 0.7 us
+Maximum:         27.5 us
+
+  0th percentile: 24.1 us (-4% of the mean) -- minimum
+  5th percentile: 24.2 us (-4% of the mean)
+ 25th percentile: 24.6 us (-2% of the mean) -- Q1
+ 50th percentile: 24.8 us (-1% of the mean) -- median
+ 75th percentile: 25.5 us (+1% of the mean) -- Q3
+ 95th percentile: 26.2 us (+4% of the mean)
+100th percentile: 27.5 us (+10% of the mean) -- maximum
+
+Number of outlier (out of 23.4 us..26.7 us): 1
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+sorted_baseline_short_comments
+------------------------------
+
+Total duration: 4.2 sec
+Start date: 2026-11-03 16:18:14
+End date: 2026-11-03 16:18:42
+Raw value minimum: 93.7 ms
+Raw value maximum: 104 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1024
+Total number of values: 30
+
+Minimum:         91.5 us
+Median +- MAD:   94.7 us +- 0.8 us
+Mean +- std dev: 95.0 us +- 2.0 us
+Maximum:         101 us
+
+  0th percentile: 91.5 us (-4% of the mean) -- minimum
+  5th percentile: 91.9 us (-3% of the mean)
+ 25th percentile: 94.1 us (-1% of the mean) -- Q1
+ 50th percentile: 94.7 us (-0% of the mean) -- median
+ 75th percentile: 95.8 us (+1% of the mean) -- Q3
+ 95th percentile: 97.8 us (+3% of the mean)
+100th percentile: 101 us (+7% of the mean) -- maximum
+
+Number of outlier (out of 91.7 us..98.2 us): 2
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+surrogate_scan_baseline_short_comments
+--------------------------------------
+
+Total duration: 2.5 sec
+Start date: 2026-11-03 16:18:46
+End date: 2026-11-03 16:19:13
+Raw value minimum: 54.9 ms
+Raw value maximum: 60.8 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2048
+Total number of values: 30
+
+Minimum:         26.8 us
+Median +- MAD:   27.6 us +- 0.3 us
+Mean +- std dev: 27.7 us +- 0.7 us
+Maximum:         29.7 us
+
+  0th percentile: 26.8 us (-3% of the mean) -- minimum
+  5th percentile: 27.0 us (-3% of the mean)
+ 25th percentile: 27.3 us (-2% of the mean) -- Q1
+ 50th percentile: 27.6 us (-1% of the mean) -- median
+ 75th percentile: 27.8 us (+0% of the mean) -- Q3
+ 95th percentile: 29.5 us (+6% of the mean)
+100th percentile: 29.7 us (+7% of the mean) -- maximum
+
+Number of outlier (out of 26.5 us..28.5 us): 3
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+native_binding_short_comments
+-----------------------------
+
+Total duration: 3.4 sec
+Start date: 2026-11-03 16:19:17
+End date: 2026-11-03 16:19:45
+Raw value minimum: 75.1 ms
+Raw value maximum: 92.5 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2^15
+Total number of values: 30
+
+Minimum:         2.29 us
+Median +- MAD:   2.32 us +- 0.02 us
+Mean +- std dev: 2.37 us +- 0.12 us
+Maximum:         2.82 us
+
+  0th percentile: 2.29 us (-4% of the mean) -- minimum
+  5th percentile: 2.29 us (-3% of the mean)
+ 25th percentile: 2.31 us (-3% of the mean) -- Q1
+ 50th percentile: 2.32 us (-2% of the mean) -- median
+ 75th percentile: 2.40 us (+1% of the mean) -- Q3
+ 95th percentile: 2.58 us (+9% of the mean)
+100th percentile: 2.82 us (+19% of the mean) -- maximum
+
+Number of outlier (out of 2.17 us..2.54 us): 3
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+public_short_unicode
+--------------------
+
+Total duration: 2.3 sec
+Start date: 2026-11-03 16:19:48
+End date: 2026-11-03 16:20:14
+Raw value minimum: 50.1 ms
+Raw value maximum: 53.7 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2048
+Total number of values: 30
+
+Minimum:         24.5 us
+Median +- MAD:   25.1 us +- 0.4 us
+Mean +- std dev: 25.2 us +- 0.5 us
+Maximum:         26.2 us
+
+  0th percentile: 24.5 us (-3% of the mean) -- minimum
+  5th percentile: 24.6 us (-3% of the mean)
+ 25th percentile: 24.9 us (-1% of the mean) -- Q1
+ 50th percentile: 25.1 us (-1% of the mean) -- median
+ 75th percentile: 25.6 us (+1% of the mean) -- Q3
+ 95th percentile: 26.1 us (+3% of the mean)
+100th percentile: 26.2 us (+4% of the mean) -- maximum
+
+Number of outlier (out of 23.9 us..26.6 us): 0
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+sorted_baseline_short_unicode
+-----------------------------
+
+Total duration: 4.7 sec
+Start date: 2026-11-03 16:20:18
+End date: 2026-11-03 16:20:48
+Raw value minimum: 95.8 ms
+Raw value maximum: 249 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 1024
+Total number of values: 30
+
+Minimum:         93.5 us
+Median +- MAD:   96.2 us +- 0.9 us
+Mean +- std dev: 110 us +- 36 us
+Maximum:         243 us
+
+  0th percentile: 93.5 us (-15% of the mean) -- minimum
+  5th percentile: 93.8 us (-14% of the mean)
+ 25th percentile: 95.1 us (-13% of the mean) -- Q1
+ 50th percentile: 96.2 us (-12% of the mean) -- median
+ 75th percentile: 97.0 us (-12% of the mean) -- Q3
+ 95th percentile: 191 us (+74% of the mean)
+100th percentile: 243 us (+122% of the mean) -- maximum
+
+Number of outlier (out of 92.4 us..99.7 us): 5
+
+WARNING: the benchmark result may be unstable
+* the standard deviation (36.0 us) is 33% of the mean (110 us)
+* the maximum (243 us) is 122% greater than the mean (110 us)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+surrogate_scan_baseline_short_unicode
+-------------------------------------
+
+Total duration: 2.5 sec
+Start date: 2026-11-03 16:20:51
+End date: 2026-11-03 16:21:18
+Raw value minimum: 53.3 ms
+Raw value maximum: 62.9 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2048
+Total number of values: 30
+
+Minimum:         26.0 us
+Median +- MAD:   27.7 us +- 0.8 us
+Mean +- std dev: 27.8 us +- 1.1 us
+Maximum:         30.7 us
+
+  0th percentile: 26.0 us (-6% of the mean) -- minimum
+  5th percentile: 26.2 us (-6% of the mean)
+ 25th percentile: 27.2 us (-2% of the mean) -- Q1
+ 50th percentile: 27.7 us (-1% of the mean) -- median
+ 75th percentile: 28.8 us (+3% of the mean) -- Q3
+ 95th percentile: 29.4 us (+5% of the mean)
+100th percentile: 30.7 us (+10% of the mean) -- maximum
+
+Number of outlier (out of 24.7 us..31.2 us): 0
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+native_binding_short_unicode
+----------------------------
+
+Total duration: 4.0 sec
+Start date: 2026-11-03 16:21:21
+End date: 2026-11-03 16:21:50
+Raw value minimum: 86.3 ms
+Raw value maximum: 139 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2^15
+Total number of values: 30
+
+Minimum:         2.63 us
+Median +- MAD:   2.75 us +- 0.06 us
+Mean +- std dev: 2.81 us +- 0.29 us
+Maximum:         4.24 us
+
+  0th percentile: 2.63 us (-6% of the mean) -- minimum
+  5th percentile: 2.64 us (-6% of the mean)
+ 25th percentile: 2.70 us (-4% of the mean) -- Q1
+ 50th percentile: 2.75 us (-2% of the mean) -- median
+ 75th percentile: 2.82 us (+0% of the mean) -- Q3
+ 95th percentile: 2.98 us (+6% of the mean)
+100th percentile: 4.24 us (+51% of the mean) -- maximum
+
+Number of outlier (out of 2.51 us..3.00 us): 2
+
+WARNING: the benchmark result may be unstable
+* the standard deviation (285 ns) is 10% of the mean (2.81 us)
+* the maximum (4.24 us) is 51% greater than the mean (2.81 us)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+public_short_procedural
+-----------------------
+
+Total duration: 2.3 sec
+Start date: 2026-11-03 16:21:53
+End date: 2026-11-03 16:22:20
+Raw value minimum: 50.0 ms
+Raw value maximum: 55.7 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2048
+Total number of values: 30
+
+Minimum:         24.4 us
+Median +- MAD:   25.6 us +- 0.6 us
+Mean +- std dev: 25.6 us +- 0.8 us
+Maximum:         27.2 us
+
+  0th percentile: 24.4 us (-5% of the mean) -- minimum
+  5th percentile: 24.5 us (-4% of the mean)
+ 25th percentile: 24.8 us (-3% of the mean) -- Q1
+ 50th percentile: 25.6 us (+0% of the mean) -- median
+ 75th percentile: 25.9 us (+1% of the mean) -- Q3
+ 95th percentile: 27.0 us (+5% of the mean)
+100th percentile: 27.2 us (+6% of the mean) -- maximum
+
+Number of outlier (out of 23.2 us..27.5 us): 0
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+sorted_baseline_short_procedural
+--------------------------------
+
+Total duration: 2.2 sec
+Start date: 2026-11-03 16:22:24
+End date: 2026-11-03 16:22:51
+Raw value minimum: 47.2 ms
+Raw value maximum: 52.4 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 512
+Total number of values: 30
+
+Minimum:         92.2 us
+Median +- MAD:   95.6 us +- 1.4 us
+Mean +- std dev: 95.7 us +- 2.3 us
+Maximum:         102 us
+
+  0th percentile: 92.2 us (-4% of the mean) -- minimum
+  5th percentile: 92.5 us (-3% of the mean)
+ 25th percentile: 94.2 us (-2% of the mean) -- Q1
+ 50th percentile: 95.6 us (-0% of the mean) -- median
+ 75th percentile: 96.6 us (+1% of the mean) -- Q3
+ 95th percentile: 99.6 us (+4% of the mean)
+100th percentile: 102 us (+7% of the mean) -- maximum
+
+Number of outlier (out of 90.6 us..100.2 us): 1
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+surrogate_scan_baseline_short_procedural
+----------------------------------------
+
+Total duration: 2.5 sec
+Start date: 2026-11-03 16:22:54
+End date: 2026-11-03 16:23:21
+Raw value minimum: 54.5 ms
+Raw value maximum: 63.5 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2048
+Total number of values: 30
+
+Minimum:         26.6 us
+Median +- MAD:   27.3 us +- 0.5 us
+Mean +- std dev: 27.7 us +- 1.0 us
+Maximum:         31.0 us
+
+  0th percentile: 26.6 us (-4% of the mean) -- minimum
+  5th percentile: 26.8 us (-3% of the mean)
+ 25th percentile: 27.0 us (-2% of the mean) -- Q1
+ 50th percentile: 27.3 us (-1% of the mean) -- median
+ 75th percentile: 27.9 us (+1% of the mean) -- Q3
+ 95th percentile: 29.8 us (+8% of the mean)
+100th percentile: 31.0 us (+12% of the mean) -- maximum
+
+Number of outlier (out of 25.6 us..29.3 us): 2
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.
+
+native_binding_short_procedural
+-------------------------------
+
+Total duration: 2.3 sec
+Start date: 2026-11-03 16:23:24
+End date: 2026-11-03 16:23:51
+Raw value minimum: 45.7 ms
+Raw value maximum: 66.0 ms
+
+Number of calibration run: 1
+Number of run with values: 6
+Total number of run: 7
+
+Number of warmup per run: 1
+Number of value per run: 5
+Loop iterations per value: 2^14
+Total number of values: 30
+
+Minimum:         2.79 us
+Median +- MAD:   3.00 us +- 0.05 us
+Mean +- std dev: 3.11 us +- 0.28 us
+Maximum:         4.03 us
+
+  0th percentile: 2.79 us (-10% of the mean) -- minimum
+  5th percentile: 2.91 us (-6% of the mean)
+ 25th percentile: 2.96 us (-5% of the mean) -- Q1
+ 50th percentile: 3.00 us (-3% of the mean) -- median
+ 75th percentile: 3.08 us (-1% of the mean) -- Q3
+ 95th percentile: 3.72 us (+20% of the mean)
+100th percentile: 4.03 us (+30% of the mean) -- maximum
+
+Number of outlier (out of 2.78 us..3.26 us): 6
+
+WARNING: the benchmark result may be unstable
+* Not enough samples to get a stable result (95% certainly of less than 1% variation)
+
+Try to rerun the benchmark with more runs, values and/or loops.
+Run 'python3 -m pyperf system tune' command to reduce the system jitter.
+Use pyperf stats, pyperf dump and pyperf hist to analyze results.
+Use --quiet option to hide these warnings.

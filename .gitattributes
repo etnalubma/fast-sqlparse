@@ -1,0 +1,15 @@
+# Frozen hashes cover exact bytes, including upstream line endings and JSON LF.
+benchmarks/acceptance-data/** -text
+benchmarks/successor-reference-0.6.1/** whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+
+# A clean-history import introduces these verbatim upstream fixtures as new files.
+# Preserve their provenance-pinned bytes, including original whitespace quirks.
+benchmarks/acceptance-data/upstream/tests/files/function.sql whitespace=-blank-at-eol,-space-before-tab
+benchmarks/acceptance-data/upstream/tests/files/function_psql.sql whitespace=-blank-at-eol
+benchmarks/acceptance-data/upstream/tests/test_split.py whitespace=-blank-at-eof
+benchmarks/reference-0.6.1/upstream/tests/files/function.sql whitespace=-blank-at-eol,-space-before-tab
+benchmarks/reference-0.6.1/upstream/tests/files/function_psql.sql whitespace=-blank-at-eol
+benchmarks/reference-0.6.1/upstream/tests/test_split.py whitespace=-blank-at-eof
+
+# Existing PR commits still contain these verbatim historical command logs.
+benchmarks/m3-followthrough-20261117/raw/**/step-*.txt whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab

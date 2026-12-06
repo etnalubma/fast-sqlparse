@@ -1,0 +1,70 @@
+{
+  "report": "docs/sqlparse-rs-reuse-audit.md",
+  "date": "2026-11-02",
+  "upstream": {
+    "url": "https://github.com/xxf098/sqlparse",
+    "revision": "d0f12f2b4f72db1ad830d80c8508dffa9d5ad763"
+  },
+  "fast": {
+    "url": "https://github.com/etnalubma/fast-sqlparse",
+    "revision": "05415dd36aace218b6d24630c6469686cd538d48"
+  },
+  "oracle": {
+    "version": "0.6.0",
+    "revision": "2f40da99b50d81135aecf96f6b08fcfa338a96de"
+  },
+  "original_hashes": {
+    "audit.py": "c50a157c86517e9551858e8a71d10c83b42fc093e449d4e1b3fb3f22a5f2611a",
+    "frozen.py": "eefafd457c7ca0a59fda16265f10a01158c3d89649ce483352a26088e87526fa",
+    "splitter_probe.py": "8422459e37744a24194302554df186c81e06812a500879267a77a99d17161044",
+    "results-approved-canonical.json": "595831dabba4a1682310703b59ab816988955c26bd1d4b7a4e2ea3b50be4c5b8",
+    "frozen-approved-complete.json": "4e058e4923d3f971ed79ad75668f05c8de6554322fc71e860c40668eb2b935f9",
+    "splitter-probe-results.json": "4cde5ed36fee48022a75ef68900cf3eea39da544df8965d61815f92dcf4bf50b",
+    "Cargo.lock": "7bee247c0f71b213c101260fe2d0a5a2dedec8a44e4226286fcc1824602ac935",
+    "sqlparse-reuse-harness": "416298ba544e43fd02b95842e070dd617035502a730b6a408aae86dc8ac5a288",
+    "splitter_probe": "ff090097425fd4f685aff91e5336169fc8df1fcff37d2c66a58e2e42ab117a14"
+  },
+  "original_adapter_source_hashes": {
+    "src/bin/splitter_probe.rs": "13db0f17f74bb04ef1eac8c515a2bab3f01c47c9578d9a7c9ea86b1dc22bf68e",
+    "src/main.rs": "7cd6d913f880cef21d87f40076651f91f2b1eb138c6a7a76c04a4c6957d878a5"
+  },
+  "original_validator_hashes": {
+    "audit.py": "c50a157c86517e9551858e8a71d10c83b42fc093e449d4e1b3fb3f22a5f2611a",
+    "check_report.py": "9ced67b2daad99c7654c9af78bf9b57fe87e6210fc1aede766af39b0301e1dd0",
+    "frozen.py": "eefafd457c7ca0a59fda16265f10a01158c3d89649ce483352a26088e87526fa",
+    "splitter_probe.py": "8422459e37744a24194302554df186c81e06812a500879267a77a99d17161044",
+    "summarize_final.py": "fa9726f5a47cf7bc5d15d2d15d20ff1271fb8d8cc213d609b11942c30779d446",
+    "validate_final.py": "7bd132787006e3ff61f550ae84b79a8ca9a4a1023cdcbc5b01315e55e651258f",
+    "validate_frozen_tail.py": "6ee210044153c7fe9d3ffe5c123df186d1fd68794933145ece307624a96162d1"
+  },
+  "baseline_native_source_sha256": "e655a27e8cafd2e7efef89ecf18c601de81ecb1d1512a701a42978fbff70f9ce",
+  "baseline_extension_sha256": "4102cf002385d310eeb556421c4873e1a6f3b7e2d44d5f55ffe239b0f3ec884c",
+  "baseline_original_build_profile": "unknown",
+  "transformations": [
+    "audit.py: same extraction/comparisons; explicit paths/runtime verification/output",
+    "frozen.py: explicit paths/cases, incremental JSONL, remove inventory printing",
+    "splitter_probe.py: explicit paths; same token/transition comparisons",
+    "Rust adapters: same behavior; splitter path substituted in standalone build directory",
+    "validators: compact exact projections; offline provenance checks",
+    "No upstream implementation vendored; splitter included unchanged from pinned clone"
+  ],
+  "retained_source_sha256": {
+    "audit.py": "e4330f7ce6a72408884b502b04411d2c319612ffb85891d28f43c4c53ef9eb60",
+    "check_report.py": "07f01449f2b04386174c9e86f41bdf9bcef4f9b00e334fcbd8ce068118bc8c2b",
+    "common.py": "1831be23f8bbac21ba03313cae5dbac3ca6c87697ab60c14d48acdcf134c25a8",
+    "configure.py": "fc39ade80ad7722bc2fd1d59aaf23453926e8c2766c785721d7b3ee19acc086e",
+    "frozen.py": "70097402fd440e3fab08d5a16887428f3177c7cc3a3cd005df12e4cd2b5049e3",
+    "retain_evidence.py": "5ed6d63befc8719be5b7740a41ba0e6ec2352b464646d578c88d6120576c3567",
+    "splitter_probe.py": "11fd4c87e2767758b2f369e45ae1e6a251f2fd6d2de1de31fb2f263aed8180f6",
+    "summarize_final.py": "16ecee3519a5ffea8da69db21f72865870e8d3fa5950dc8d07ad20179ca419fc",
+    "validate_final.py": "90ab182d96999a7e4277164f27bf60925678139ec4307679c991ba411b2a6d6d",
+    "Cargo.toml.in": "3f24efb999a0d05a0f0a5064166424156a53c3e0d074a427c1797c00feff0ef5",
+    "Cargo.lock": "7bee247c0f71b213c101260fe2d0a5a2dedec8a44e4226286fcc1824602ac935",
+    "src/bin/splitter_probe.rs": "a96825f461422c2b994e9d3223aa02817b3226b94a25d63507a760c2c1b93fe1",
+    "src/main.rs": "5a7d593c70898ac21c97f76d0e214780afdd8ac315997b0dde66d45975e76ebb",
+    "NOTICE.md": "1e5ae46e1d976dda81fe925db7b43c6d7a5e4675691574290e2ce204b75b4942",
+    "README.md": "80cfbf8255a751462c1af609f3701f1f3bc17cf54d30704984249c0370f56402",
+    "LICENSE-python-sqlparse": "5043086e8878853d36e057299cd1c9f90384b643c17b1ad541b7aacffe447e7f",
+    "LICENSE-rust-sqlparse": "95eac16b324c635f382c5447e5dc2e10119ce7202f57e2296d5d6fe32e9e867a"
+  }
+}

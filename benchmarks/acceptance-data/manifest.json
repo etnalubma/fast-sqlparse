@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "reference": "0.6.0",
+  "upstream_commit": "2f40da99b50d81135aecf96f6b08fcfa338a96de",
+  "options": {
+    "encoding": null,
+    "strip_semicolon": false
+  },
+  "generation": {
+    "separator": "\n",
+    "index": "range(repetitions); simple uses index % 17, all others use index",
+    "encoding": "UTF-8, no BOM, no newline translation",
+    "templates": {
+      "simple": "SELECT {index} AS value, 'text;{index}' AS label FROM table_{index};",
+      "join": "SELECT a.id, b.value FROM table_a_{index} a JOIN table_b_{index} b ON a.id = b.id WHERE a.id > 0;",
+      "subquery": "SELECT id FROM table_{index} WHERE id IN (SELECT parent_id FROM child_{index} WHERE value > (SELECT AVG(value) FROM detail_{index}));",
+      "comments": "SELECT {index} /* batch comment; */ AS value, '-- text' AS label; -- attached;\n/* next statement; */ SELECT {index} AS next_value;\n-- between repetitions;\n",
+      "unicode": "SELECT {index} AS café, '値;{index}' AS label FROM table_{index};",
+      "procedural": "CREATE PROCEDURE p_{index} AS\nDECLARE x INT;\nBEGIN\n  SET x = {index}; -- initialization;\n  BEGIN\n    IF x > 0 THEN\n      SELECT CASE WHEN x = 1 THEN 'one;value' ELSE 'other;value' END;\n    ELSE\n      SELECT 'zero;value';\n    END IF;\n    CASE x WHEN 1 THEN SELECT 'one;'; ELSE SELECT 'many;'; END CASE;\n    FOR item IN items LOOP\n      SELECT 'loop;value'; /* internal; */\n    END LOOP;\n  END;\nEND;\nSELECT {index} AS after_routine;"
+    }
+  },
+  "cases": [
+    {
+      "id": "simple_1000",
+      "family": "simple",
+      "repetitions": 1000,
+      "bytes": 52229,
+      "input_sha256": "d5e05751e11d73b757ad369120a5ca4ce5312349ab1105fd00595553fe9ba51a",
+      "semicolon_characters": 2000,
+      "returned_statements": 1000,
+      "outputs": "simple_1000.json.gz",
+      "outputs_sha256": "25af0a9f40683af71a87f9fa095cf8904013cdfdad5fa073617b56fb4548ca35"
+    },
+    {
+      "id": "simple_10000",
+      "family": "simple",
+      "repetitions": 10000,
+      "bytes": 522347,
+      "input_sha256": "ca13276be4280c2fca7bcc18bfc452fb8985c1711df0a1fcda87d10477c3985d",
+      "semicolon_characters": 20000,
+      "returned_statements": 10000,
+      "outputs": "simple_10000.json.gz",
+      "outputs_sha256": "7f5ab296f118bae3c804b94d1aa7c856cd81a1177d813ea832a7c510728a11d2"
+    },
+    {
+      "id": "join_1000",
+      "family": "join",
+      "repetitions": 1000,
+      "bytes": 89779,
+      "input_sha256": "005017959945daf0a25bc901cb7b6f52054ebe5d2dcf99006e3d11dbf8161c2b",
+      "semicolon_characters": 1000,
+      "returned_statements": 1000,
+      "outputs": "join_1000.json.gz",
+      "outputs_sha256": "16145cfbf62a607e6020138273fdd160d0db5fd8d50c8383ddbdddf33c990f0b"
+    },
+    {
+      "id": "join_10000",
+      "family": "join",
+      "repetitions": 10000,
+      "bytes": 917779,
+      "input_sha256": "ad7a0a3e92c7c710d4a0ecb7f83ceef09fe37a6127d8dc78e731cb10bf704007",
+      "semicolon_characters": 10000,
+      "returned_statements": 10000,
+      "outputs": "join_10000.json.gz",
+      "outputs_sha256": "32ad01aa2e09acff0458b2856c3718666c2c3a8fd05f5c4765703ef4eb92b460"
+    },
+    {
+      "id": "subquery_1000",
+      "family": "subquery",
+      "repetitions": 1000,
+      "bytes": 121669,
+      "input_sha256": "9be71bbb6037b572b8448176f4d995acfffd96b95422f07fc54b1c21b58a4f3a",
+      "semicolon_characters": 1000,
+      "returned_statements": 1000,
+      "outputs": "subquery_1000.json.gz",
+      "outputs_sha256": "7b621b08a968bd4392d1a3422aaaca85c1d2daba9d11df078f7711aa48c5bcda"
+    },
+    {
+      "id": "subquery_10000",
+      "family": "subquery",
+      "repetitions": 10000,
+      "bytes": 1246669,
+      "input_sha256": "3aaa7675eb18f139534b434d8074961ce740eff849f1deda648c23dab421c669",
+      "semicolon_characters": 10000,
+      "returned_statements": 10000,
+      "outputs": "subquery_10000.json.gz",
+      "outputs_sha256": "d4150ab70f27d79724263a1c4dfb1e9cffd1c833f4da425f29ec7e9e0ba71972"
+    },
+    {
+      "id": "comments_1000",
+      "family": "comments",
+      "repetitions": 1000,
+      "bytes": 147779,
+      "input_sha256": "1cc1315d1eb19dbfb26cc6292e149901ee1e2bf4072418073ffabe4908c548ff",
+      "semicolon_characters": 6000,
+      "returned_statements": 2001,
+      "outputs": "comments_1000.json.gz",
+      "outputs_sha256": "4fdb2a1ecf0556e8147cd0179f81beb07f02871ec006e1dc1b7718904b1d25e6"
+    },
+    {
+      "id": "comments_10000",
+      "family": "comments",
+      "repetitions": 10000,
+      "bytes": 1497779,
+      "input_sha256": "312ef515fbf9e3325be3741402ec65df1c9ec3fb720b7b8d769cc3d7b06536d9",
+      "semicolon_characters": 60000,
+      "returned_statements": 20001,
+      "outputs": "comments_10000.json.gz",
+      "outputs_sha256": "fad9c901689efa30dfe66a77edcf62634fa9c1452a669107194afe84acd64728"
+    },
+    {
+      "id": "unicode_1000",
+      "family": "unicode",
+      "repetitions": 1000,
+      "bytes": 55669,
+      "input_sha256": "744bc10b5b00e0194212735287d11145cca694d0abce6288341e54441e1e6b29",
+      "semicolon_characters": 2000,
+      "returned_statements": 1000,
+      "outputs": "unicode_1000.json.gz",
+      "outputs_sha256": "15c4b8522abea042f3ecdb3c00d9a9baa92e8655038b961597e049f112baf620"
+    },
+    {
+      "id": "unicode_10000",
+      "family": "unicode",
+      "repetitions": 10000,
+      "bytes": 586669,
+      "input_sha256": "811a34291227818e4ed9fabf18cd2e202c05a42f01ecdc153206e6b80c1f54c3",
+      "semicolon_characters": 20000,
+      "returned_statements": 10000,
+      "outputs": "unicode_10000.json.gz",
+      "outputs_sha256": "62783a889943c9f26d5008dd22df59391d112c3b333242a3f21769047d463754"
+    },
+    {
+      "id": "procedural_1000",
+      "family": "procedural",
+      "repetitions": 1000,
+      "bytes": 418669,
+      "input_sha256": "ed38ec8f0baa3c9a3c9a64eb77cd4c83fb5f6074a1f118b79d03e0675cd6ab64",
+      "semicolon_characters": 21000,
+      "returned_statements": 2000,
+      "outputs": "procedural_1000.json.gz",
+      "outputs_sha256": "1d0081438e345303dd9c151a8a5648a62c1a430b0fcbee218117dae591f36c87"
+    },
+    {
+      "id": "procedural_10000",
+      "family": "procedural",
+      "repetitions": 10000,
+      "bytes": 4216669,
+      "input_sha256": "905dcc542127237e30ce0a1ff301f3ef229ecceaf6a33112086111a6de707a9e",
+      "semicolon_characters": 210000,
+      "returned_statements": 20000,
+      "outputs": "procedural_10000.json.gz",
+      "outputs_sha256": "9c657c334d3ca7c513d69e5060878ddc4eb5e1f48aed28de8437f744a7bac5fd"
+    }
+  ]
+}

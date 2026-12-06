@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "status": "frozen before candidate performance evaluation",
+  "frozen_on": "2026-11-17",
+  "reference": "sqlparse==0.6.1",
+  "owned_baseline": "fast_sqlparse.parse() through the Python-owned lexer, statement splitter, and grouping passes",
+  "shared_workload_manifest": "benchmarks/m3-b-formatting-workloads-20261114.json",
+  "candidate": "group_identifier_list",
+  "profile_report": "benchmarks/m3-c-owned-profile-20261117-v2.json",
+  "selection_basis": "The owned-call profile measured group_identifier_list at 6.5% of inclusive pass time on wide_synthetic_900 and 6.1% on multi_synthetic_100. It was selected as one bounded list-grouping pass from those complete-call profiles; all timing inputs were frozen before candidate timing.",
+  "profile_cases": [
+    "short_query",
+    "nested_40",
+    "real_function_psql",
+    "real_unicode_and_comments",
+    "real_mysql_handler_8",
+    "multi_synthetic_100",
+    "real_huge_select",
+    "wide_synthetic_900"
+  ],
+  "timing_cases": [
+    "short_query",
+    "nested_12",
+    "nested_40",
+    "real_function_psql",
+    "real_unicode_and_comments",
+    "real_mysql_handler_1",
+    "real_mysql_handler_8",
+    "real_casewhen_procedure_4",
+    "multi_synthetic_20",
+    "multi_synthetic_100",
+    "real_huge_select",
+    "wide_synthetic_250",
+    "wide_synthetic_900"
+  ],
+  "success_families": {
+    "multi_statement": [
+      "real_mysql_handler_1",
+      "real_mysql_handler_8",
+      "real_casewhen_procedure_4",
+      "multi_synthetic_20",
+      "multi_synthetic_100"
+    ],
+    "wide_statement": [
+      "real_huge_select",
+      "wide_synthetic_250",
+      "wide_synthetic_900"
+    ]
+  },
+  "regression_families": [
+    "short",
+    "nested",
+    "procedural",
+    "unicode_comments"
+  ],
+  "memory_cases": [
+    "multi_memory_1200_long_names",
+    "wide_memory_600_long_names"
+  ],
+  "summary_method": {
+    "complete_call": "time fast_sqlparse.parse(sql) including owned scanning, statement segmentation, all grouping, Python dispatch, conversion, and allocation",
+    "case_median": "median of 7 individually timed public parse calls per case and backend; preserve every sample",
+    "family_ratio": "unweighted geometric mean of candidate-median / owned-median for every case in the family",
+    "success_gate": "multi_statement and wide_statement ratios must each be <= 0.80 in two separate runs",
+    "regression_gate": "each selected short, nested, procedural, and unicode_comments family ratio must be <= 1.10; include all selected cases in each family",
+    "memory_protocol": "five fresh child processes per backend and case; prepare input, warm a short parse, record Linux VmHWM, retain one complete parsed result, then record final VmHWM including native allocations",
+    "memory_gate": "candidate total process peak must be <= 1.20x owned peak on both meaningful probes; if the parse does not raise the high-water mark beyond the warmed baseline, memory evidence is inconclusive",
+    "timing_profile": "release extension, separate owned/candidate processes per run, no competing acceptance timing on the host"
+  },
+  "scope": "One experimental grouping pass only. Do not revise the workload set, sizes, family selection, or gate after candidate results are observed. Memory probes are excluded from timing-family summaries."
+}

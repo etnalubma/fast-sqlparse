@@ -1,0 +1,378 @@
+{
+  "archive": "../research/issue-50/sqlparse-0.6.1-09dbe1ee.tar.gz",
+  "archive_sha256": "79939c629412a69f7328d09486b5cf7c7180fb91a22367dc9f7ba09c0c25b02d",
+  "attribution": "sqlparse contributors; see the unmodified upstream LICENSE and AUTHORS in the archive",
+  "license": "BSD-3-Clause",
+  "reference_commit": "09dbe1eec31ed1b3cd05366748865f11ba427d32",
+  "reference_version": "0.6.1",
+  "runtime_owned_files": [
+    "python/fast_sqlparse/__init__.py",
+    "python/fast_sqlparse/__main__.py",
+    "python/fast_sqlparse/cli.py",
+    "python/fast_sqlparse/engine/__init__.py",
+    "python/fast_sqlparse/engine/filter_stack.py",
+    "python/fast_sqlparse/engine/grouping.py",
+    "python/fast_sqlparse/engine/statement_splitter.py",
+    "python/fast_sqlparse/exceptions.py",
+    "python/fast_sqlparse/filters/__init__.py",
+    "python/fast_sqlparse/filters/aligned_indent.py",
+    "python/fast_sqlparse/filters/others.py",
+    "python/fast_sqlparse/filters/output.py",
+    "python/fast_sqlparse/filters/reindent.py",
+    "python/fast_sqlparse/filters/right_margin.py",
+    "python/fast_sqlparse/filters/tokens.py",
+    "python/fast_sqlparse/formatter.py",
+    "python/fast_sqlparse/keywords.py",
+    "python/fast_sqlparse/lexer.py",
+    "python/fast_sqlparse/sql.py",
+    "python/fast_sqlparse/tokens.py",
+    "python/fast_sqlparse/utils.py"
+  ],
+  "schema": 1,
+  "source_mapping": [
+    {
+      "local_modifications": "Added owned parse, format, split transition and S11 CLI/module exports; retains owned compatibility execution and enables guarded native flat-SELECT formatting after the isolated formatter investment GO, with strict normalized-option, lexer-instance, pipeline-callback and grouping-limit boundaries. S13 restores the upstream notice and exposes the installed successor distribution version. M3-A adds resumable native scanner token delivery for eligible parse/parsestream calls while preserving Python segmentation/grouping and owned fallback; M3-D adds per-operation parse/parsestream stage-route diagnostics. Issue #113 adds disabled private statement-batch selection for investigation.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/__init__.py",
+      "owned_sha256": "b3e454e76067bba9c5caf3820c7224f6fef739d1575259e9b05c01f2506ff83c",
+      "reference_path": "sqlparse/__init__.py",
+      "reference_sha256": "64510252a1dbc3fac769521b1de2c007c9b9e9906229e4090ca036abdafafefc"
+    },
+    {
+      "local_modifications": "Module entry point imports owned CLI main; upstream copyright and license retained.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/__main__.py",
+      "owned_sha256": "60ddd1f4039985a70518623ab2728b3c8700e2da0a57a082bb64720ffa68d934",
+      "reference_path": "sqlparse/__main__.py",
+      "reference_sha256": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c"
+    },
+    {
+      "local_modifications": "Adapted CLI parser and file-processing behavior to successor formatting, command identity and distribution version; strips file/output/encoding controls after decoding and validation so the accepted normalized bundle can use native formatting, preserving file/error behavior; upstream notice retained.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/cli.py",
+      "owned_sha256": "da4883e894a84a30224719b901323a85744426f4bfe4302bd59c08a33611cfd6",
+      "reference_path": "sqlparse/cli.py",
+      "reference_sha256": "12e5ebac08d0f214324f5947e7a8cd0bfa25f0641f70db4145e897c24b66ca38"
+    },
+    {
+      "local_modifications": "Owned package exports FilterStack, StatementSplitter, and the S6 grouping module; upstream copyright and license header retained.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/engine/__init__.py",
+      "owned_sha256": "41f9ae612f88e83ca3cabafb1cc451c14102d5ba042c9c940c64ea2e00f2d69a",
+      "reference_path": "sqlparse/engine/__init__.py",
+      "reference_sha256": "addb65ec5d5cbeb91b1379e05a4cc5841f2b81c6006498216c28b42f9376e086"
+    },
+    {
+      "local_modifications": "Imports migrated to owned lexer, splitter and exception; grouping is resolved lazily; owned trailing-semicolon filter avoids the S7 filter package dependency; the M3-A parse route can supply a resumable native token stream while Python continues segmentation/grouping; the disabled M3-C pass-plan experiment can elide proven no-op passes on eligible native-delivered statements; issue #113 can privately select native statement batches without preprocess filters, scoped to the private factory source so custom token metadata cannot select segmentation; upstream copyright and license header retained.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/engine/filter_stack.py",
+      "owned_sha256": "195f93bd5d732a3e6904b17d6f6e7dca9d7e2edf53c246036a9154512ec0af41",
+      "reference_path": "sqlparse/engine/filter_stack.py",
+      "reference_sha256": "a80d0c95a4d2377ac36b76944ec5be1b9c976d9b7ac67099944b0a4c630ef949"
+    },
+    {
+      "local_modifications": "Implemented the 25 directly callable grouping passes against owned token/tree classes, limits, and public group pipeline; retains disabled M3-C identifier-list and no-op planning experiments. Issue #114 enables the snapshot-once 14-pass native grouping cluster on Python-owned trees after final-source numerical/RSS acceptance with ADR 0005 control variance accepted, adding pre-mutation guards for customized grouping functions, token/tree classes and token-type interfaces. Subsequent review repair independently snapshots list-valued marker entries to detect in-place customization; its separately approved final-source window passes numerical, worker-quality and meaningful-RSS gates with ADR 0005 control variance accepted. Direct-pass APIs remain owned; upstream copyright and license header retained.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/engine/grouping.py",
+      "owned_sha256": "192e8405933972ae0690b52d18fadad41233fabb9b04619990a64c1379bf4f6d",
+      "reference_path": "sqlparse/engine/grouping.py",
+      "reference_sha256": "d0912101c641e5da59b0c14c6c24a7ad5abcc7a9e60b22b6574ee98bbf9d83f7"
+    },
+    {
+      "local_modifications": "Imports migrated to owned sql and token types; statement segmentation retains upstream state transitions and signals lazy resume to the native token cursor; upstream copyright and license header retained.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/engine/statement_splitter.py",
+      "owned_sha256": "fb6d4057a4520feafbc1fb36818762bfb8840da78c646d69fc63c636b8581727",
+      "reference_path": "sqlparse/engine/statement_splitter.py",
+      "reference_sha256": "9ac9c2b6cce644ce23316b45726c376e81518e0cfd708d9dc340bf057f460008"
+    },
+    {
+      "local_modifications": "Adopted without behavioral changes; upstream copyright and license header retained.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/exceptions.py",
+      "owned_sha256": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+      "reference_path": "sqlparse/exceptions.py",
+      "reference_sha256": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3"
+    },
+    {
+      "local_modifications": "Owned exports for lexical, grouped, reindent, aligned-indent, serializer, and right-margin filters.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/filters/__init__.py",
+      "owned_sha256": "9cae3ed89f991efceb5d220cfaf14362b52dc4935c9b7dd8288b898fc5853761",
+      "reference_path": "sqlparse/filters/__init__.py",
+      "reference_sha256": "1929b7ad7378aac403cf8278344c5617d58cd15ac776c63449597b17dbea28f9"
+    },
+    {
+      "local_modifications": "Adopted aligned indentation filter with owned imports; upstream copyright and license retained.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/filters/aligned_indent.py",
+      "owned_sha256": "00fe39d3f63bb0a7c3698e4fb8c750dc4832d5c2fb933fc99e40bfc95affe841",
+      "reference_path": "sqlparse/filters/aligned_indent.py",
+      "reference_sha256": "23dcdb651641c60bc57dc0e8e8e5a9f76ae67191842e4e5a24ae447e93d4d782"
+    },
+    {
+      "local_modifications": "Owned SerializerUnicode, comment-removal, operator-spacing, whitespace-normalization, and trailing-semicolon filters; comment replacement preserves tree parent links.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/filters/others.py",
+      "owned_sha256": "336d79fca28ca046c26c3ad48d2c4a32e3eca72387b87d5c20594ec433b157a2",
+      "reference_path": "sqlparse/filters/others.py",
+      "reference_sha256": "149b67e100e36267ef3e30d831b74d73aa94ebdee9cfabafba91b4d298ece177"
+    },
+    {
+      "local_modifications": "Adopted OutputFilter and Python/PHP serializers with imports migrated to owned sql/token modules; upstream copyright and license header retained.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/filters/output.py",
+      "owned_sha256": "7514defa7930d28fe7686c342b571fb82910396b535e8a730f9e279a0d4d1449",
+      "reference_path": "sqlparse/filters/output.py",
+      "reference_sha256": "9f5ca03a1e619c4b5ca3ae32c54b82cda32db852ea4e81cd7135666e5f962382"
+    },
+    {
+      "local_modifications": "Adopted reindent filter and upstream backward line walk with owned imports; upstream copyright and license retained.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/filters/reindent.py",
+      "owned_sha256": "4b143bbebfd991380f60d39b8c0933e08a6839eccbbf5fd991f311d8420241dd",
+      "reference_path": "sqlparse/filters/reindent.py",
+      "reference_sha256": "451b2f5cc348c1a60ec1a361b324067178ed72d3ad47abc61016c5c8bd14c43e"
+    },
+    {
+      "local_modifications": "Owned compatibility class preserves the reference's active-option NotImplementedError at statement-processing time.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/filters/right_margin.py",
+      "owned_sha256": "25f596ca2199f7e015f26b44545a17f48f827ea834278ee27a7e05c91c5e4aa9",
+      "reference_path": "sqlparse/filters/right_margin.py",
+      "reference_sha256": "b2bfa723e24ba2658e40b4098255e44133bd4bd274aeb2736f5bc75518785190"
+    },
+    {
+      "local_modifications": "Adopted keyword/identifier casing and string truncation filters with imports migrated to owned token types; upstream copyright and license header retained.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/filters/tokens.py",
+      "owned_sha256": "57f03e0a745c4a5233c92c2598cf10675dfa28d0a11ee9d71bb33ff216c1475d",
+      "reference_path": "sqlparse/filters/tokens.py",
+      "reference_sha256": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9"
+    },
+    {
+      "local_modifications": "Adopted reference option validation and owned lexical/grouped filter stack, including reindent modes and reference filter ordering.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/formatter.py",
+      "owned_sha256": "6f9e474c09816ecf8af6c6930c577acc281d3da1e3af17f87432ff4fc54de501",
+      "reference_path": "sqlparse/formatter.py",
+      "reference_sha256": "5f19e95059dff75799376e173db583458937d2ee279ec3e47539f466b883562a"
+    },
+    {
+      "local_modifications": "Import migrated to owned tokens; upstream copyright and license header retained.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/keywords.py",
+      "owned_sha256": "ac2aef29afc453ee0e1e991c631ba1788cb55811ffb1569c93b1218b8b1108eb",
+      "reference_path": "sqlparse/keywords.py",
+      "reference_sha256": "681939d424c60fe70eb9b543d6e4b4a88d1417d4ee1ba99a08de41e6c4a1a9b3"
+    },
+    {
+      "local_modifications": "Imports migrated to owned keywords, tokens and utils; issue #113 adds a disabled private public-token cursor switch and full-source character-offset continuation for live configuration changes; upstream copyright and license header retained.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/lexer.py",
+      "owned_sha256": "88abc1c12bee4fd5fecf82747fd1617461f5f5f73df9f1d1ad50bcf04f9f746f",
+      "reference_path": "sqlparse/lexer.py",
+      "reference_sha256": "86c32dd25e3273149f6c6a163c8fd0dbdae399de494b2e2bdfec9f4fbde5817c"
+    },
+    {
+      "local_modifications": "Imports migrated to owned tokens and utils; one long condition wrapped without behavioral change; upstream copyright and license header retained.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/sql.py",
+      "owned_sha256": "8cc4adeec9386710c442c1eea6d28db5bbf63cc78f17806278e2d3021fcbd15f",
+      "reference_path": "sqlparse/sql.py",
+      "reference_sha256": "9e8e78ab0f25c2cc7456c83218c5d14f1656070ee60c32b70246a26bba10d009"
+    },
+    {
+      "local_modifications": "Adopted without behavioral changes; upstream copyright and license header retained.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/tokens.py",
+      "owned_sha256": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+      "reference_path": "sqlparse/tokens.py",
+      "reference_sha256": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a"
+    },
+    {
+      "local_modifications": "Adopted without behavioral changes; upstream copyright and license header retained.",
+      "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
+      "owned_path": "python/fast_sqlparse/utils.py",
+      "owned_sha256": "218130ea1c50b9df5979f02b938d808ca5dffd5f78d61e05a5be858008dcd7d9",
+      "reference_path": "sqlparse/utils.py",
+      "reference_sha256": "218130ea1c50b9df5979f02b938d808ca5dffd5f78d61e05a5be858008dcd7d9"
+    }
+  ],
+  "test_files": [
+    {
+      "adapted_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "tests/__init__.py",
+      "transform": "tokenizer-based Python namespace/module-path rewrite",
+      "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "adapted_sha256": "78a520624361004ba4d9928e332b8df9e99279bff81d73aa735e58b8fc4d7f60",
+      "path": "tests/conftest.py",
+      "transform": "tokenizer-based Python namespace/module-path rewrite",
+      "upstream_sha256": "78a520624361004ba4d9928e332b8df9e99279bff81d73aa735e58b8fc4d7f60"
+    },
+    {
+      "adapted_sha256": "477c6e434484000c6d34d8a1189b636c8595a906bbfdaead27110d33be192361",
+      "path": "tests/files/_Make_DirEntry.sql",
+      "transform": "byte-identical fixture",
+      "upstream_sha256": "477c6e434484000c6d34d8a1189b636c8595a906bbfdaead27110d33be192361"
+    },
+    {
+      "adapted_sha256": "eaf3ccbbe3e8a519ec00d95e875cf2063da21be757e85fdd15c3e11627ca350f",
+      "path": "tests/files/begintag.sql",
+      "transform": "byte-identical fixture",
+      "upstream_sha256": "eaf3ccbbe3e8a519ec00d95e875cf2063da21be757e85fdd15c3e11627ca350f"
+    },
+    {
+      "adapted_sha256": "d2deb7406afd541424617d618413d632b079bd650622a58d797df197f92eead2",
+      "path": "tests/files/begintag_2.sql",
+      "transform": "byte-identical fixture",
+      "upstream_sha256": "d2deb7406afd541424617d618413d632b079bd650622a58d797df197f92eead2"
+    },
+    {
+      "adapted_sha256": "e2fffb5d1c32f750b652231ef6a8267797f91d902dd5fbd09cdafa1490d7a9f5",
+      "path": "tests/files/casewhen_procedure.sql",
+      "transform": "byte-identical fixture",
+      "upstream_sha256": "e2fffb5d1c32f750b652231ef6a8267797f91d902dd5fbd09cdafa1490d7a9f5"
+    },
+    {
+      "adapted_sha256": "77d2a0426573b95fea0f33ff300d29d8779d69f4d6aae52588d45832cc97a7f9",
+      "path": "tests/files/dashcomment.sql",
+      "transform": "byte-identical fixture",
+      "upstream_sha256": "77d2a0426573b95fea0f33ff300d29d8779d69f4d6aae52588d45832cc97a7f9"
+    },
+    {
+      "adapted_sha256": "b46e2aa2afd9973c1ecf6a1778b65c1b9c32eac1679d2dd733bff93bd8f71403",
+      "path": "tests/files/encoding_gbk.sql",
+      "transform": "byte-identical fixture",
+      "upstream_sha256": "b46e2aa2afd9973c1ecf6a1778b65c1b9c32eac1679d2dd733bff93bd8f71403"
+    },
+    {
+      "adapted_sha256": "abd229df1799a0e3cacf0262439ac446a6f9e1475a061a836d54f7bf71537dce",
+      "path": "tests/files/encoding_utf8.sql",
+      "transform": "byte-identical fixture",
+      "upstream_sha256": "abd229df1799a0e3cacf0262439ac446a6f9e1475a061a836d54f7bf71537dce"
+    },
+    {
+      "adapted_sha256": "f7ebcddcfa7366ac9ef1f2042e85980b9d1b709376504fbcac2fbaf31d500438",
+      "path": "tests/files/function.sql",
+      "transform": "byte-identical fixture",
+      "upstream_sha256": "f7ebcddcfa7366ac9ef1f2042e85980b9d1b709376504fbcac2fbaf31d500438"
+    },
+    {
+      "adapted_sha256": "374d3ad5a85b295656c80891414575d2e914b7d44441cf0c301c8ba7823ba6e2",
+      "path": "tests/files/function_psql.sql",
+      "transform": "byte-identical fixture",
+      "upstream_sha256": "374d3ad5a85b295656c80891414575d2e914b7d44441cf0c301c8ba7823ba6e2"
+    },
+    {
+      "adapted_sha256": "ca09b0d5ec71d6b14c3547bd1f50bbb43a3c41c67a82ea7da7925b4a360978eb",
+      "path": "tests/files/function_psql2.sql",
+      "transform": "byte-identical fixture",
+      "upstream_sha256": "ca09b0d5ec71d6b14c3547bd1f50bbb43a3c41c67a82ea7da7925b4a360978eb"
+    },
+    {
+      "adapted_sha256": "ab11189f23be717c821e84b61a43d65be26898aab0ddc3312dd4c017460e8eb2",
+      "path": "tests/files/function_psql3.sql",
+      "transform": "byte-identical fixture",
+      "upstream_sha256": "ab11189f23be717c821e84b61a43d65be26898aab0ddc3312dd4c017460e8eb2"
+    },
+    {
+      "adapted_sha256": "855912b6749f5252ee5a9d0a701e3fd00e8436b50953d4cb21ad66e8bab836dc",
+      "path": "tests/files/function_psql4.sql",
+      "transform": "byte-identical fixture",
+      "upstream_sha256": "855912b6749f5252ee5a9d0a701e3fd00e8436b50953d4cb21ad66e8bab836dc"
+    },
+    {
+      "adapted_sha256": "2833206b9559cbbac1bb0cb9c15fb66a593528ec47ae5b8168a56550903658e7",
+      "path": "tests/files/huge_select.sql",
+      "transform": "byte-identical fixture",
+      "upstream_sha256": "2833206b9559cbbac1bb0cb9c15fb66a593528ec47ae5b8168a56550903658e7"
+    },
+    {
+      "adapted_sha256": "120212421cbff79b576e173d5e6f2bdd45d8a7e06cfc8379e595cdea6ee58cec",
+      "path": "tests/files/multiple_case_in_begin.sql",
+      "transform": "byte-identical fixture",
+      "upstream_sha256": "120212421cbff79b576e173d5e6f2bdd45d8a7e06cfc8379e595cdea6ee58cec"
+    },
+    {
+      "adapted_sha256": "70142d797ca7acf904e77aaec0587fd578f5ce134860fd81fbe98166fcd87157",
+      "path": "tests/files/mysql_handler.sql",
+      "transform": "byte-identical fixture",
+      "upstream_sha256": "70142d797ca7acf904e77aaec0587fd578f5ce134860fd81fbe98166fcd87157"
+    },
+    {
+      "adapted_sha256": "8d1fdb5798c601f75f6bbcc750d07544ea47452e78687151a39fd7eb3c4a64bb",
+      "path": "tests/files/stream.sql",
+      "transform": "byte-identical fixture",
+      "upstream_sha256": "8d1fdb5798c601f75f6bbcc750d07544ea47452e78687151a39fd7eb3c4a64bb"
+    },
+    {
+      "adapted_sha256": "46f1d9cafe3b6f90ee79096e434f4509f5fa725f9c1b307e9180b8e2318a90b2",
+      "path": "tests/files/test_cp1251.sql",
+      "transform": "byte-identical fixture",
+      "upstream_sha256": "46f1d9cafe3b6f90ee79096e434f4509f5fa725f9c1b307e9180b8e2318a90b2"
+    },
+    {
+      "adapted_sha256": "8dda26aeb1a8faccaa8ce85f1914e25f47672f83026f43c06c1d82185d23fe04",
+      "path": "tests/test_cli.py",
+      "transform": "tokenizer-based Python namespace/module-path rewrite",
+      "upstream_sha256": "7cb987b0bccf0bf860a67a06f72ddc2b8767ef3a8d26441c475bf03c749ccda2"
+    },
+    {
+      "adapted_sha256": "3ff0450bfdd5fe557a3f3e94485a9af05a6035df1f63f4e496fdd7798d2d4604",
+      "path": "tests/test_dos_prevention.py",
+      "transform": "tokenizer-based Python namespace/module-path rewrite",
+      "upstream_sha256": "20f41010d33f4a2ebdb8b3b06b646c8c6d8a7ac5072dc9f64e3e68b412b173db"
+    },
+    {
+      "adapted_sha256": "237524dfa26772f6b97335f2a6c25428c1d3eb9d8927c6f018cfebd8d436cca4",
+      "path": "tests/test_format.py",
+      "transform": "tokenizer-based Python namespace/module-path rewrite",
+      "upstream_sha256": "9b025aabc7c291bf9b158bb763d44fe748f5605fcca24e6e4791b7c73f450899"
+    },
+    {
+      "adapted_sha256": "7987e179f3a1577ce87eb56e44d444a8d81424c89621498df7447df3b1a26699",
+      "path": "tests/test_grouping.py",
+      "transform": "tokenizer-based Python namespace/module-path rewrite",
+      "upstream_sha256": "d8a53b590c5811c904834fcfa5be2af3c48c0bc79fd4fcf4759aa47ff2a8c7f1"
+    },
+    {
+      "adapted_sha256": "dcbe8da103f7f6982318bdfa431b9d97dd0fd5f80b2c81f8097d218adb5cb9ed",
+      "path": "tests/test_keywords.py",
+      "transform": "tokenizer-based Python namespace/module-path rewrite",
+      "upstream_sha256": "149f6845de1ae252a0265cf3e91086c6259c131c0f7f7a7518ea628e7ad399a3"
+    },
+    {
+      "adapted_sha256": "4131c9acd37fa72eb571a96bc0dc30b8d71b3d546de0b96fd195d6ba02de02ea",
+      "path": "tests/test_parse.py",
+      "transform": "tokenizer-based Python namespace/module-path rewrite",
+      "upstream_sha256": "1a6b78f29812893ccf6b3bffd6aaeb7eff4f42c97558c3d1a8034ed5aa190369"
+    },
+    {
+      "adapted_sha256": "9dbdcbb6d104840d15d3905f3cfd3a86c48beed25ed0dde60b60b06480f5fc59",
+      "path": "tests/test_regressions.py",
+      "transform": "tokenizer-based Python namespace/module-path rewrite",
+      "upstream_sha256": "46f8ac78bd9e25902555a4179ed90ccd8b9f0e3ecb2c8b1ca1d8f93d9da62654"
+    },
+    {
+      "adapted_sha256": "4bd1ddae8da76e871bcf168fa4f36ad33adefdee2afa0a6209dd60b966f1b970",
+      "path": "tests/test_split.py",
+      "transform": "tokenizer-based Python namespace/module-path rewrite",
+      "upstream_sha256": "319bc358707464121ef4d89a49628f924ffc0a9c579292e9ff0cb05a2f0b2f28"
+    },
+    {
+      "adapted_sha256": "d4a04a3287fd37fb4c4333d6f30a0bd20bc57fc7f2cad966aeea79deb91b0bde",
+      "path": "tests/test_tokenize.py",
+      "transform": "tokenizer-based Python namespace/module-path rewrite",
+      "upstream_sha256": "d619fec885399357bb64085d8b715e9ffa726fe55eb8f66710a52089d1425df2"
+    },
+    {
+      "adapted_sha256": "b496bc037efd22b9471d7e8fff84de2c1afdbf1ba4a0e81310d7fe540c40ebbf",
+      "path": "tests/test_utils.py",
+      "transform": "tokenizer-based Python namespace/module-path rewrite",
+      "upstream_sha256": "0eade88b189ee58dcb1f9ab9a9a950d7aa9a0745c8a2bb8b3b8be912c675322e"
+    }
+  ]
+}

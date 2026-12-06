@@ -1,0 +1,31 @@
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    # The exact reference version defines the compatibility contract. Security
+    # alerts remain enabled; a reference upgrade requires compatibility review.
+    ignore:
+      - dependency-name: sqlparse
+        update-types: [version-update:semver-major, version-update:semver-minor, version-update:semver-patch]
+    groups:
+      python-routine:
+        update-types: [minor, patch]
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      rust-routine:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      actions-routine:
+        update-types: [minor, patch]

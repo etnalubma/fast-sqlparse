@@ -1,0 +1,1198 @@
+{
+  "schema": 1,
+  "baseline_sha256": "13073b386b326d4363e25100d699a01f5397c1dc847252045a9a5f779fd759b4",
+  "algorithm": "deterministic chunk deletion, then single-character fixed point",
+  "claim": "deletion-minimal witnesses; root-cause equivalence is not claimed",
+  "witnesses": [
+    {
+      "original_input_sha256": "6ac2f87c89404996cab78de49090b7634734b2c846143d2dd48be305ed087a09",
+      "case_ids": [
+        "family/subquery/1/strip=False",
+        "family/subquery/1/strip=True"
+      ],
+      "sql": "IN",
+      "sha256": "fed1d872f6d540f4118582ec694270274e987b12f5dfe2057dddf1e12df2761a"
+    },
+    {
+      "original_input_sha256": "97c23ee78a59326d178bb07321dcfad5c6cf00be3e2532471cec9129df33d9d9",
+      "case_ids": [
+        "family/procedural/1/strip=False",
+        "family/procedural/1/strip=True"
+      ],
+      "sql": "END LOOP",
+      "sha256": "673a864f441bf83f21e3caa588f509a95f0cdc7ae13b44b99459915e7eae9709"
+    },
+    {
+      "original_input_sha256": "1c3252178cd537680c7d00eb1cae07e643a9a19dd1c6a6ffe5d9db09bfadac3e",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_tokenize_inline_keywords/3/strip=False",
+        "upstream/test_tokenize.py/test_tokenize_inline_keywords/3/strip=True"
+      ],
+      "sql": "left",
+      "sha256": "360f84035942243c6a36537ae2f8673485e6c04455a0a85a0db19690f2541480"
+    },
+    {
+      "original_input_sha256": "8a9820c579d09d5616fde2178dbc4561af826cd6a32943030c94405080921367",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_tokenize_negative_numbers/0/strip=False",
+        "upstream/test_tokenize.py/test_tokenize_negative_numbers/0/strip=True"
+      ],
+      "sql": "-1",
+      "sha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+    },
+    {
+      "original_input_sha256": "3b833cd11eb41999f6d36b4857b49c9790e4dc55075e70aec769f33010ddc586",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_join/1/strip=False",
+        "upstream/test_tokenize.py/test_parse_join/1/strip=True"
+      ],
+      "sql": "LEFT",
+      "sha256": "2cba9d25c1eaf7f3ef0e86b1562165b1d66e950ff5155de71b68049916145faf"
+    },
+    {
+      "original_input_sha256": "240d4a47f87eb51efaa6958bea229eafda50d8976db164665698ca08b237abde",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_join/2/strip=False",
+        "upstream/test_tokenize.py/test_parse_join/2/strip=True"
+      ],
+      "sql": "OUT",
+      "sha256": "c57929ed14088114883b23815775f37cb9f7d10c96f23b3cb2c1a3e375a6bbcc"
+    },
+    {
+      "original_input_sha256": "85b42068931473c59a63262afb2143d0016e44811c5c2d24cf61c2fd90929215",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_join/3/strip=False",
+        "upstream/test_tokenize.py/test_parse_join/3/strip=True"
+      ],
+      "sql": "OUT",
+      "sha256": "c57929ed14088114883b23815775f37cb9f7d10c96f23b3cb2c1a3e375a6bbcc"
+    },
+    {
+      "original_input_sha256": "fc5333933eccfdd2aafb7b0ea66205ba491b781eda211cb3faadbd2480128bb5",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_join/4/strip=False",
+        "upstream/test_tokenize.py/test_parse_join/4/strip=True"
+      ],
+      "sql": "NATURAL",
+      "sha256": "598b43510a4684e8628fa52ce52d2598bc1517920b8ccbb2b38fef2cfc4666bd"
+    },
+    {
+      "original_input_sha256": "02bfd296fcc22bb7807c058f5dd228d36f17b16ad16a47366ad02e582954a560",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_join/5/strip=False",
+        "upstream/test_tokenize.py/test_parse_join/5/strip=True"
+      ],
+      "sql": "CROSS",
+      "sha256": "083bbf4418331fa166ec5230faa5cb395da87e125abfd3d6c93028a3ffb9739e"
+    },
+    {
+      "original_input_sha256": "b8ef6e80c101a4fb0fdf009373e853bb1d8f14ba7b644846af9b6431215caa2a",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_join/6/strip=False",
+        "upstream/test_tokenize.py/test_parse_join/6/strip=True"
+      ],
+      "sql": "STRAIGHT JOIN",
+      "sha256": "8d4c52ac138cc9c8fd6773837d279f195c945526d202f37d25893dae6e42b218"
+    },
+    {
+      "original_input_sha256": "0aff105f7dd5f9ac3b81743a18daf8f4ebb995f81d00412db1abcf5a6a8ffd3a",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_join/7/strip=False",
+        "upstream/test_tokenize.py/test_parse_join/7/strip=True"
+      ],
+      "sql": "INNER",
+      "sha256": "67f54b7b0d74da6602b82b039ebea3b6ecb661b4dc558c2b3bd6bd5f9ce32405"
+    },
+    {
+      "original_input_sha256": "782c83c8e1ba61e70e0621dde8a6d8ec02cff9ef3c3a47aa627f8bcbb48b9e65",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_join/8/strip=False",
+        "upstream/test_tokenize.py/test_parse_join/8/strip=True"
+      ],
+      "sql": "LEFT",
+      "sha256": "2cba9d25c1eaf7f3ef0e86b1562165b1d66e950ff5155de71b68049916145faf"
+    },
+    {
+      "original_input_sha256": "e6ec666f734ebf6e7432f992ea095f0e590b08438f0f6eeed645d1c5500f9c0d",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_union/0/strip=False",
+        "upstream/test_tokenize.py/test_parse_union/0/strip=True"
+      ],
+      "sql": "UNION ALL",
+      "sha256": "e6ec666f734ebf6e7432f992ea095f0e590b08438f0f6eeed645d1c5500f9c0d"
+    },
+    {
+      "original_input_sha256": "3d0e478aaa0b6a98b920a8afeb1891c55fc4d1b15b2adaf31e3856255c111f2f",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_endifloop/0/strip=False",
+        "upstream/test_tokenize.py/test_parse_endifloop/0/strip=True"
+      ],
+      "sql": "END IF",
+      "sha256": "3d0e478aaa0b6a98b920a8afeb1891c55fc4d1b15b2adaf31e3856255c111f2f"
+    },
+    {
+      "original_input_sha256": "1de2441475467189e3498c668a10eee15ee0eefd9f2b7c10419247811b4f586c",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_endifloop/1/strip=False",
+        "upstream/test_tokenize.py/test_parse_endifloop/1/strip=True"
+      ],
+      "sql": "END IF",
+      "sha256": "3d0e478aaa0b6a98b920a8afeb1891c55fc4d1b15b2adaf31e3856255c111f2f"
+    },
+    {
+      "original_input_sha256": "009422020dd1d869b299991ee8245fad84bcdcdff75a0a8d0d2dce17aa530688",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_endifloop/2/strip=False",
+        "upstream/test_tokenize.py/test_parse_endifloop/2/strip=True"
+      ],
+      "sql": "END\nIF",
+      "sha256": "ae3d2ab39ee157657ff4a10f074ef021f5a03763e21b0425a6065d5b2ed4ac98"
+    },
+    {
+      "original_input_sha256": "673a864f441bf83f21e3caa588f509a95f0cdc7ae13b44b99459915e7eae9709",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_endifloop/3/strip=False",
+        "upstream/test_tokenize.py/test_parse_endifloop/3/strip=True"
+      ],
+      "sql": "END LOOP",
+      "sha256": "673a864f441bf83f21e3caa588f509a95f0cdc7ae13b44b99459915e7eae9709"
+    },
+    {
+      "original_input_sha256": "7b15fa77f0f2852b3196b9ca1a9cb4d6c0cc4187bd6cbb320d5706f24624a2f4",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_endifloop/4/strip=False",
+        "upstream/test_tokenize.py/test_parse_endifloop/4/strip=True"
+      ],
+      "sql": "END LOOP",
+      "sha256": "673a864f441bf83f21e3caa588f509a95f0cdc7ae13b44b99459915e7eae9709"
+    },
+    {
+      "original_input_sha256": "d57c47f5b989d3ae0d32da34096db9b03f53166b7e1f29ef2f167780ab79812a",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_endifloop/5/strip=False",
+        "upstream/test_tokenize.py/test_parse_endifloop/5/strip=True"
+      ],
+      "sql": "END\nLOOP",
+      "sha256": "ab822e47c26fdc8cad65921013a89f162f2fa1aa165ebd9244d5ae51fe93e705"
+    },
+    {
+      "original_input_sha256": "323b087e0afcbcc477299faebba48b0c629626fad5b9ab11bcdb4745c064b1ca",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_order/0/strip=False",
+        "upstream/test_tokenize.py/test_parse_order/0/strip=True"
+      ],
+      "sql": "ASC",
+      "sha256": "323b087e0afcbcc477299faebba48b0c629626fad5b9ab11bcdb4745c064b1ca"
+    },
+    {
+      "original_input_sha256": "984da4fe6930acd9386f6e760b2098bb6a9449f15f0f20d51254d7aae33f302f",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_order/1/strip=False",
+        "upstream/test_tokenize.py/test_parse_order/1/strip=True"
+      ],
+      "sql": "DEC",
+      "sha256": "a04f893c18b79818433e25b2552c303cb68eb0a4bd09dbc8be97982fed8ed4ac"
+    },
+    {
+      "original_input_sha256": "898b984374247c52b1d51bba429e02340b0f44cd698ee032113da8763858f4cd",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_order/2/strip=False",
+        "upstream/test_tokenize.py/test_parse_order/2/strip=True"
+      ],
+      "sql": "FIRST",
+      "sha256": "267d3b81a9dcd937f3b46a17a57fc0ca2133373389336861142673a73fc17bc6"
+    },
+    {
+      "original_input_sha256": "7faeba30416efd2e2d6c9aa257c03645f5b914bb8cb54649a9898984001be8be",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_order/3/strip=False",
+        "upstream/test_tokenize.py/test_parse_order/3/strip=True"
+      ],
+      "sql": "LAST",
+      "sha256": "7e86aeec84c6da788048785610219e2adbafa0b6f17d572697951ab45e93e81e"
+    },
+    {
+      "original_input_sha256": "0c3c3f7b3da1f913c67dfa67adb69fbcfe8cd0a5e2e8d152ac18fa0619d38b3d",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_order/4/strip=False",
+        "upstream/test_tokenize.py/test_parse_order/4/strip=True"
+      ],
+      "sql": "FIRST",
+      "sha256": "267d3b81a9dcd937f3b46a17a57fc0ca2133373389336861142673a73fc17bc6"
+    },
+    {
+      "original_input_sha256": "292b1457232c7e0b563c196ee5a0ea5348b0afb4bd26e9eebc30e60d690141b8",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_order/5/strip=False",
+        "upstream/test_tokenize.py/test_parse_order/5/strip=True"
+      ],
+      "sql": "LAST",
+      "sha256": "7e86aeec84c6da788048785610219e2adbafa0b6f17d572697951ab45e93e81e"
+    },
+    {
+      "original_input_sha256": "c1fe8aa4f4fb01cebcc8761afd784434d1f47f090e5881258f79b2aa31e9c81c",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_order/6/strip=False",
+        "upstream/test_tokenize.py/test_parse_order/6/strip=True"
+      ],
+      "sql": "FIRST",
+      "sha256": "267d3b81a9dcd937f3b46a17a57fc0ca2133373389336861142673a73fc17bc6"
+    },
+    {
+      "original_input_sha256": "4f3edf9b6f4e3b8e0ad4a2d6e5e43c76d91046cfed8e1ef18a96f868ea148888",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_order/7/strip=False",
+        "upstream/test_tokenize.py/test_parse_order/7/strip=True"
+      ],
+      "sql": "LAST",
+      "sha256": "7e86aeec84c6da788048785610219e2adbafa0b6f17d572697951ab45e93e81e"
+    },
+    {
+      "original_input_sha256": "1c8f124f17cde701ea8e7f09283be9dcf77255008113a15abf6a68d3bb7c8cb2",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_group_by/0/strip=False",
+        "upstream/test_tokenize.py/test_parse_group_by/0/strip=True"
+      ],
+      "sql": "GROUP BY",
+      "sha256": "1c8f124f17cde701ea8e7f09283be9dcf77255008113a15abf6a68d3bb7c8cb2"
+    },
+    {
+      "original_input_sha256": "1817546456c1fb77c088ab68314dee3a693d96cbda9eb2cf3c25763f540b84ef",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_order_by/0/strip=False",
+        "upstream/test_tokenize.py/test_parse_order_by/0/strip=True"
+      ],
+      "sql": "ORDER BY",
+      "sha256": "1817546456c1fb77c088ab68314dee3a693d96cbda9eb2cf3c25763f540b84ef"
+    },
+    {
+      "original_input_sha256": "cf1017f43f50925a694d4745dc02bd88c0a4120da01d8d36d80d64b608f34196",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_window_as/0/strip=False",
+        "upstream/test_tokenize.py/test_parse_window_as/0/strip=True"
+      ],
+      "sql": "WINDOW",
+      "sha256": "2480270a05636e58c46f923aae9a125cc9bd241e95ac869979cc934c49e92886"
+    },
+    {
+      "original_input_sha256": "faacadedab5f0014bc5dd65d912d0a5ca9270b1f6ecbd9177ea9011a6e6bad96",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_like_and_ilike_parsed_as_comparisons/0/strip=False",
+        "upstream/test_tokenize.py/test_like_and_ilike_parsed_as_comparisons/0/strip=True"
+      ],
+      "sql": "LIKE",
+      "sha256": "faacadedab5f0014bc5dd65d912d0a5ca9270b1f6ecbd9177ea9011a6e6bad96"
+    },
+    {
+      "original_input_sha256": "197739f48418b24ee5b8a06669a9b2e28fb5d3f5b680fcc75f23d01dab9a1331",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_like_and_ilike_parsed_as_comparisons/1/strip=False",
+        "upstream/test_tokenize.py/test_like_and_ilike_parsed_as_comparisons/1/strip=True"
+      ],
+      "sql": "LIKE",
+      "sha256": "faacadedab5f0014bc5dd65d912d0a5ca9270b1f6ecbd9177ea9011a6e6bad96"
+    },
+    {
+      "original_input_sha256": "cbfd5ca6c166269d95816dc4a5a1e9c638aa979a4d6db6a07ee86011e1a9c550",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_like_and_ilike_parsed_as_comparisons/2/strip=False",
+        "upstream/test_tokenize.py/test_like_and_ilike_parsed_as_comparisons/2/strip=True"
+      ],
+      "sql": "LIKE",
+      "sha256": "faacadedab5f0014bc5dd65d912d0a5ca9270b1f6ecbd9177ea9011a6e6bad96"
+    },
+    {
+      "original_input_sha256": "9f17290cec33c360076c7c843f03c94fe100ba78a50888e940d3d8a4aef7e3f6",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_like_and_ilike_parsed_as_comparisons/3/strip=False",
+        "upstream/test_tokenize.py/test_like_and_ilike_parsed_as_comparisons/3/strip=True"
+      ],
+      "sql": "LIKE",
+      "sha256": "faacadedab5f0014bc5dd65d912d0a5ca9270b1f6ecbd9177ea9011a6e6bad96"
+    },
+    {
+      "original_input_sha256": "23ae51f11c15723913bc9087ae4881ffb6162eb2ef310384483dce5854da588c",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_like_and_ilike_parsed_as_comparisons/4/strip=False",
+        "upstream/test_tokenize.py/test_like_and_ilike_parsed_as_comparisons/4/strip=True"
+      ],
+      "sql": "LIKE",
+      "sha256": "faacadedab5f0014bc5dd65d912d0a5ca9270b1f6ecbd9177ea9011a6e6bad96"
+    },
+    {
+      "original_input_sha256": "38edf97244feab6121cad3a5bc45642a66a4b41960d859bfa649dfb9a7b9fd11",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_like_and_ilike_parsed_as_comparisons/5/strip=False",
+        "upstream/test_tokenize.py/test_like_and_ilike_parsed_as_comparisons/5/strip=True"
+      ],
+      "sql": "LIKE",
+      "sha256": "faacadedab5f0014bc5dd65d912d0a5ca9270b1f6ecbd9177ea9011a6e6bad96"
+    },
+    {
+      "original_input_sha256": "3f5f761c7bb4faee2e58f1a7056560d415ad58419fc90c1cd452f9ea6ade952c",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_parse_tzcast/0/strip=False",
+        "upstream/test_tokenize.py/test_parse_tzcast/0/strip=True"
+      ],
+      "sql": "AT",
+      "sha256": "eb5442705969dc8da5dfac8f9658dc68acdab5bb7635ba7cc551e389416ac34e"
+    },
+    {
+      "original_input_sha256": "1fd56d7308dc781fd531815ebbbf57e389a05bcd613da49adb39f17dff4ea6a7",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_cli_commands/0/strip=False",
+        "upstream/test_tokenize.py/test_cli_commands/0/strip=True"
+      ],
+      "sql": "\\",
+      "sha256": "a9253dc8529dd214e5f22397888e78d3390daa47593e26f68c18f97fd7a3876b"
+    },
+    {
+      "original_input_sha256": "8c6f604452b51b9c37fa00a2b2f77b6386f76da32b99b12cfcc51f96184e3839",
+      "case_ids": [
+        "upstream/test_tokenize.py/test_delimiters_in_strings_and_comments/2/strip=False",
+        "upstream/test_tokenize.py/test_delimiters_in_strings_and_comments/2/strip=True"
+      ],
+      "sql": "/*",
+      "sha256": "766e0153d3f7ec95c97e755b1ea7b1681566923b9299365fdc8399443ca20c1d"
+    },
+    {
+      "original_input_sha256": "c796adba6ccf8865bb2aae8fdefd7253dc6cb08848cd4daeb4ed9a31b4004a94",
+      "case_ids": [
+        "upstream/test_split.py/test_split_backslash/0/strip=False",
+        "upstream/test_split.py/test_split_backslash/0/strip=True"
+      ],
+      "sql": "'",
+      "sha256": "265fda17a34611b1533d8a281ff680dc5791b0ce0a11c25b35e11c8e75685509"
+    },
+    {
+      "original_input_sha256": "f7ebcddcfa7366ac9ef1f2042e85980b9d1b709376504fbcac2fbaf31d500438",
+      "case_ids": [
+        "upstream/test_split.py/test_split_create_function/0/strip=False",
+        "upstream/test_split.py/test_split_create_function/0/strip=True"
+      ],
+      "sql": "RETURNS",
+      "sha256": "7e5ecbb6bf63ed47a34691306255ac8c2599608ffb357a2b778103bb1c09e027"
+    },
+    {
+      "original_input_sha256": "374d3ad5a85b295656c80891414575d2e914b7d44441cf0c301c8ba7823ba6e2",
+      "case_ids": [
+        "upstream/test_split.py/test_split_create_function/1/strip=False",
+        "upstream/test_split.py/test_split_create_function/1/strip=True"
+      ],
+      "sql": "LANGUAGE",
+      "sha256": "1287750a09b1318a49ce204ca46f7d260a091f850197193c5e9caa07a1f80fee"
+    },
+    {
+      "original_input_sha256": "ca09b0d5ec71d6b14c3547bd1f50bbb43a3c41c67a82ea7da7925b4a360978eb",
+      "case_ids": [
+        "upstream/test_split.py/test_split_create_function/2/strip=False",
+        "upstream/test_split.py/test_split_create_function/2/strip=True"
+      ],
+      "sql": "INVOKER",
+      "sha256": "79a410ae7f5765eab1fda607f6a94a334bdc8cd9359c426d7a52ce9cae991eb4"
+    },
+    {
+      "original_input_sha256": "ab11189f23be717c821e84b61a43d65be26898aab0ddc3312dd4c017460e8eb2",
+      "case_ids": [
+        "upstream/test_split.py/test_split_create_function/3/strip=False",
+        "upstream/test_split.py/test_split_create_function/3/strip=True"
+      ],
+      "sql": "INPUT",
+      "sha256": "f4262548cb993257ce8409eec8b0382e2836b5dd6d9cec1e8527b458dccd3098"
+    },
+    {
+      "original_input_sha256": "ea548d47620f90ea26c5a9c4ee1406ee2cc7b0e610f32096062c17f24303f1bc",
+      "case_ids": [
+        "upstream/test_split.py/test_split_create_function/4/strip=False",
+        "upstream/test_split.py/test_split_create_function/4/strip=True"
+      ],
+      "sql": "$_",
+      "sha256": "ba1da4b707c41430dca7eea600d342d06d02ea979af441d6640844dafbabed89"
+    },
+    {
+      "original_input_sha256": "77d2a0426573b95fea0f33ff300d29d8779d69f4d6aae52588d45832cc97a7f9",
+      "case_ids": [
+        "upstream/test_split.py/test_split_dashcomments/0/strip=False",
+        "upstream/test_split.py/test_split_dashcomments/0/strip=True"
+      ],
+      "sql": "use",
+      "sha256": "a3b142af6e97cfc3bb23e409ab83467af7d16ded7dc0632be6a6a9023e49ce8b"
+    },
+    {
+      "original_input_sha256": "eaf3ccbbe3e8a519ec00d95e875cf2063da21be757e85fdd15c3e11627ca350f",
+      "case_ids": [
+        "upstream/test_split.py/test_split_begintag/0/strip=False",
+        "upstream/test_split.py/test_split_begintag/0/strip=True"
+      ],
+      "sql": "commit",
+      "sha256": "9505cacb7c710ed17125fcc6cb3669e8ddca6c8cd8af6a31f6b3cd64604c3098"
+    },
+    {
+      "original_input_sha256": "d2deb7406afd541424617d618413d632b079bd650622a58d797df197f92eead2",
+      "case_ids": [
+        "upstream/test_split.py/test_split_begintag_2/0/strip=False",
+        "upstream/test_split.py/test_split_begintag_2/0/strip=True"
+      ],
+      "sql": "NO",
+      "sha256": "23794d91c53ae875c8e247d72561e35d9d06ee07c70c9e0dbcc977a6d161504a"
+    },
+    {
+      "original_input_sha256": "3dc3b7cfc240b9fa6793171441a5c4cb133b9ffb90b89a003146e6e96f2db1fe",
+      "case_ids": [
+        "upstream/test_split.py/test_split_dropif/0/strip=False",
+        "upstream/test_split.py/test_split_dropif/0/strip=True"
+      ],
+      "sql": "EXISTS",
+      "sha256": "b1ce38655e60454093fb2ef023e2bba4e2cec0a9ced6190d3b89f7435cb6247c"
+    },
+    {
+      "original_input_sha256": "7f74c8f5d80dbe4eed6b94e544cb2a4f71232dbc74979bddeb87a15a01533def",
+      "case_ids": [
+        "upstream/test_split.py/test_split_casewhen/0/strip=False",
+        "upstream/test_split.py/test_split_casewhen/0/strip=True"
+      ],
+      "sql": "'",
+      "sha256": "265fda17a34611b1533d8a281ff680dc5791b0ce0a11c25b35e11c8e75685509"
+    },
+    {
+      "original_input_sha256": "8ca0f68fc8eccb18e9f47c8e3d33c8e3455c754e0011dfc744f4413f24e6ae56",
+      "case_ids": [
+        "upstream/test_split.py/test_split_casewhen_procedure/0/strip=False",
+        "upstream/test_split.py/test_split_casewhen_procedure/0/strip=True"
+      ],
+      "sql": "column",
+      "sha256": "881d5fb60090f59aabba4f287d7596317ca7091d00c2180b6cbc8ab018b9febd"
+    },
+    {
+      "original_input_sha256": "70da6cf3475bd60d0ad75f714308cc925fe6af140082e4954ab27aaa9759575b",
+      "case_ids": [
+        "upstream/test_split.py/test_split_cursor_declare/0/strip=False",
+        "upstream/test_split.py/test_split_cursor_declare/0/strip=True"
+      ],
+      "sql": "CURSOR",
+      "sha256": "dfac2beec278336198167503eb63252db74cf554c9ceb0340ae5e1d0bf6642f1"
+    },
+    {
+      "original_input_sha256": "6fe494bfff992a91e90eaebaee4b2ea96a3cac363fd584f7754da61d48fd23ae",
+      "case_ids": [
+        "upstream/test_split.py/test_split_if_function/0/strip=False",
+        "upstream/test_split.py/test_split_if_function/0/strip=True"
+      ],
+      "sql": "IF(",
+      "sha256": "88e5891172a652daad6bfef6679f81c694cfc686bef4cc18c96a80f02e0172e0"
+    },
+    {
+      "original_input_sha256": "fae69025cecbf16c68cf0bfb336356ab980d4e871e1843ed5edb0f46c22bf3c6",
+      "case_ids": [
+        "upstream/test_split.py/test_split_mysql_handler_for/0/strip=False",
+        "upstream/test_split.py/test_split_mysql_handler_for/0/strip=True",
+        "upstream/test_split.py/test_split_strip_semicolon_procedure/0/strip=False",
+        "upstream/test_split.py/test_split_strip_semicolon_procedure/0/strip=True"
+      ],
+      "sql": "procedure",
+      "sha256": "0487c249731a7d9064b8671a7e745fffe250a700a04c9a1ecc8450cb8185e57e"
+    },
+    {
+      "original_input_sha256": "0549d26f0dcf3b650722637ce7f46257fc106ccf12848f3a7a0a10ee26886b8c",
+      "case_ids": [
+        "upstream/test_split.py/test_split_go/0/strip=False",
+        "upstream/test_split.py/test_split_go/0/strip=True"
+      ],
+      "sql": "GO",
+      "sha256": "a0f949497a74dde0c63a35cd9ab147012ffa007b019557ea5cecb9a243d0c5de"
+    },
+    {
+      "original_input_sha256": "905a38fe71cb17bd7c097728a074100e6d5b257007e89ddaad4d597ef1291179",
+      "case_ids": [
+        "upstream/test_split.py/test_split_go/1/strip=False",
+        "upstream/test_split.py/test_split_go/1/strip=True"
+      ],
+      "sql": "GO",
+      "sha256": "a0f949497a74dde0c63a35cd9ab147012ffa007b019557ea5cecb9a243d0c5de"
+    },
+    {
+      "original_input_sha256": "b6e22a1cc295e4f6597c9b32c514e0573ff122c8254e462c2ceb8c17ac591904",
+      "case_ids": [
+        "upstream/test_split.py/test_split_go/2/strip=False",
+        "upstream/test_split.py/test_split_go/2/strip=True"
+      ],
+      "sql": "GO",
+      "sha256": "a0f949497a74dde0c63a35cd9ab147012ffa007b019557ea5cecb9a243d0c5de"
+    },
+    {
+      "original_input_sha256": "120212421cbff79b576e173d5e6f2bdd45d8a7e06cfc8379e595cdea6ee58cec",
+      "case_ids": [
+        "upstream/test_split.py/test_split_multiple_case_in_begin/0/strip=False",
+        "upstream/test_split.py/test_split_multiple_case_in_begin/0/strip=True"
+      ],
+      "sql": "DATE",
+      "sha256": "17f9a0a512ab113203d92163f62ec215faec49fd2d48bab3cf988573139b8b1b"
+    },
+    {
+      "original_input_sha256": "b4600e03c4701fde36c52c08f5b380a2a4cfe8bc1a8e1cb181fcb75080805b04",
+      "case_ids": [
+        "upstream/test_split.py/test_split_if_exists_in_begin_end/0/strip=False",
+        "upstream/test_split.py/test_split_if_exists_in_begin_end/0/strip=True"
+      ],
+      "sql": "EXEC",
+      "sha256": "77f4628391b8931a1322b6fd037f2c44a12072963807db035d07662976126c13"
+    },
+    {
+      "original_input_sha256": "e307e27ba85783fa46aed72b347d40693608d01cb3bf21ff6e8e23236d912c27",
+      "case_ids": [
+        "upstream/test_split.py/test_split_begin_end_semicolons/0/strip=False",
+        "upstream/test_split.py/test_split_begin_end_semicolons/0/strip=True"
+      ],
+      "sql": "DEFAULT",
+      "sha256": "89dbf71048801678ca4abfbaa3ea8f7c651aae193357a3e23d68e21512cd07f5"
+    },
+    {
+      "original_input_sha256": "704ea2df31342bc5ef56baea647d98d5500572277594780cf81392e278b471e7",
+      "case_ids": [
+        "upstream/test_split.py/test_split_begin_end_procedure/0/strip=False",
+        "upstream/test_split.py/test_split_begin_end_procedure/0/strip=True"
+      ],
+      "sql": "STRING",
+      "sha256": "e5089e403ce9873d8e9af3abd5cbde11929d2938c6bdaff6d4255b499877904b"
+    },
+    {
+      "original_input_sha256": "1d242afe0ee92ebcd055a758301d21daa422c34fa54d92f00c8d3f6f6f2d4974",
+      "case_ids": [
+        "upstream/test_split.py/test_split_begin_transaction/0/strip=False",
+        "upstream/test_split.py/test_split_begin_transaction/0/strip=True"
+      ],
+      "sql": "\"",
+      "sha256": "8a331fdde7032f33a71e1b2e257d80166e348e00fcb17914f48bdb57a1c63007"
+    },
+    {
+      "original_input_sha256": "4b5b3e558af6fe97eec8fdffec992cee53aec6ff4bd391cb7d6dffecf50075b5",
+      "case_ids": [
+        "upstream/test_split.py/test_split_begin_transaction_formatted/0/strip=False",
+        "upstream/test_split.py/test_split_begin_transaction_formatted/0/strip=True"
+      ],
+      "sql": "\"",
+      "sha256": "8a331fdde7032f33a71e1b2e257d80166e348e00fcb17914f48bdb57a1c63007"
+    },
+    {
+      "original_input_sha256": "eb3701a4073a45b594d9756a50b8c57925573e724fe9baf87c99d0a5f948ab75",
+      "case_ids": [
+        "upstream/test_split.py/test_split_anonymous_begin_end_for/0/strip=False",
+        "upstream/test_split.py/test_split_anonymous_begin_end_for/0/strip=True"
+      ],
+      "sql": "END FOR",
+      "sha256": "d080db4edf4af970385bd8115643fa42264274da0dd927cdd20c194ad38008f2"
+    },
+    {
+      "original_input_sha256": "5cd1e610de2f0630ab67b38651aba87c4e270469d8b2b1fd2f1806d06062d01e",
+      "case_ids": [
+        "upstream/test_split.py/test_split_anonymous_begin_end_case_inline/0/strip=False",
+        "upstream/test_split.py/test_split_anonymous_begin_end_case_inline/0/strip=True"
+      ],
+      "sql": "END IF",
+      "sha256": "3d0e478aaa0b6a98b920a8afeb1891c55fc4d1b15b2adaf31e3856255c111f2f"
+    },
+    {
+      "original_input_sha256": "c4c3345c58c7c4681727e4d5ad42fdeb7e25facbef32c3eef8b43ca361b63395",
+      "case_ids": [
+        "upstream/test_split.py/test_split_for_update_in_begin_end/0/strip=False",
+        "upstream/test_split.py/test_split_for_update_in_begin_end/0/strip=True"
+      ],
+      "sql": "SHARE",
+      "sha256": "0b060acf4d677bc676ce73838422e5a55729904136629700dae6f60da2b2e3e9"
+    },
+    {
+      "original_input_sha256": "51cbda8094e3a7796f4c947ee3718c73311fac5f690748160bb3bed696f07b70",
+      "case_ids": [
+        "upstream/test_split.py/test_split_multiple_for_loops_in_begin_end/0/strip=False",
+        "upstream/test_split.py/test_split_multiple_for_loops_in_begin_end/0/strip=True"
+      ],
+      "sql": "END LOOP",
+      "sha256": "673a864f441bf83f21e3caa588f509a95f0cdc7ae13b44b99459915e7eae9709"
+    },
+    {
+      "original_input_sha256": "93cb0002446dd0eccedc167baa77892cb4cd241b5f1703657edd3a4a568cc404",
+      "case_ids": [
+        "upstream/test_split.py/test_split_procedural_case_end_case/0/strip=False",
+        "upstream/test_split.py/test_split_procedural_case_end_case/0/strip=True"
+      ],
+      "sql": "'",
+      "sha256": "265fda17a34611b1533d8a281ff680dc5791b0ce0a11c25b35e11c8e75685509"
+    },
+    {
+      "original_input_sha256": "43c3edfedf3c00480580a3d52eaf67c2a5a64b68fa681e2730c25c673ca923a0",
+      "case_ids": [
+        "upstream/test_regressions.py/test_issue83/0/strip=False",
+        "upstream/test_regressions.py/test_issue83/0/strip=True"
+      ],
+      "sql": "TABLE.",
+      "sha256": "e9983c113f65b128ea2e8744cbf094320e5e1364baaa3ea023bfee19942459ca"
+    },
+    {
+      "original_input_sha256": "6dcb7a5a36bbdd782922f74fb44704fb642b8ab32baf10fe5a95fe0acd2fcba1",
+      "case_ids": [
+        "upstream/test_regressions.py/test_issue193_splitting_function/0/strip=False",
+        "upstream/test_regressions.py/test_issue193_splitting_function/0/strip=True"
+      ],
+      "sql": "VARCHAR(",
+      "sha256": "ca1aa47f40eea7cb6b6ab6e72b664d229f58ae8e8f8b90d759e33956abb4db7c"
+    },
+    {
+      "original_input_sha256": "80829e84ffcc927ec57556c60115d68253915ffc882e1a69628a899bd49452e1",
+      "case_ids": [
+        "upstream/test_regressions.py/test_issue194_splitting_function/0/strip=False",
+        "upstream/test_regressions.py/test_issue194_splitting_function/0/strip=True"
+      ],
+      "sql": "END IF",
+      "sha256": "3d0e478aaa0b6a98b920a8afeb1891c55fc4d1b15b2adaf31e3856255c111f2f"
+    },
+    {
+      "original_input_sha256": "a05c54d118c4b5b5767b9233020bb65b4372800cfd2eb0e08c087f86575778dd",
+      "case_ids": [
+        "upstream/test_regressions.py/test_issue485_split_multi/0/strip=False",
+        "upstream/test_regressions.py/test_issue485_split_multi/0/strip=True"
+      ],
+      "sql": "instead",
+      "sha256": "99262a0284ae7670f20fbfe4f87e8d7befdb5bc3431c5ea08dbd84d7206cf395"
+    },
+    {
+      "original_input_sha256": "e2400381c5cb43c14ef08350a5cdb98a83f1fa7d1a30ec9706562819ef949cf2",
+      "case_ids": [
+        "upstream/test_regressions.py/test_splitting_at_and_backticks_issue588/0/strip=False",
+        "upstream/test_regressions.py/test_splitting_at_and_backticks_issue588/0/strip=True"
+      ],
+      "sql": "to",
+      "sha256": "663ea1bfffe5038f3f0cf667f14c4257eff52d77ce7f2a218f72e9286616ea39"
+    },
+    {
+      "original_input_sha256": "bd624017c07c588914e67df67c72070ed6ef567da8325f93545236852e2faf00",
+      "case_ids": [
+        "upstream/test_regressions.py/test_between_leading_dot_float_issue601/0/strip=False",
+        "upstream/test_regressions.py/test_between_leading_dot_float_issue601/0/strip=True"
+      ],
+      "sql": "BETWEEN",
+      "sha256": "c8d5a3e5a0779e8f3b15916a4e3977f99646d858d23069ce40e0b490134a8010"
+    },
+    {
+      "original_input_sha256": "c6c916a4e95b42333b90d352f758f923f28fa2354bd0d93ae331bd98635c2833",
+      "case_ids": [
+        "upstream/test_regressions.py/test_between_leading_dot_float_issue601/1/strip=False",
+        "upstream/test_regressions.py/test_between_leading_dot_float_issue601/1/strip=True"
+      ],
+      "sql": "between",
+      "sha256": "fbb27fbdc4f4dd04e21693a3b56c311cd37f743174c1bad4fc27467605426c28"
+    },
+    {
+      "original_input_sha256": "f006c4915bce75dd9588871a11328f1acac2cba2af8b786e66f70b6301469193",
+      "case_ids": [
+        "upstream/test_keywords.py/test_float_numbers/1/strip=False",
+        "upstream/test_keywords.py/test_float_numbers/1/strip=True"
+      ],
+      "sql": "-1",
+      "sha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+    },
+    {
+      "original_input_sha256": "15e21edde0d3cc3b640adff27b3c2e77cdeb0a5d6f89032d16ee751875885968",
+      "case_ids": [
+        "upstream/test_keywords.py/test_float_numbers/3/strip=False",
+        "upstream/test_keywords.py/test_float_numbers/3/strip=True"
+      ],
+      "sql": "-1",
+      "sha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+    },
+    {
+      "original_input_sha256": "395619310b9051c8cd322fb77aaef7c136f913e1faae36bcc28079fd7c88986b",
+      "case_ids": [
+        "upstream/test_keywords.py/test_float_numbers/5/strip=False",
+        "upstream/test_keywords.py/test_float_numbers/5/strip=True"
+      ],
+      "sql": "-1",
+      "sha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+    },
+    {
+      "original_input_sha256": "ff8b361dcde80139d5330fca4fdace8742c204922b15ea0d3abe334ae55952f5",
+      "case_ids": [
+        "focused/3/strip=False",
+        "focused/3/strip=True"
+      ],
+      "sql": "/*",
+      "sha256": "766e0153d3f7ec95c97e755b1ea7b1681566923b9299365fdc8399443ca20c1d"
+    },
+    {
+      "original_input_sha256": "a405791a3ff38268ee6761301e4129cca0a47ab5d2889b58ed03e37d8b666f91",
+      "case_ids": [
+        "focused/4/strip=False",
+        "focused/4/strip=True"
+      ],
+      "sql": "-+",
+      "sha256": "b0112b494e50f678effcacbe4d1d657e6e04822f61341e3e5bee0fd3fdf24f0d"
+    },
+    {
+      "original_input_sha256": "a8a3b28129d7187c3e9351c777491809dbe0594f5cbab589d28a2e1bd5ee7671",
+      "case_ids": [
+        "focused/5/strip=False",
+        "focused/5/strip=True"
+      ],
+      "sql": "COMMIT",
+      "sha256": "79663c1d3b43ceaf9ee728e501c64b57ae2e4d6cb36ff5c65eddcda1de27342f"
+    },
+    {
+      "original_input_sha256": "039fb308adf143156a48242088e7d17c2cb504d23056e74d6548d40e6f7662a2",
+      "case_ids": [
+        "focused/7/strip=False",
+        "focused/7/strip=True"
+      ],
+      "sql": "END IF",
+      "sha256": "3d0e478aaa0b6a98b920a8afeb1891c55fc4d1b15b2adaf31e3856255c111f2f"
+    },
+    {
+      "original_input_sha256": "fef06a50a96fe34a2ca27949caaaaeb4e9ea3f062851a40cf15f2d5cc8d8bb9a",
+      "case_ids": [
+        "focused/8/strip=False",
+        "focused/8/strip=True"
+      ],
+      "sql": "END\tIF",
+      "sha256": "bd1c23d335dfd4dc74915408e33e8291690ec296786e316f088cc11a49d0cd1a"
+    },
+    {
+      "original_input_sha256": "9308fcc523b1e6d1f9b4ee80c52b49da4263ff904842adb78d4c7f524f1d9ba5",
+      "case_ids": [
+        "focused/12/strip=False",
+        "focused/12/strip=True"
+      ],
+      "sql": "'",
+      "sha256": "265fda17a34611b1533d8a281ff680dc5791b0ce0a11c25b35e11c8e75685509"
+    },
+    {
+      "original_input_sha256": "2b808616001975691b21746f5e97f19c31cf614767edd8aae6695cfe2d6f26d2",
+      "case_ids": [
+        "focused/15/strip=False",
+        "focused/15/strip=True"
+      ],
+      "sql": "́",
+      "sha256": "e98c7967e888003216eb80e03f53b6daac81b0d9e01bafa1a3959a10b143279e"
+    },
+    {
+      "original_input_sha256": "f78c868190cdefb4bce2e8aa1b7ba7a37e98cc7b7a7284b90e11411ead6b688e",
+      "case_ids": [
+        "focused/16/strip=False",
+        "focused/16/strip=True"
+      ],
+      "sql": "\u0000",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "original_input_sha256": "44a186412ec30e74c3992349c3a6e488c7275e42e5cad62f14697d5a6aed735b",
+      "case_ids": [
+        "focused/17/strip=False",
+        "focused/17/strip=True"
+      ],
+      "sql": "GO",
+      "sha256": "a0f949497a74dde0c63a35cd9ab147012ffa007b019557ea5cecb9a243d0c5de"
+    },
+    {
+      "original_input_sha256": "ac721e17acc376aa45506188afba84ba2e2fb8657a0fa712c1af48014abf3327",
+      "case_ids": [
+        "focused/21/strip=False",
+        "focused/21/strip=True"
+      ],
+      "sql": "/*",
+      "sha256": "766e0153d3f7ec95c97e755b1ea7b1681566923b9299365fdc8399443ca20c1d"
+    },
+    {
+      "original_input_sha256": "307b580b3ac49777a0823b813ba3f7089c1cf57f42cac9e94870566e1ef7cc2e",
+      "case_ids": [
+        "focused/22/strip=False",
+        "focused/22/strip=True"
+      ],
+      "sql": "$t",
+      "sha256": "0551eafed60ba2b2ac9413c91fafa329b7ceb2f8399689532535c0111e0d1b12"
+    },
+    {
+      "original_input_sha256": "5e44a7727f7326c1a2a089fa7bd50a0b6dc04eefeee92156276057c21be77a49",
+      "case_ids": [
+        "generated/7/0/strip=False",
+        "generated/7/0/strip=True"
+      ],
+      "sql": "\u0000",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "original_input_sha256": "729e4e4aa34ba7e0ad312a5d3677dea35eb7a15b0dbd6141362faed0b19b55b2",
+      "case_ids": [
+        "generated/7/2/strip=False",
+        "generated/7/2/strip=True"
+      ],
+      "sql": "\u0000",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "original_input_sha256": "2a7d75b0bc5553a02da3d5eb76234b1072c677eb127a10c4c790e9ac69f0275a",
+      "case_ids": [
+        "generated/7/4/strip=False",
+        "generated/7/4/strip=True"
+      ],
+      "sql": "\u0000",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "original_input_sha256": "40ba7380b09511469ae6b5c811893b2a87928f919d52cbbabdcfff93668b2443",
+      "case_ids": [
+        "generated/7/6/strip=False",
+        "generated/7/6/strip=True"
+      ],
+      "sql": "\u0000",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "original_input_sha256": "16b1b315095c950f346ab91a881295b7c932d7a387049ccb85b17cef4d77a461",
+      "case_ids": [
+        "generated/7/7/strip=False",
+        "generated/7/7/strip=True"
+      ],
+      "sql": "\u0000",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "original_input_sha256": "0e8d90e1391e8f0e291d04db0a30e625a9c743fb3fd40a80f55a98332d40d81b",
+      "case_ids": [
+        "generated/7/8/strip=False",
+        "generated/7/8/strip=True"
+      ],
+      "sql": "-3",
+      "sha256": "615bdd17c2556f82f384392ea8557f8cc88b03501c759e23093ab0b2a9b5cd48"
+    },
+    {
+      "original_input_sha256": "c1b3319e553367d47aebe0f57f0b8b0de8785221a4bb69ad2fa7d7a001fca931",
+      "case_ids": [
+        "generated/7/9/strip=False",
+        "generated/7/9/strip=True"
+      ],
+      "sql": "\u0000",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "original_input_sha256": "e505906c844aaeaa7c76fa40fb90bc7391fa9bc0d42601746b22908f259758cd",
+      "case_ids": [
+        "generated/7/12/strip=False",
+        "generated/7/12/strip=True"
+      ],
+      "sql": "\u0000",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "original_input_sha256": "167f88c48ff518559c9dbc49a9bad7e2b7b37439a6720d16795388ef40c3b064",
+      "case_ids": [
+        "generated/7/13/strip=False",
+        "generated/7/13/strip=True"
+      ],
+      "sql": "open",
+      "sha256": "2348f998744212575d85959674f9607ab26f67708a917157472832386337c904"
+    },
+    {
+      "original_input_sha256": "5daae8e6a8f76c0828163df186e9f3b0b7ad4560460c8e259ba340d7844fa5e1",
+      "case_ids": [
+        "generated/7/14/strip=False",
+        "generated/7/14/strip=True"
+      ],
+      "sql": "\u0000",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "original_input_sha256": "2fd8429a027286281869476e99a8a3014f4c2d895ec476aec62f3e631c0ac1a1",
+      "case_ids": [
+        "generated/7/15/strip=False",
+        "generated/7/15/strip=True"
+      ],
+      "sql": "/*",
+      "sha256": "766e0153d3f7ec95c97e755b1ea7b1681566923b9299365fdc8399443ca20c1d"
+    },
+    {
+      "original_input_sha256": "c45d6a827544c7791e77adba5f71d2519a679bf1d5bd0fd1963577918c7c8f8f",
+      "case_ids": [
+        "generated/7/16/strip=False",
+        "generated/7/16/strip=True"
+      ],
+      "sql": "1..",
+      "sha256": "7aa7c0cc439a34f7fcaf7df6bee8b97c64b68b04e994ff26248699288b1d2b6e"
+    },
+    {
+      "original_input_sha256": "b9cdaf119d92381b33e4a2046fb3081eb1fcd149eaf136e931c4373b49087680",
+      "case_ids": [
+        "generated/7/19/strip=False",
+        "generated/7/19/strip=True"
+      ],
+      "sql": "/*",
+      "sha256": "766e0153d3f7ec95c97e755b1ea7b1681566923b9299365fdc8399443ca20c1d"
+    },
+    {
+      "original_input_sha256": "64402771370ed2b04b88078bfc2a6f17239d3a62d7b0852fa9297085dd3222d9",
+      "case_ids": [
+        "generated/7/20/strip=False",
+        "generated/7/20/strip=True"
+      ],
+      "sql": "open",
+      "sha256": "2348f998744212575d85959674f9607ab26f67708a917157472832386337c904"
+    },
+    {
+      "original_input_sha256": "8b5f082466658bc68e56d8a862d4ee84c98348f7d797a0558708db8e80d105bf",
+      "case_ids": [
+        "generated/7/21/strip=False",
+        "generated/7/21/strip=True"
+      ],
+      "sql": "open",
+      "sha256": "2348f998744212575d85959674f9607ab26f67708a917157472832386337c904"
+    },
+    {
+      "original_input_sha256": "254ee8279203f722b452dbbd0c1bd3f910e1757273107a9d752068e2ce5ed844",
+      "case_ids": [
+        "generated/7/22/strip=False",
+        "generated/7/22/strip=True"
+      ],
+      "sql": "\u0000",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "original_input_sha256": "5e81f8b2ce03ea773d7102f9a6e7849b67e85b43e2cdade2e65f6e5d7fe9b7c2",
+      "case_ids": [
+        "generated/7/28/strip=False",
+        "generated/7/28/strip=True"
+      ],
+      "sql": "$t",
+      "sha256": "0551eafed60ba2b2ac9413c91fafa329b7ceb2f8399689532535c0111e0d1b12"
+    },
+    {
+      "original_input_sha256": "6db0a31780e905c883d8c62e142ee22f049ab1750eeda97b15a6da09dcd040ec",
+      "case_ids": [
+        "generated/7/29/strip=False",
+        "generated/7/29/strip=True"
+      ],
+      "sql": "/*",
+      "sha256": "766e0153d3f7ec95c97e755b1ea7b1681566923b9299365fdc8399443ca20c1d"
+    },
+    {
+      "original_input_sha256": "380c0d63172f81d9a803acb8dab1f3ef6e71a36c12f4dad3d918ec4650177ced",
+      "case_ids": [
+        "generated/7/30/strip=False",
+        "generated/7/30/strip=True"
+      ],
+      "sql": "2e",
+      "sha256": "b5196483f90f6525ff241a0480b1fac712a8eaf1793e0f964e3552f9d137c30f"
+    },
+    {
+      "original_input_sha256": "e5394b0ed56217c8c0d99db2656e4bb60a9405012426fec609566aa521537b9c",
+      "case_ids": [
+        "generated/7/31/strip=False",
+        "generated/7/31/strip=True"
+      ],
+      "sql": "\u0000",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "original_input_sha256": "54d5874050c8d37d613146398ad26d376e216272c7c70f58cb6cd6282e575824",
+      "case_ids": [
+        "generated/600/0/strip=False",
+        "generated/600/0/strip=True"
+      ],
+      "sql": "\"",
+      "sha256": "8a331fdde7032f33a71e1b2e257d80166e348e00fcb17914f48bdb57a1c63007"
+    },
+    {
+      "original_input_sha256": "92c4e8933c7ff86fe7c6c9378cbcaed12d267ce927073d6eca3c53873ddf0b8d",
+      "case_ids": [
+        "generated/600/2/strip=False",
+        "generated/600/2/strip=True"
+      ],
+      "sql": "2e",
+      "sha256": "b5196483f90f6525ff241a0480b1fac712a8eaf1793e0f964e3552f9d137c30f"
+    },
+    {
+      "original_input_sha256": "063670c7af8138973a7a4e784cfc35273c0244b0fa636b9bb77be4faa57e621a",
+      "case_ids": [
+        "generated/600/4/strip=False",
+        "generated/600/4/strip=True"
+      ],
+      "sql": "/*",
+      "sha256": "766e0153d3f7ec95c97e755b1ea7b1681566923b9299365fdc8399443ca20c1d"
+    },
+    {
+      "original_input_sha256": "ce3a4b936464e7948643e861bcdfed6acbba1d987c300b905a9b3215d0fbb139",
+      "case_ids": [
+        "generated/600/5/strip=False",
+        "generated/600/5/strip=True"
+      ],
+      "sql": "'",
+      "sha256": "265fda17a34611b1533d8a281ff680dc5791b0ce0a11c25b35e11c8e75685509"
+    },
+    {
+      "original_input_sha256": "be090ca11283f25dac4d328d72d7bfd07834ffd516e7d074087b139de798179a",
+      "case_ids": [
+        "generated/600/6/strip=False",
+        "generated/600/6/strip=True"
+      ],
+      "sql": "\u0000",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "original_input_sha256": "b1a392c1e99a5d8ca4672f3370947f4d28fb685fe3128f760c89f51146097b19",
+      "case_ids": [
+        "generated/600/7/strip=False",
+        "generated/600/7/strip=True"
+      ],
+      "sql": "-3",
+      "sha256": "615bdd17c2556f82f384392ea8557f8cc88b03501c759e23093ab0b2a9b5cd48"
+    },
+    {
+      "original_input_sha256": "43fb0c4579cd77640de347d7c3a948f7c19f85f4ea050537a5e7fb9fd7d71808",
+      "case_ids": [
+        "generated/600/8/strip=False",
+        "generated/600/8/strip=True"
+      ],
+      "sql": "-1",
+      "sha256": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+    },
+    {
+      "original_input_sha256": "c3d7b921fc8726ef2b231e9078fde274aa2724e816bf0b09c18be62395f78a19",
+      "case_ids": [
+        "generated/600/9/strip=False",
+        "generated/600/9/strip=True"
+      ],
+      "sql": "1..",
+      "sha256": "7aa7c0cc439a34f7fcaf7df6bee8b97c64b68b04e994ff26248699288b1d2b6e"
+    },
+    {
+      "original_input_sha256": "07a9b65d880bd81f5900bbd37cf8f0a00683d501696875bcf89fab9f7d8ed363",
+      "case_ids": [
+        "generated/600/10/strip=False",
+        "generated/600/10/strip=True"
+      ],
+      "sql": "NULL",
+      "sha256": "fb329000228cc5a24c264c57139de8bf854fc86fc18bf1c04ab61a2b5cb4b921"
+    },
+    {
+      "original_input_sha256": "b0cf23e47cbf3240f7cb018b25b8de2e5cf2ccc5b7e4b9bf3e4b098aad256861",
+      "case_ids": [
+        "generated/600/11/strip=False",
+        "generated/600/11/strip=True"
+      ],
+      "sql": "\u0000",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "original_input_sha256": "cf2d1823b2f25153f5f172a2170c5c5ec62d262068f21ae66b310fd72a949110",
+      "case_ids": [
+        "generated/600/12/strip=False",
+        "generated/600/12/strip=True"
+      ],
+      "sql": "]",
+      "sha256": "cfae0d4248f7142f7b17f826cd7a519280e312577690e957830d23dcf35a3fff"
+    },
+    {
+      "original_input_sha256": "688c07358983831f7945ead8fdaffb687705582a1c9434a85d7552166178e7c0",
+      "case_ids": [
+        "generated/600/13/strip=False",
+        "generated/600/13/strip=True"
+      ],
+      "sql": "\u0000",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "original_input_sha256": "5bdf6836c8b6feb9c18e0f5e62c70a08fd8673fd27b660dd1fcd94028309b28b",
+      "case_ids": [
+        "generated/600/16/strip=False",
+        "generated/600/16/strip=True"
+      ],
+      "sql": "-3",
+      "sha256": "615bdd17c2556f82f384392ea8557f8cc88b03501c759e23093ab0b2a9b5cd48"
+    },
+    {
+      "original_input_sha256": "c7b7c65df6d16b3afaaa7c60dcdb745525876867fcbf17e1da39d1e816f4f1cd",
+      "case_ids": [
+        "generated/600/19/strip=False",
+        "generated/600/19/strip=True"
+      ],
+      "sql": "/*",
+      "sha256": "766e0153d3f7ec95c97e755b1ea7b1681566923b9299365fdc8399443ca20c1d"
+    },
+    {
+      "original_input_sha256": "77c6f94c2231f533510fa6d8358a1f3f804e42950df3b5db439235f7366b50d5",
+      "case_ids": [
+        "generated/600/20/strip=False",
+        "generated/600/20/strip=True"
+      ],
+      "sql": "\u0000",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "original_input_sha256": "7147704b31f132783232085a43533fbc6b8a5b92a72f8fe2f7fda90e9e3624c2",
+      "case_ids": [
+        "generated/600/21/strip=False",
+        "generated/600/21/strip=True"
+      ],
+      "sql": "NULL",
+      "sha256": "fb329000228cc5a24c264c57139de8bf854fc86fc18bf1c04ab61a2b5cb4b921"
+    },
+    {
+      "original_input_sha256": "6ee37e5045683a9175292036308ff388a3aed1745a36ebd13f6d3f3cf671b08c",
+      "case_ids": [
+        "generated/600/22/strip=False",
+        "generated/600/22/strip=True"
+      ],
+      "sql": "2e",
+      "sha256": "b5196483f90f6525ff241a0480b1fac712a8eaf1793e0f964e3552f9d137c30f"
+    },
+    {
+      "original_input_sha256": "834273e796371f18d8b9dffcccce08706d976b4bf6f3569bc6ba1b1aa2f02a60",
+      "case_ids": [
+        "generated/600/23/strip=False",
+        "generated/600/23/strip=True"
+      ],
+      "sql": "1..",
+      "sha256": "7aa7c0cc439a34f7fcaf7df6bee8b97c64b68b04e994ff26248699288b1d2b6e"
+    },
+    {
+      "original_input_sha256": "5e66b90e6d096b1760d3997aeddc413fb60132a66d0dc13ce1f33530354301d4",
+      "case_ids": [
+        "generated/600/24/strip=False",
+        "generated/600/24/strip=True"
+      ],
+      "sql": "/*",
+      "sha256": "766e0153d3f7ec95c97e755b1ea7b1681566923b9299365fdc8399443ca20c1d"
+    },
+    {
+      "original_input_sha256": "36aa20406c07ea9c9488fb94358a5629cac986544089f34570757cbbee8c812f",
+      "case_ids": [
+        "generated/600/25/strip=False",
+        "generated/600/25/strip=True"
+      ],
+      "sql": "\u0000",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "original_input_sha256": "90ef1d44d90e5008f1baba3d1c17fe6b2ed4dc89287f7e468c0eb839c8fb63a1",
+      "case_ids": [
+        "generated/600/28/strip=False",
+        "generated/600/28/strip=True"
+      ],
+      "sql": "1..",
+      "sha256": "7aa7c0cc439a34f7fcaf7df6bee8b97c64b68b04e994ff26248699288b1d2b6e"
+    },
+    {
+      "original_input_sha256": "f73a9457ec6ea978c67089c3210437bea963043cadbd8399a50ba4f000409139",
+      "case_ids": [
+        "generated/600/29/strip=False",
+        "generated/600/29/strip=True"
+      ],
+      "sql": "NULL",
+      "sha256": "fb329000228cc5a24c264c57139de8bf854fc86fc18bf1c04ab61a2b5cb4b921"
+    },
+    {
+      "original_input_sha256": "e232544a8299a883714bf10d4f70bea918894ddaee477ea307a157ebc5de0485",
+      "case_ids": [
+        "generated/600/31/strip=False",
+        "generated/600/31/strip=True"
+      ],
+      "sql": "NULL",
+      "sha256": "fb329000228cc5a24c264c57139de8bf854fc86fc18bf1c04ab61a2b5cb4b921"
+    }
+  ]
+}

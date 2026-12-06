@@ -1,0 +1,11 @@
+[package]
+name = "sqlparse-reuse-harness"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+sqlparse = { path = @UPSTREAM_PATH@ }
+serde_json = "=1.0.154"

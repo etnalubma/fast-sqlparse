@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+target/
+dist/
+*.egg-info/
+*.so
+.mypy_cache/
+.idea/
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*
+
+# Local security reports
+/reports/security/
+
+# Raw benchmark captures and explicitly fetched historical evidence.
+/reports/evidence/
+!/reports/evidence/
+/reports/evidence/*
+!/reports/evidence/issue-132-distributions-20261202.md

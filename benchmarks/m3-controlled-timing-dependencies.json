@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "protocol_version": 4,
+  "dependencies": [
+    {
+      "id": "native-rust-sources",
+      "kind": "repo_glob",
+      "pattern": "src/**/*.rs"
+    },
+    {
+      "id": "owned-python-sources",
+      "kind": "repo_glob",
+      "pattern": "python/fast_sqlparse/**/*.py"
+    },
+    {
+      "id": "native-build-inputs",
+      "kind": "repo_files",
+      "paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "rust-toolchain.toml",
+        "pyproject.toml",
+        "uv.lock"
+      ]
+    },
+    {
+      "id": "controlled-timing-helpers",
+      "kind": "repo_files",
+      "paths": [
+        "benchmarks/m3_controlled_timing.py",
+        "benchmarks/m3_control_drift.py",
+        "benchmarks/perf_counters.py",
+        "benchmarks/m3_artifact_acceptance.py",
+        "benchmarks/m3_b_formatting.py",
+        "benchmarks/m3_c_grouping.py",
+        "benchmarks/m3_token_pipeline.py",
+        "benchmarks/evidence_capture.py"
+      ]
+    },
+    {
+      "id": "structural-comparator",
+      "kind": "repo_files",
+      "paths": ["benchmarks/tree_comparison.py"]
+    },
+    {
+      "id": "workload-definitions",
+      "kind": "repo_files",
+      "paths": [
+        "benchmarks/m3-b-formatting-workloads-20261114.json",
+        "benchmarks/m3-c-grouping-workloads-20261117.json"
+      ]
+    },
+    {
+      "id": "workload-sql-inputs",
+      "kind": "repo_files",
+      "paths": [
+        "benchmarks/reference-0.6.1/upstream/tests/files/function_psql.sql",
+        "benchmarks/reference-0.6.1/upstream/tests/files/encoding_utf8.sql",
+        "benchmarks/reference-0.6.1/upstream/tests/files/dashcomment.sql",
+        "benchmarks/reference-0.6.1/upstream/tests/files/mysql_handler.sql",
+        "benchmarks/reference-0.6.1/upstream/tests/files/casewhen_procedure.sql",
+        "benchmarks/reference-0.6.1/upstream/tests/files/huge_select.sql"
+      ]
+    },
+    {
+      "id": "reference-sqlparse",
+      "kind": "external_package",
+      "distribution": "sqlparse",
+      "module": "sqlparse",
+      "version": "0.6.1",
+      "source_glob": "**/*.py"
+    },
+    {
+      "id": "python-runtime",
+      "kind": "external_tool",
+      "tool": "python-runtime"
+    },
+    {
+      "id": "rustc",
+      "kind": "external_tool",
+      "tool": "rustc"
+    },
+    {
+      "id": "maturin",
+      "kind": "external_tool",
+      "tool": "maturin"
+    },
+    {
+      "id": "native-extension",
+      "kind": "external_artifact",
+      "artifact": "fast_sqlparse._native"
+    }
+  ]
+}

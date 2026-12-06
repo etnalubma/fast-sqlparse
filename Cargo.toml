@@ -1,0 +1,16 @@
+[package]
+name = "fast-sqlparse"
+version = "0.2.0-rc.1"
+edition = "2024"
+license = "MIT"
+description = "Rust-accelerated SQL splitting, sqlparse-compatible parsing and formatting"
+homepage = "https://github.com/etnalubma/fast-sqlparse"
+repository = "https://github.com/etnalubma/fast-sqlparse"
+documentation = "https://github.com/etnalubma/fast-sqlparse#readme"
+
+[lib]
+name = "_native"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["extension-module"] }

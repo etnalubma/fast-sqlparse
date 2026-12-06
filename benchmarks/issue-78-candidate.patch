@@ -1,0 +1,16 @@
+diff --git a/src/lib.rs b/src/lib.rs
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -259,3 +259,12 @@ fn phrase_match(sql: &str, start: usize, characters: &Characters) -> Option<(Ki
+ fn word_starts_with(sql: &str, start: usize, expected: &str) -> bool {
++    let actual = sql.as_bytes().get(start).copied();
++    let first = expected.as_bytes().first().copied();
++    if let (Some(actual), Some(first)) = (actual, first)
++        && actual.is_ascii()
++        && first.is_ascii()
++        && !actual.eq_ignore_ascii_case(&first)
++    {
++        return false;
++    }
+     matched_word_end(sql, start, expected).is_some()
+ }

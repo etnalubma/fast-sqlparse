@@ -1,0 +1,70 @@
+name: Bug report
+description: Report a reproducible problem in fast-sqlparse
+title: ""
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Do not include secrets, personal information, production data, or
+        vulnerability details. Use the private route in SECURITY.md for security
+        concerns. Reports are handled on a best-effort basis.
+  - type: input
+    id: package-version
+    attributes:
+      label: fast-sqlparse version
+      description: Include the full version (for example, 0.2.0rc1).
+      placeholder: 0.2.0rc1
+    validations:
+      required: true
+  - type: input
+    id: python-version
+    attributes:
+      label: Python implementation and version
+      placeholder: CPython 3.12.4
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and architecture
+      placeholder: Linux x86-64
+    validations:
+      required: true
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: Installation method
+      options:
+        - PyPI wheel
+        - Source distribution
+        - Git checkout
+        - Other (describe below)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproducible example
+      description: Include the exact API/CLI call and options. Sanitize the example.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the complete output or exception type and message.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Lexer customization, route if known, or other relevant details.

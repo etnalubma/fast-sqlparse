@@ -1,0 +1,82 @@
+name: Release dry run
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact Python release version
+        required: true
+        default: '0.2.0rc1'
+        type: string
+      source_sha:
+        description: Full 40-character source commit SHA (must match workflow revision)
+        required: true
+        type: string
+      tag:
+        description: Optional existing v<version> tag, which must identify source_sha
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-dry-run-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          version: '0.12.5'
+      - name: Validate version, tag, lockfiles and exact workflow source
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: >-
+          python scripts/release.py validate --version "$RELEASE_VERSION"
+          --source-sha "$SOURCE_SHA" --tag "$RELEASE_TAG"
+      - name: Isolate Rust homes to this runner job
+        run: printf 'CARGO_HOME=%s/cargo\nRUSTUP_HOME=%s/rustup\n' "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        with:
+          toolchain: '1.99.1'
+      - run: uv sync --locked --no-install-project
+      - run: uv python install 3.10 3.11 3.12 3.13 3.14
+      - name: Build, audit and verify the same six artifacts
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: >-
+          .venv/bin/python scripts/release.py dry-run --version "$RELEASE_VERSION"
+          --source-sha "$SOURCE_SHA" --tag "$RELEASE_TAG"
+          --output "$RUNNER_TEMP/release-output"
+      - name: Recheck complete artifact inventory before retention
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: >-
+          .venv/bin/python scripts/release.py verify --version "$RELEASE_VERSION"
+          --dist "$RUNNER_TEMP/release-output/dist"
+          --manifest "$RUNNER_TEMP/release-output/evidence/inventory.json"
+      - name: Retain same-run artifacts and verification evidence (including failures)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-dry-run-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/release-output/dist/
+            ${{ runner.temp }}/release-output/evidence/
+          retention-days: 30
+          if-no-files-found: warn

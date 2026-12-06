@@ -1,0 +1,146 @@
+{
+  "project": "https://github.com/andialbrecht/sqlparse",
+  "version": "0.6.0",
+  "tag_object": "5172fd0b3c5fec4a4587c2c14a29c53225c9915d",
+  "commit": "2f40da99b50d81135aecf96f6b08fcfa338a96de",
+  "archive_url": "https://codeload.github.com/andialbrecht/sqlparse/tar.gz/2f40da99b50d81135aecf96f6b08fcfa338a96de",
+  "archive_sha256": "dffd387f572040c7d429afa23cc21f8fafd286378e05a3ee9eece6ef15e4c216",
+  "license": "BSD-3-Clause; see unmodified LICENSE",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1537,
+      "sha256": "c1938235b80d39e93138eae89edc3af67e18ecbc40d266529fa57b2dce426310"
+    },
+    {
+      "path": "sqlparse/engine/statement_splitter.py",
+      "bytes": 7732,
+      "sha256": "9ac9c2b6cce644ce23316b45726c376e81518e0cfd708d9dc340bf057f460008"
+    },
+    {
+      "path": "sqlparse/keywords.py",
+      "bytes": 35039,
+      "sha256": "681939d424c60fe70eb9b543d6e4b4a88d1417d4ee1ba99a08de41e6c4a1a9b3"
+    },
+    {
+      "path": "sqlparse/lexer.py",
+      "bytes": 6648,
+      "sha256": "86c32dd25e3273149f6c6a163c8fd0dbdae399de494b2e2bdfec9f4fbde5817c"
+    },
+    {
+      "path": "tests/conftest.py",
+      "bytes": 1571,
+      "sha256": "78a520624361004ba4d9928e332b8df9e99279bff81d73aa735e58b8fc4d7f60"
+    },
+    {
+      "path": "tests/files/_Make_DirEntry.sql",
+      "bytes": 109,
+      "sha256": "477c6e434484000c6d34d8a1189b636c8595a906bbfdaead27110d33be192361"
+    },
+    {
+      "path": "tests/files/begintag.sql",
+      "bytes": 45,
+      "sha256": "eaf3ccbbe3e8a519ec00d95e875cf2063da21be757e85fdd15c3e11627ca350f"
+    },
+    {
+      "path": "tests/files/begintag_2.sql",
+      "bytes": 357,
+      "sha256": "d2deb7406afd541424617d618413d632b079bd650622a58d797df197f92eead2"
+    },
+    {
+      "path": "tests/files/casewhen_procedure.sql",
+      "bytes": 150,
+      "sha256": "e2fffb5d1c32f750b652231ef6a8267797f91d902dd5fbd09cdafa1490d7a9f5"
+    },
+    {
+      "path": "tests/files/dashcomment.sql",
+      "bytes": 88,
+      "sha256": "77d2a0426573b95fea0f33ff300d29d8779d69f4d6aae52588d45832cc97a7f9"
+    },
+    {
+      "path": "tests/files/encoding_gbk.sql",
+      "bytes": 50,
+      "sha256": "b46e2aa2afd9973c1ecf6a1778b65c1b9c32eac1679d2dd733bff93bd8f71403"
+    },
+    {
+      "path": "tests/files/encoding_utf8.sql",
+      "bytes": 76,
+      "sha256": "abd229df1799a0e3cacf0262439ac446a6f9e1475a061a836d54f7bf71537dce"
+    },
+    {
+      "path": "tests/files/function.sql",
+      "bytes": 187,
+      "sha256": "f7ebcddcfa7366ac9ef1f2042e85980b9d1b709376504fbcac2fbaf31d500438"
+    },
+    {
+      "path": "tests/files/function_psql.sql",
+      "bytes": 3066,
+      "sha256": "374d3ad5a85b295656c80891414575d2e914b7d44441cf0c301c8ba7823ba6e2"
+    },
+    {
+      "path": "tests/files/function_psql2.sql",
+      "bytes": 177,
+      "sha256": "ca09b0d5ec71d6b14c3547bd1f50bbb43a3c41c67a82ea7da7925b4a360978eb"
+    },
+    {
+      "path": "tests/files/function_psql3.sql",
+      "bytes": 171,
+      "sha256": "ab11189f23be717c821e84b61a43d65be26898aab0ddc3312dd4c017460e8eb2"
+    },
+    {
+      "path": "tests/files/function_psql4.sql",
+      "bytes": 221,
+      "sha256": "855912b6749f5252ee5a9d0a701e3fd00e8436b50953d4cb21ad66e8bab836dc"
+    },
+    {
+      "path": "tests/files/huge_select.sql",
+      "bytes": 9434,
+      "sha256": "2833206b9559cbbac1bb0cb9c15fb66a593528ec47ae5b8168a56550903658e7"
+    },
+    {
+      "path": "tests/files/multiple_case_in_begin.sql",
+      "bytes": 193,
+      "sha256": "120212421cbff79b576e173d5e6f2bdd45d8a7e06cfc8379e595cdea6ee58cec"
+    },
+    {
+      "path": "tests/files/mysql_handler.sql",
+      "bytes": 134,
+      "sha256": "70142d797ca7acf904e77aaec0587fd578f5ce134860fd81fbe98166fcd87157"
+    },
+    {
+      "path": "tests/files/stream.sql",
+      "bytes": 44,
+      "sha256": "8d1fdb5798c601f75f6bbcc750d07544ea47452e78687151a39fd7eb3c4a64bb"
+    },
+    {
+      "path": "tests/files/test_cp1251.sql",
+      "bytes": 49,
+      "sha256": "46f1d9cafe3b6f90ee79096e434f4509f5fa725f9c1b307e9180b8e2318a90b2"
+    },
+    {
+      "path": "tests/test_dos_prevention.py",
+      "bytes": 4656,
+      "sha256": "729d220481387f9849b10867782113900806d07d3e132ab47960d17d30be43bc"
+    },
+    {
+      "path": "tests/test_keywords.py",
+      "bytes": 447,
+      "sha256": "149f6845de1ae252a0265cf3e91086c6259c131c0f7f7a7518ea628e7ad399a3"
+    },
+    {
+      "path": "tests/test_regressions.py",
+      "bytes": 17161,
+      "sha256": "b372227d1bd5ed3bca90173092bfd633f53ea6a958c139ca6862edfe53c71510"
+    },
+    {
+      "path": "tests/test_split.py",
+      "bytes": 10606,
+      "sha256": "319bc358707464121ef4d89a49628f924ffc0a9c579292e9ff0cb05a2f0b2f28"
+    },
+    {
+      "path": "tests/test_tokenize.py",
+      "bytes": 7510,
+      "sha256": "d619fec885399357bb64085d8b715e9ffa726fe55eb8f66710a52089d1425df2"
+    }
+  ]
+}

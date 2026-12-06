@@ -1,0 +1,180 @@
+{
+  "summary": {
+    "verification": {
+      "inputs": 224,
+      "mode_comparisons": 448,
+      "up_tokens_equal": 137,
+      "up_roundtrip": 171,
+      "fast_tokens_equal": 224,
+      "up_panics": 23,
+      "up_timeouts": 0,
+      "up_equal": 297,
+      "fast_equal": 448,
+      "direct_equal": 426,
+      "routes": {
+        "native": 226,
+        "reference": 222
+      }
+    },
+    "edges": {
+      "inputs": 35,
+      "mode_comparisons": 70,
+      "up_tokens_equal": 15,
+      "up_roundtrip": 24,
+      "fast_tokens_equal": 35,
+      "up_panics": 3,
+      "up_timeouts": 0,
+      "up_equal": 32,
+      "fast_equal": 70,
+      "direct_equal": 64,
+      "routes": {
+        "native": 46,
+        "reference": 24
+      }
+    },
+    "rust_literals": {
+      "inputs": 288,
+      "mode_comparisons": 576,
+      "up_tokens_equal": 272,
+      "up_roundtrip": 285,
+      "fast_tokens_equal": 288,
+      "up_panics": 0,
+      "up_timeouts": 0,
+      "up_equal": 568,
+      "fast_equal": 576,
+      "direct_equal": 574,
+      "routes": {
+        "reference": 134,
+        "native": 442
+      }
+    }
+  },
+  "splitter_summary": {
+    "verification": {
+      "comparisons": 448,
+      "equal": 417
+    },
+    "edges": {
+      "comparisons": 70,
+      "equal": 56
+    },
+    "rust_literals": {
+      "comparisons": 576,
+      "equal": 574
+    }
+  },
+  "inventory": {
+    "tests/format.rs": {
+      "occurrences": 62,
+      "unique": 58,
+      "duplicate_unique": 0
+    },
+    "tests/grouping.rs": {
+      "occurrences": 113,
+      "unique": 111,
+      "duplicate_unique": 0
+    },
+    "tests/parse.rs": {
+      "occurrences": 45,
+      "unique": 43,
+      "duplicate_unique": 7
+    },
+    "tests/regressions.rs": {
+      "occurrences": 40,
+      "unique": 34,
+      "duplicate_unique": 32
+    },
+    "tests/split.rs": {
+      "occurrences": 14,
+      "unique": 14,
+      "duplicate_unique": 11
+    },
+    "tests/tokenize.rs": {
+      "occurrences": 28,
+      "unique": 28,
+      "duplicate_unique": 27
+    }
+  },
+  "inventory_totals": {
+    "occurrences": 302,
+    "unique": 288,
+    "duplicate_unique": 77
+  },
+  "sequences": [
+    {
+      "inputs": [
+        "SELECT 1;",
+        "SELECT 2;"
+      ],
+      "actual": {
+        "sequence": [
+          [
+            "SELECT 1;"
+          ],
+          [
+            "",
+            "SELECT 2;"
+          ]
+        ]
+      },
+      "fresh": [
+        [
+          "SELECT 1;"
+        ],
+        [
+          "SELECT 2;"
+        ]
+      ]
+    },
+    {
+      "inputs": [
+        "(",
+        "SELECT 1; SELECT 2;"
+      ],
+      "actual": {
+        "sequence": [
+          [
+            "("
+          ],
+          [
+            "SELECT 1; SELECT 2;"
+          ]
+        ]
+      },
+      "fresh": [
+        [
+          "("
+        ],
+        [
+          "SELECT 1; ",
+          "SELECT 2;"
+        ]
+      ]
+    },
+    {
+      "inputs": [
+        "CREATE FUNCTION f() BEGIN SELECT 1;",
+        "SELECT 2; SELECT 3;"
+      ],
+      "actual": {
+        "sequence": [
+          [
+            "CREATE FUNCTION f() BEGIN SELECT 1;"
+          ],
+          [
+            "SELECT 2; SELECT 3;"
+          ]
+        ]
+      },
+      "fresh": [
+        [
+          "CREATE FUNCTION f() BEGIN SELECT 1;"
+        ],
+        [
+          "SELECT 2; ",
+          "SELECT 3;"
+        ]
+      ]
+    }
+  ]
+}

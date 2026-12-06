@@ -1,0 +1,4 @@
+default_job = "nextest"
+
+[jobs.nextest]
+command = ["cargo", "nextest", "run", "--locked", "--no-tests", "pass"]

@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "status": "frozen before candidate performance evaluation",
+  "frozen_on": "2026-11-14",
+  "reference": "sqlparse==0.6.1",
+  "owned_baseline": "fast_sqlparse.format() through the current Python-owned pipeline",
+  "source_corpus": {
+    "project": "https://github.com/andialbrecht/sqlparse",
+    "commit": "09dbe1eec31ed1b3cd05366748865f11ba427d32",
+    "license": "BSD-3-Clause; see benchmarks/reference-0.6.1/upstream/LICENSE",
+    "directory": "benchmarks/reference-0.6.1/upstream/tests/files"
+  },
+  "primary_options": {
+    "reindent": true,
+    "keyword_case": "upper"
+  },
+  "bundles": {
+    "primary_reindent_upper": {
+      "options": {
+        "reindent": true,
+        "keyword_case": "upper"
+      },
+      "purpose": "timing, exact-output compatibility, and routing",
+      "cases": [
+        "short_query",
+        "nested_12",
+        "nested_40",
+        "real_function_psql",
+        "real_unicode_and_comments",
+        "real_mysql_handler_1",
+        "real_mysql_handler_8",
+        "real_casewhen_procedure_4",
+        "multi_synthetic_20",
+        "multi_synthetic_100",
+        "real_huge_select",
+        "wide_synthetic_250",
+        "wide_synthetic_900"
+      ]
+    },
+    "lightweight_keyword_case": {
+      "options": {
+        "keyword_case": "upper"
+      },
+      "purpose": "comparison and compatibility",
+      "cases": [
+        "short_query",
+        "real_function_psql",
+        "real_unicode_and_comments",
+        "multi_synthetic_20",
+        "real_huge_select"
+      ]
+    },
+    "operator_spacing": {
+      "options": {
+        "keyword_case": "upper",
+        "use_space_around_operators": true
+      },
+      "purpose": "comparison and compatibility",
+      "cases": [
+        "short_query",
+        "real_function_psql",
+        "real_unicode_and_comments",
+        "multi_synthetic_20",
+        "real_huge_select"
+      ]
+    },
+    "comment_stripping": {
+      "options": {
+        "keyword_case": "upper",
+        "strip_comments": true
+      },
+      "purpose": "comparison and compatibility",
+      "cases": [
+        "real_function_psql",
+        "real_unicode_and_comments",
+        "multi_synthetic_20"
+      ]
+    },
+    "aligned_indentation": {
+      "options": {
+        "keyword_case": "upper",
+        "reindent_aligned": true
+      },
+      "purpose": "comparison and compatibility",
+      "cases": [
+        "short_query",
+        "real_function_psql",
+        "real_mysql_handler_1",
+        "real_huge_select",
+        "nested_12"
+      ]
+    },
+    "python_output": {
+      "options": {
+        "keyword_case": "upper",
+        "output_format": "python"
+      },
+      "purpose": "comparison and compatibility",
+      "cases": [
+        "short_query",
+        "real_unicode_and_comments",
+        "multi_synthetic_20"
+      ]
+    },
+    "php_output": {
+      "options": {
+        "keyword_case": "upper",
+        "output_format": "php"
+      },
+      "purpose": "comparison and compatibility",
+      "cases": [
+        "short_query",
+        "real_unicode_and_comments",
+        "multi_synthetic_20"
+      ]
+    },
+    "memory_probe": {
+      "options": {
+        "reindent": true,
+        "keyword_case": "upper"
+      },
+      "purpose": "exact-output, route, and memory coverage only; excluded from timing family summaries",
+      "cases": [
+        "multi_memory_1200_long_names",
+        "wide_memory_600_long_names"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "short_query",
+      "family": "short",
+      "kind": "synthetic",
+      "generator": "select id from items where id=1;"
+    },
+    {
+      "id": "nested_12",
+      "family": "nested",
+      "kind": "synthetic",
+      "generator": "SELECT + 12 opening parentheses + id + 12 closing parentheses + FROM items WHERE id=1;"
+    },
+    {
+      "id": "nested_40",
+      "family": "nested",
+      "kind": "synthetic",
+      "generator": "SELECT + 40 opening parentheses + id + 40 closing parentheses + FROM items WHERE id=1;"
+    },
+    {
+      "id": "real_function_psql",
+      "family": "procedural",
+      "kind": "provenance-backed real SQL",
+      "source_path": "tests/files/function_psql.sql",
+      "source_bytes": 3066,
+      "source_sha256": "374d3ad5a85b295656c80891414575d2e914b7d44441cf0c301c8ba7823ba6e2"
+    },
+    {
+      "id": "real_unicode_and_comments",
+      "family": "unicode_comments",
+      "kind": "provenance-backed real SQL",
+      "sources": [
+        {
+          "source_path": "tests/files/encoding_utf8.sql",
+          "source_bytes": 76,
+          "source_sha256": "abd229df1799a0e3cacf0262439ac446a6f9e1475a061a836d54f7bf71537dce"
+        },
+        {
+          "source_path": "tests/files/dashcomment.sql",
+          "source_bytes": 88,
+          "source_sha256": "77d2a0426573b95fea0f33ff300d29d8779d69f4d6aae52588d45832cc97a7f9"
+        }
+      ],
+      "join_with": "\\n"
+    },
+    {
+      "id": "real_mysql_handler_1",
+      "family": "multi_statement",
+      "kind": "provenance-backed real SQL",
+      "source_path": "tests/files/mysql_handler.sql",
+      "source_bytes": 134,
+      "source_sha256": "70142d797ca7acf904e77aaec0587fd578f5ce134860fd81fbe98166fcd87157",
+      "repeat": 1
+    },
+    {
+      "id": "real_mysql_handler_8",
+      "family": "multi_statement",
+      "kind": "provenance-backed real SQL, repeated unchanged",
+      "source_path": "tests/files/mysql_handler.sql",
+      "source_bytes": 134,
+      "source_sha256": "70142d797ca7acf904e77aaec0587fd578f5ce134860fd81fbe98166fcd87157",
+      "repeat": 8
+    },
+    {
+      "id": "real_casewhen_procedure_4",
+      "family": "multi_statement",
+      "kind": "provenance-backed real SQL, repeated unchanged",
+      "source_path": "tests/files/casewhen_procedure.sql",
+      "source_bytes": 150,
+      "source_sha256": "e2fffb5d1c32f750b652231ef6a8267797f91d902dd5fbd09cdafa1490d7a9f5",
+      "repeat": 4
+    },
+    {
+      "id": "multi_synthetic_20",
+      "family": "multi_statement",
+      "kind": "synthetic",
+      "statements": 20,
+      "generator": "SELECT id, value FROM items WHERE id=<index>; joined by newline"
+    },
+    {
+      "id": "multi_synthetic_100",
+      "family": "multi_statement",
+      "kind": "synthetic",
+      "statements": 100,
+      "generator": "SELECT id, value FROM items WHERE id=<index>; joined by newline"
+    },
+    {
+      "id": "real_huge_select",
+      "family": "wide_statement",
+      "kind": "provenance-backed real SQL",
+      "source_path": "tests/files/huge_select.sql",
+      "source_bytes": 9434,
+      "source_sha256": "2833206b9559cbbac1bb0cb9c15fb66a593528ec47ae5b8168a56550903658e7"
+    },
+    {
+      "id": "wide_synthetic_250",
+      "family": "wide_statement",
+      "kind": "synthetic",
+      "columns": 250,
+      "generator": "SELECT t.c<i>+<i> AS value_<i> FROM orders t WHERE t.id=1;"
+    },
+    {
+      "id": "wide_synthetic_900",
+      "family": "wide_statement",
+      "kind": "synthetic",
+      "columns": 900,
+      "generator": "SELECT t.c<i>+<i> AS value_<i> FROM orders t WHERE t.id=1;"
+    },
+    {
+      "id": "multi_memory_1200_long_names",
+      "family": "multi_statement_memory",
+      "kind": "synthetic",
+      "statements": 1200,
+      "identifier_chars": 16384,
+      "generator": "SELECT id_<16384 x characters> FROM items WHERE id=<index>; joined by newline"
+    },
+    {
+      "id": "wide_memory_600_long_names",
+      "family": "wide_statement_memory",
+      "kind": "synthetic",
+      "columns": 600,
+      "identifier_chars": 16384,
+      "generator": "SELECT t.c<i>_<16384 x characters>+<i> AS value_<i> FROM orders t WHERE t.id=1;"
+    }
+  ],
+  "summary_method": {
+    "complete_call": "time fast_sqlparse.format(sql, **options), including Python dispatch, tokenization, grouping, filters, conversion, allocation, and serialization",
+    "case_median": "median of 7 individually timed public calls per case and bundle; preserve all samples",
+    "primary_family_ratio": "unweighted geometric mean of candidate-median / owned-median for every frozen case in that primary family",
+    "primary_gate": "multi_statement and wide_statement family ratios must each be <= 0.80 in two separate full runs",
+    "regression_gate": "short, nested, procedural, and unicode_comments family ratios must each be <= 1.10; publish individual case and bundle ratios",
+    "comparison_bundles": "exact-output/error and route coverage only; no speedup required"
+  },
+  "memory_method": {
+    "cases": [
+      "multi_memory_1200_long_names",
+      "wide_memory_600_long_names"
+    ],
+    "protocol": "fresh exec per route and case; import package, warm with a short call, record VmHWM, execute the complete large call, record VmHWM again; report total peak and incremental growth, owned/candidate route, and whether the large call moved the high-water mark",
+    "gate": "candidate total process peak must be <= 1.20x owned peak on both cases; if the large call does not raise peak beyond the warmed baseline, memory evidence is inconclusive"
+  },
+  "scope": "One profile-selected native formatting candidate only. No candidate timing may be used to revise this workload set, sizes, option bundles, or summary rules. Memory-only probes are excluded from timing-family summaries."
+}

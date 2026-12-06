@@ -1,0 +1,1749 @@
+{
+  "description": "Selected original rows, not minimized; both modes and full outputs retained.",
+  "comparisons": [
+    {
+      "id": "edge/1",
+      "sql": "SELECT 🙂; SELECT 2;",
+      "source": "audit source-derived probe",
+      "upstream": {
+        "statements": [
+          "SELECT "
+        ],
+        "tokens": [
+          [
+            "KeywordDML",
+            "SELECT"
+          ],
+          [
+            "Whitespace",
+            " "
+          ]
+        ]
+      },
+      "up_tokens_equal": false,
+      "up_roundtrip": false,
+      "fast_tokens_equal": true,
+      "modes": [
+        {
+          "strip": false,
+          "expected": [
+            "SELECT 🙂;",
+            "SELECT 2;"
+          ],
+          "up": [
+            "SELECT"
+          ],
+          "up_equal": false,
+          "fast": [
+            "SELECT 🙂;",
+            "SELECT 2;"
+          ],
+          "backend": "native",
+          "fast_equal": true,
+          "direct": [
+            "SELECT 🙂;",
+            "SELECT 2;"
+          ],
+          "direct_equal": true
+        },
+        {
+          "strip": true,
+          "expected": [
+            "SELECT 🙂",
+            "SELECT 2"
+          ],
+          "up": [
+            "SELECT"
+          ],
+          "up_equal": false,
+          "fast": [
+            "SELECT 🙂",
+            "SELECT 2"
+          ],
+          "backend": "native",
+          "fast_equal": true,
+          "direct": [
+            "SELECT 🙂",
+            "SELECT 2"
+          ],
+          "direct_equal": true
+        }
+      ]
+    },
+    {
+      "id": "edge/5",
+      "sql": "SELECT K; SELECT 2;",
+      "source": "audit source-derived probe",
+      "upstream": {
+        "panic": true
+      },
+      "up_tokens_equal": false,
+      "up_roundtrip": false,
+      "fast_tokens_equal": true,
+      "modes": [
+        {
+          "strip": false,
+          "expected": [
+            "SELECT K;",
+            "SELECT 2;"
+          ],
+          "up": [],
+          "up_equal": false,
+          "fast": [
+            "SELECT K;",
+            "SELECT 2;"
+          ],
+          "backend": "native",
+          "fast_equal": true,
+          "direct": [
+            "SELECT K;",
+            "SELECT 2;"
+          ],
+          "direct_equal": true
+        },
+        {
+          "strip": true,
+          "expected": [
+            "SELECT K",
+            "SELECT 2"
+          ],
+          "up": [],
+          "up_equal": false,
+          "fast": [
+            "SELECT K",
+            "SELECT 2"
+          ],
+          "backend": "native",
+          "fast_equal": true,
+          "direct": [
+            "SELECT K",
+            "SELECT 2"
+          ],
+          "direct_equal": true
+        }
+      ]
+    },
+    {
+      "id": "edge/7",
+      "sql": "SELECT [a;b]; SELECT 2;",
+      "source": "audit source-derived probe",
+      "upstream": {
+        "statements": [
+          "SELECT [a;",
+          "b]; ",
+          "SELECT 2;"
+        ],
+        "tokens": [
+          [
+            "KeywordDML",
+            "SELECT"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Punctuation",
+            "["
+          ],
+          [
+            "Name",
+            "a"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ],
+          [
+            "Name",
+            "b"
+          ],
+          [
+            "Punctuation",
+            "]"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "KeywordDML",
+            "SELECT"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "NumberInteger",
+            "2"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ]
+        ]
+      },
+      "up_tokens_equal": false,
+      "up_roundtrip": true,
+      "fast_tokens_equal": true,
+      "modes": [
+        {
+          "strip": false,
+          "expected": [
+            "SELECT [a;b];",
+            "SELECT 2;"
+          ],
+          "up": [
+            "SELECT [a;",
+            "b];",
+            "SELECT 2;"
+          ],
+          "up_equal": false,
+          "fast": [
+            "SELECT [a;b];",
+            "SELECT 2;"
+          ],
+          "backend": "native",
+          "fast_equal": true,
+          "direct": [
+            "SELECT [a;b];",
+            "SELECT 2;"
+          ],
+          "direct_equal": true
+        },
+        {
+          "strip": true,
+          "expected": [
+            "SELECT [a;b]",
+            "SELECT 2"
+          ],
+          "up": [
+            "SELECT [a",
+            "b]",
+            "SELECT 2"
+          ],
+          "up_equal": false,
+          "fast": [
+            "SELECT [a;b]",
+            "SELECT 2"
+          ],
+          "backend": "native",
+          "fast_equal": true,
+          "direct": [
+            "SELECT [a;b]",
+            "SELECT 2"
+          ],
+          "direct_equal": true
+        }
+      ]
+    },
+    {
+      "id": "edge/11",
+      "sql": "SELECT 1\nGO\nSELECT 2;",
+      "source": "audit source-derived probe",
+      "upstream": {
+        "statements": [
+          "SELECT 1\nGO\nSELECT 2;"
+        ],
+        "tokens": [
+          [
+            "KeywordDML",
+            "SELECT"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "NumberInteger",
+            "1"
+          ],
+          [
+            "Newline",
+            "\n"
+          ],
+          [
+            "Keyword",
+            "GO"
+          ],
+          [
+            "Newline",
+            "\n"
+          ],
+          [
+            "KeywordDML",
+            "SELECT"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "NumberInteger",
+            "2"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ]
+        ]
+      },
+      "up_tokens_equal": true,
+      "up_roundtrip": true,
+      "fast_tokens_equal": true,
+      "modes": [
+        {
+          "strip": false,
+          "expected": [
+            "SELECT 1\nGO",
+            "SELECT 2;"
+          ],
+          "up": [
+            "SELECT 1\nGO\nSELECT 2;"
+          ],
+          "up_equal": false,
+          "fast": [
+            "SELECT 1\nGO",
+            "SELECT 2;"
+          ],
+          "backend": "reference",
+          "fast_equal": true,
+          "direct": [
+            "SELECT 1\nGO",
+            "SELECT 2;"
+          ],
+          "direct_equal": true
+        },
+        {
+          "strip": true,
+          "expected": [
+            "SELECT 1\nGO",
+            "SELECT 2"
+          ],
+          "up": [
+            "SELECT 1\nGO\nSELECT 2"
+          ],
+          "up_equal": false,
+          "fast": [
+            "SELECT 1\nGO",
+            "SELECT 2"
+          ],
+          "backend": "reference",
+          "fast_equal": true,
+          "direct": [
+            "SELECT 1",
+            "SELECT 2"
+          ],
+          "direct_equal": false
+        }
+      ]
+    },
+    {
+      "id": "edge/12",
+      "sql": "SELECT 1\ngo\nSELECT 2;",
+      "source": "audit source-derived probe",
+      "upstream": {
+        "statements": [
+          "SELECT 1\ngo\nSELECT 2;"
+        ],
+        "tokens": [
+          [
+            "KeywordDML",
+            "SELECT"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "NumberInteger",
+            "1"
+          ],
+          [
+            "Newline",
+            "\n"
+          ],
+          [
+            "Keyword",
+            "go"
+          ],
+          [
+            "Newline",
+            "\n"
+          ],
+          [
+            "KeywordDML",
+            "SELECT"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "NumberInteger",
+            "2"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ]
+        ]
+      },
+      "up_tokens_equal": true,
+      "up_roundtrip": true,
+      "fast_tokens_equal": true,
+      "modes": [
+        {
+          "strip": false,
+          "expected": [
+            "SELECT 1\ngo\nSELECT 2;"
+          ],
+          "up": [
+            "SELECT 1\ngo\nSELECT 2;"
+          ],
+          "up_equal": true,
+          "fast": [
+            "SELECT 1\ngo\nSELECT 2;"
+          ],
+          "backend": "reference",
+          "fast_equal": true,
+          "direct": [
+            "SELECT 1\ngo\nSELECT 2;"
+          ],
+          "direct_equal": true
+        },
+        {
+          "strip": true,
+          "expected": [
+            "SELECT 1\ngo\nSELECT 2"
+          ],
+          "up": [
+            "SELECT 1\ngo\nSELECT 2"
+          ],
+          "up_equal": true,
+          "fast": [
+            "SELECT 1\ngo\nSELECT 2"
+          ],
+          "backend": "reference",
+          "fast_equal": true,
+          "direct": [
+            "SELECT 1\ngo\nSELECT 2"
+          ],
+          "direct_equal": true
+        }
+      ]
+    },
+    {
+      "id": "edge/18",
+      "sql": "SELECT 1;\n",
+      "source": "audit source-derived probe",
+      "upstream": {
+        "statements": [
+          "SELECT 1;",
+          "\n"
+        ],
+        "tokens": [
+          [
+            "KeywordDML",
+            "SELECT"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "NumberInteger",
+            "1"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ],
+          [
+            "Newline",
+            "\n"
+          ]
+        ]
+      },
+      "up_tokens_equal": true,
+      "up_roundtrip": true,
+      "fast_tokens_equal": true,
+      "modes": [
+        {
+          "strip": false,
+          "expected": [
+            "SELECT 1;"
+          ],
+          "up": [
+            "SELECT 1;",
+            ""
+          ],
+          "up_equal": false,
+          "fast": [
+            "SELECT 1;"
+          ],
+          "backend": "native",
+          "fast_equal": true,
+          "direct": [
+            "SELECT 1;"
+          ],
+          "direct_equal": true
+        },
+        {
+          "strip": true,
+          "expected": [
+            "SELECT 1"
+          ],
+          "up": [
+            "SELECT 1",
+            ""
+          ],
+          "up_equal": false,
+          "fast": [
+            "SELECT 1"
+          ],
+          "backend": "native",
+          "fast_equal": true,
+          "direct": [
+            "SELECT 1"
+          ],
+          "direct_equal": true
+        }
+      ]
+    },
+    {
+      "id": "edge/19",
+      "sql": "\n",
+      "source": "audit source-derived probe",
+      "upstream": {
+        "statements": [
+          "\n"
+        ],
+        "tokens": [
+          [
+            "Newline",
+            "\n"
+          ]
+        ]
+      },
+      "up_tokens_equal": true,
+      "up_roundtrip": true,
+      "fast_tokens_equal": true,
+      "modes": [
+        {
+          "strip": false,
+          "expected": [],
+          "up": [
+            ""
+          ],
+          "up_equal": false,
+          "fast": [],
+          "backend": "native",
+          "fast_equal": true,
+          "direct": [],
+          "direct_equal": true
+        },
+        {
+          "strip": true,
+          "expected": [],
+          "up": [
+            ""
+          ],
+          "up_equal": false,
+          "fast": [],
+          "backend": "native",
+          "fast_equal": true,
+          "direct": [],
+          "direct_equal": true
+        }
+      ]
+    },
+    {
+      "id": "edge/21",
+      "sql": "BEGIN SELECT 1; END; SELECT 2;",
+      "source": "audit source-derived probe",
+      "upstream": {
+        "statements": [
+          "BEGIN SELECT 1; ",
+          "END; ",
+          "SELECT 2;"
+        ],
+        "tokens": [
+          [
+            "Keyword",
+            "BEGIN"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "KeywordDML",
+            "SELECT"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "NumberInteger",
+            "1"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "END"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "KeywordDML",
+            "SELECT"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "NumberInteger",
+            "2"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ]
+        ]
+      },
+      "up_tokens_equal": true,
+      "up_roundtrip": true,
+      "fast_tokens_equal": true,
+      "modes": [
+        {
+          "strip": false,
+          "expected": [
+            "BEGIN SELECT 1; END;",
+            "SELECT 2;"
+          ],
+          "up": [
+            "BEGIN SELECT 1;",
+            "END;",
+            "SELECT 2;"
+          ],
+          "up_equal": false,
+          "fast": [
+            "BEGIN SELECT 1; END;",
+            "SELECT 2;"
+          ],
+          "backend": "reference",
+          "fast_equal": true,
+          "direct": [
+            "BEGIN SELECT 1; END;",
+            "SELECT 2;"
+          ],
+          "direct_equal": true
+        },
+        {
+          "strip": true,
+          "expected": [
+            "BEGIN SELECT 1; END",
+            "SELECT 2"
+          ],
+          "up": [
+            "BEGIN SELECT 1",
+            "END",
+            "SELECT 2"
+          ],
+          "up_equal": false,
+          "fast": [
+            "BEGIN SELECT 1; END",
+            "SELECT 2"
+          ],
+          "backend": "reference",
+          "fast_equal": true,
+          "direct": [
+            "BEGIN SELECT 1; END",
+            "SELECT 2"
+          ],
+          "direct_equal": true
+        }
+      ]
+    },
+    {
+      "id": "edge/23",
+      "sql": "CREATE FUNCTION f() BEGIN FOR x IN y LOOP SELECT 1; END LOOP; END; SELECT 2;",
+      "source": "audit source-derived probe",
+      "upstream": {
+        "statements": [
+          "CREATE FUNCTION f() BEGIN FOR x IN y LOOP SELECT 1; END LOOP; END; SELECT 2;"
+        ],
+        "tokens": [
+          [
+            "KeywordDDL",
+            "CREATE"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "FUNCTION"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Name",
+            "f"
+          ],
+          [
+            "Punctuation",
+            "("
+          ],
+          [
+            "Punctuation",
+            ")"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "BEGIN"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "FOR"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Name",
+            "x"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "OperatorComparison",
+            "IN"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Name",
+            "y"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "LOOP"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "KeywordDML",
+            "SELECT"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "NumberInteger",
+            "1"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "END LOOP"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "END"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "KeywordDML",
+            "SELECT"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "NumberInteger",
+            "2"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ]
+        ]
+      },
+      "up_tokens_equal": false,
+      "up_roundtrip": true,
+      "fast_tokens_equal": true,
+      "modes": [
+        {
+          "strip": false,
+          "expected": [
+            "CREATE FUNCTION f() BEGIN FOR x IN y LOOP SELECT 1; END LOOP; END;",
+            "SELECT 2;"
+          ],
+          "up": [
+            "CREATE FUNCTION f() BEGIN FOR x IN y LOOP SELECT 1; END LOOP; END; SELECT 2;"
+          ],
+          "up_equal": false,
+          "fast": [
+            "CREATE FUNCTION f() BEGIN FOR x IN y LOOP SELECT 1; END LOOP; END;",
+            "SELECT 2;"
+          ],
+          "backend": "reference",
+          "fast_equal": true,
+          "direct": [
+            "CREATE FUNCTION f() BEGIN FOR x IN y LOOP SELECT 1; END LOOP; END;",
+            "SELECT 2;"
+          ],
+          "direct_equal": true
+        },
+        {
+          "strip": true,
+          "expected": [
+            "CREATE FUNCTION f() BEGIN FOR x IN y LOOP SELECT 1; END LOOP; END",
+            "SELECT 2"
+          ],
+          "up": [
+            "CREATE FUNCTION f() BEGIN FOR x IN y LOOP SELECT 1; END LOOP; END; SELECT 2"
+          ],
+          "up_equal": false,
+          "fast": [
+            "CREATE FUNCTION f() BEGIN FOR x IN y LOOP SELECT 1; END LOOP; END",
+            "SELECT 2"
+          ],
+          "backend": "reference",
+          "fast_equal": true,
+          "direct": [
+            "CREATE FUNCTION f() BEGIN FOR x IN y LOOP SELECT 1; END LOOP; END",
+            "SELECT 2"
+          ],
+          "direct_equal": true
+        }
+      ]
+    },
+    {
+      "id": "edge/24",
+      "sql": "CREATE FUNCTION f() BEGIN IF x THEN SELECT 1; END  IF; END; SELECT 2;",
+      "source": "audit source-derived probe",
+      "upstream": {
+        "statements": [
+          "CREATE FUNCTION f() BEGIN IF x THEN SELECT 1; END  IF; END; SELECT 2;"
+        ],
+        "tokens": [
+          [
+            "KeywordDDL",
+            "CREATE"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "FUNCTION"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Name",
+            "f"
+          ],
+          [
+            "Punctuation",
+            "("
+          ],
+          [
+            "Punctuation",
+            ")"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "BEGIN"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "IF"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Name",
+            "x"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "THEN"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "KeywordDML",
+            "SELECT"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "NumberInteger",
+            "1"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "END  IF"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "END"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "KeywordDML",
+            "SELECT"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "NumberInteger",
+            "2"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ]
+        ]
+      },
+      "up_tokens_equal": true,
+      "up_roundtrip": true,
+      "fast_tokens_equal": true,
+      "modes": [
+        {
+          "strip": false,
+          "expected": [
+            "CREATE FUNCTION f() BEGIN IF x THEN SELECT 1; END  IF; END; SELECT 2;"
+          ],
+          "up": [
+            "CREATE FUNCTION f() BEGIN IF x THEN SELECT 1; END  IF; END; SELECT 2;"
+          ],
+          "up_equal": true,
+          "fast": [
+            "CREATE FUNCTION f() BEGIN IF x THEN SELECT 1; END  IF; END; SELECT 2;"
+          ],
+          "backend": "reference",
+          "fast_equal": true,
+          "direct": [
+            "CREATE FUNCTION f() BEGIN IF x THEN SELECT 1; END  IF; END; SELECT 2;"
+          ],
+          "direct_equal": true
+        },
+        {
+          "strip": true,
+          "expected": [
+            "CREATE FUNCTION f() BEGIN IF x THEN SELECT 1; END  IF; END; SELECT 2"
+          ],
+          "up": [
+            "CREATE FUNCTION f() BEGIN IF x THEN SELECT 1; END  IF; END; SELECT 2"
+          ],
+          "up_equal": true,
+          "fast": [
+            "CREATE FUNCTION f() BEGIN IF x THEN SELECT 1; END  IF; END; SELECT 2"
+          ],
+          "backend": "reference",
+          "fast_equal": true,
+          "direct": [
+            "CREATE FUNCTION f() BEGIN IF x THEN SELECT 1; END  IF; END; SELECT 2;"
+          ],
+          "direct_equal": false
+        }
+      ]
+    },
+    {
+      "id": "rust-literal/250",
+      "sql": "select * from user;\n--select * from host;\nselect * from user;\nselect * -- foo;\nfrom foo;",
+      "source": "tests/split.rs:69",
+      "upstream": {
+        "statements": [
+          "select * from user;",
+          "\n--select * from host;\nselect * from user;",
+          "\nselect * -- foo;\nfrom foo;"
+        ],
+        "tokens": [
+          [
+            "KeywordDML",
+            "select"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Wildcard",
+            "*"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "from"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "user"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ],
+          [
+            "Newline",
+            "\n"
+          ],
+          [
+            "CommentSingle",
+            "--select * from host;\n"
+          ],
+          [
+            "KeywordDML",
+            "select"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Wildcard",
+            "*"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "from"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "user"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ],
+          [
+            "Newline",
+            "\n"
+          ],
+          [
+            "KeywordDML",
+            "select"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Wildcard",
+            "*"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "CommentSingle",
+            "-- foo;\n"
+          ],
+          [
+            "Keyword",
+            "from"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Name",
+            "foo"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ]
+        ]
+      },
+      "up_tokens_equal": true,
+      "up_roundtrip": true,
+      "fast_tokens_equal": true,
+      "modes": [
+        {
+          "strip": false,
+          "expected": [
+            "select * from user;",
+            "--select * from host;\nselect * from user;",
+            "select * -- foo;\nfrom foo;"
+          ],
+          "up": [
+            "select * from user;",
+            "--select * from host;\nselect * from user;",
+            "select * -- foo;\nfrom foo;"
+          ],
+          "up_equal": true,
+          "fast": [
+            "select * from user;",
+            "--select * from host;\nselect * from user;",
+            "select * -- foo;\nfrom foo;"
+          ],
+          "backend": "reference",
+          "fast_equal": true,
+          "direct": [
+            "select * from user;",
+            "--select * from host;\nselect * from user;",
+            "select * -- foo;\nfrom foo;"
+          ],
+          "direct_equal": true
+        },
+        {
+          "strip": true,
+          "expected": [
+            "select * from user",
+            "--select * from host;\nselect * from user",
+            "select * -- foo;\nfrom foo"
+          ],
+          "up": [
+            "select * from user",
+            "--select * from host;\nselect * from user",
+            "select * -- foo;\nfrom foo"
+          ],
+          "up_equal": true,
+          "fast": [
+            "select * from user",
+            "--select * from host;\nselect * from user",
+            "select * -- foo;\nfrom foo"
+          ],
+          "backend": "reference",
+          "fast_equal": true,
+          "direct": [
+            "select * from user;",
+            "--select * from host;\nselect * from user",
+            "select * -- foo;\nfrom foo"
+          ],
+          "direct_equal": false
+        }
+      ]
+    },
+    {
+      "id": "rust-literal/258",
+      "sql": "select * from foo;\n-- Testing an umlaut: ä\nselect * from bar;",
+      "source": "tests/split.rs:134",
+      "upstream": {
+        "statements": [
+          "select * from foo;",
+          "\n-- Testing an umlaut: ä\nselect * from bar;"
+        ],
+        "tokens": [
+          [
+            "KeywordDML",
+            "select"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Wildcard",
+            "*"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "from"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Name",
+            "foo"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ],
+          [
+            "Newline",
+            "\n"
+          ],
+          [
+            "CommentSingle",
+            "-- Testing an umlaut: ä\n"
+          ],
+          [
+            "KeywordDML",
+            "select"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Wildcard",
+            "*"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Keyword",
+            "from"
+          ],
+          [
+            "Whitespace",
+            " "
+          ],
+          [
+            "Name",
+            "bar"
+          ],
+          [
+            "Punctuation",
+            ";"
+          ]
+        ]
+      },
+      "up_tokens_equal": true,
+      "up_roundtrip": true,
+      "fast_tokens_equal": true,
+      "modes": [
+        {
+          "strip": false,
+          "expected": [
+            "select * from foo;",
+            "-- Testing an umlaut: ä\nselect * from bar;"
+          ],
+          "up": [
+            "select * from foo;",
+            "-- Testing an umlaut: ä\nselect * from bar;"
+          ],
+          "up_equal": true,
+          "fast": [
+            "select * from foo;",
+            "-- Testing an umlaut: ä\nselect * from bar;"
+          ],
+          "backend": "reference",
+          "fast_equal": true,
+          "direct": [
+            "select * from foo;",
+            "-- Testing an umlaut: ä\nselect * from bar;"
+          ],
+          "direct_equal": true
+        },
+        {
+          "strip": true,
+          "expected": [
+            "select * from foo",
+            "-- Testing an umlaut: ä\nselect * from bar"
+          ],
+          "up": [
+            "select * from foo",
+            "-- Testing an umlaut: ä\nselect * from bar"
+          ],
+          "up_equal": true,
+          "fast": [
+            "select * from foo",
+            "-- Testing an umlaut: ä\nselect * from bar"
+          ],
+          "backend": "reference",
+          "fast_equal": true,
+          "direct": [
+            "select * from foo;",
+            "-- Testing an umlaut: ä\nselect * from bar"
+          ],
+          "direct_equal": false
+        }
+      ]
+    }
+  ],
+  "splitter_rows": [
+    {
+      "family": "edges",
+      "id": "edge/1",
+      "sql": "SELECT 🙂; SELECT 2;",
+      "modes": [
+        {
+          "strip": false,
+          "equal": true,
+          "actual": [
+            "SELECT 🙂;",
+            "SELECT 2;"
+          ],
+          "expected": [
+            "SELECT 🙂;",
+            "SELECT 2;"
+          ]
+        },
+        {
+          "strip": true,
+          "equal": true,
+          "actual": [
+            "SELECT 🙂",
+            "SELECT 2"
+          ],
+          "expected": [
+            "SELECT 🙂",
+            "SELECT 2"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "edges",
+      "id": "edge/5",
+      "sql": "SELECT K; SELECT 2;",
+      "modes": [
+        {
+          "strip": false,
+          "equal": true,
+          "actual": [
+            "SELECT K;",
+            "SELECT 2;"
+          ],
+          "expected": [
+            "SELECT K;",
+            "SELECT 2;"
+          ]
+        },
+        {
+          "strip": true,
+          "equal": true,
+          "actual": [
+            "SELECT K",
+            "SELECT 2"
+          ],
+          "expected": [
+            "SELECT K",
+            "SELECT 2"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "edges",
+      "id": "edge/7",
+      "sql": "SELECT [a;b]; SELECT 2;",
+      "modes": [
+        {
+          "strip": false,
+          "equal": true,
+          "actual": [
+            "SELECT [a;b];",
+            "SELECT 2;"
+          ],
+          "expected": [
+            "SELECT [a;b];",
+            "SELECT 2;"
+          ]
+        },
+        {
+          "strip": true,
+          "equal": true,
+          "actual": [
+            "SELECT [a;b]",
+            "SELECT 2"
+          ],
+          "expected": [
+            "SELECT [a;b]",
+            "SELECT 2"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "edges",
+      "id": "edge/11",
+      "sql": "SELECT 1\nGO\nSELECT 2;",
+      "modes": [
+        {
+          "strip": false,
+          "equal": false,
+          "actual": [
+            "SELECT 1\nGO\nSELECT 2;"
+          ],
+          "expected": [
+            "SELECT 1\nGO",
+            "SELECT 2;"
+          ]
+        },
+        {
+          "strip": true,
+          "equal": false,
+          "actual": [
+            "SELECT 1\nGO\nSELECT 2"
+          ],
+          "expected": [
+            "SELECT 1\nGO",
+            "SELECT 2"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "edges",
+      "id": "edge/12",
+      "sql": "SELECT 1\ngo\nSELECT 2;",
+      "modes": [
+        {
+          "strip": false,
+          "equal": true,
+          "actual": [
+            "SELECT 1\ngo\nSELECT 2;"
+          ],
+          "expected": [
+            "SELECT 1\ngo\nSELECT 2;"
+          ]
+        },
+        {
+          "strip": true,
+          "equal": true,
+          "actual": [
+            "SELECT 1\ngo\nSELECT 2"
+          ],
+          "expected": [
+            "SELECT 1\ngo\nSELECT 2"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "edges",
+      "id": "edge/18",
+      "sql": "SELECT 1;\n",
+      "modes": [
+        {
+          "strip": false,
+          "equal": false,
+          "actual": [
+            "SELECT 1;",
+            ""
+          ],
+          "expected": [
+            "SELECT 1;"
+          ]
+        },
+        {
+          "strip": true,
+          "equal": false,
+          "actual": [
+            "SELECT 1",
+            ""
+          ],
+          "expected": [
+            "SELECT 1"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "edges",
+      "id": "edge/19",
+      "sql": "\n",
+      "modes": [
+        {
+          "strip": false,
+          "equal": false,
+          "actual": [
+            ""
+          ],
+          "expected": []
+        },
+        {
+          "strip": true,
+          "equal": false,
+          "actual": [
+            ""
+          ],
+          "expected": []
+        }
+      ]
+    },
+    {
+      "family": "edges",
+      "id": "edge/21",
+      "sql": "BEGIN SELECT 1; END; SELECT 2;",
+      "modes": [
+        {
+          "strip": false,
+          "equal": false,
+          "actual": [
+            "BEGIN SELECT 1;",
+            "END;",
+            "SELECT 2;"
+          ],
+          "expected": [
+            "BEGIN SELECT 1; END;",
+            "SELECT 2;"
+          ]
+        },
+        {
+          "strip": true,
+          "equal": false,
+          "actual": [
+            "BEGIN SELECT 1",
+            "END",
+            "SELECT 2"
+          ],
+          "expected": [
+            "BEGIN SELECT 1; END",
+            "SELECT 2"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "edges",
+      "id": "edge/23",
+      "sql": "CREATE FUNCTION f() BEGIN FOR x IN y LOOP SELECT 1; END LOOP; END; SELECT 2;",
+      "modes": [
+        {
+          "strip": false,
+          "equal": false,
+          "actual": [
+            "CREATE FUNCTION f() BEGIN FOR x IN y LOOP SELECT 1; END LOOP; END; SELECT 2;"
+          ],
+          "expected": [
+            "CREATE FUNCTION f() BEGIN FOR x IN y LOOP SELECT 1; END LOOP; END;",
+            "SELECT 2;"
+          ]
+        },
+        {
+          "strip": true,
+          "equal": false,
+          "actual": [
+            "CREATE FUNCTION f() BEGIN FOR x IN y LOOP SELECT 1; END LOOP; END; SELECT 2"
+          ],
+          "expected": [
+            "CREATE FUNCTION f() BEGIN FOR x IN y LOOP SELECT 1; END LOOP; END",
+            "SELECT 2"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "edges",
+      "id": "edge/24",
+      "sql": "CREATE FUNCTION f() BEGIN IF x THEN SELECT 1; END  IF; END; SELECT 2;",
+      "modes": [
+        {
+          "strip": false,
+          "equal": true,
+          "actual": [
+            "CREATE FUNCTION f() BEGIN IF x THEN SELECT 1; END  IF; END; SELECT 2;"
+          ],
+          "expected": [
+            "CREATE FUNCTION f() BEGIN IF x THEN SELECT 1; END  IF; END; SELECT 2;"
+          ]
+        },
+        {
+          "strip": true,
+          "equal": true,
+          "actual": [
+            "CREATE FUNCTION f() BEGIN IF x THEN SELECT 1; END  IF; END; SELECT 2"
+          ],
+          "expected": [
+            "CREATE FUNCTION f() BEGIN IF x THEN SELECT 1; END  IF; END; SELECT 2"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "rust_literals",
+      "id": "rust-literal/250",
+      "sql": "select * from user;\n--select * from host;\nselect * from user;\nselect * -- foo;\nfrom foo;",
+      "modes": [
+        {
+          "strip": false,
+          "equal": true,
+          "actual": [
+            "select * from user;",
+            "--select * from host;\nselect * from user;",
+            "select * -- foo;\nfrom foo;"
+          ],
+          "expected": [
+            "select * from user;",
+            "--select * from host;\nselect * from user;",
+            "select * -- foo;\nfrom foo;"
+          ]
+        },
+        {
+          "strip": true,
+          "equal": true,
+          "actual": [
+            "select * from user",
+            "--select * from host;\nselect * from user",
+            "select * -- foo;\nfrom foo"
+          ],
+          "expected": [
+            "select * from user",
+            "--select * from host;\nselect * from user",
+            "select * -- foo;\nfrom foo"
+          ]
+        }
+      ]
+    },
+    {
+      "family": "rust_literals",
+      "id": "rust-literal/258",
+      "sql": "select * from foo;\n-- Testing an umlaut: ä\nselect * from bar;",
+      "modes": [
+        {
+          "strip": false,
+          "equal": true,
+          "actual": [
+            "select * from foo;",
+            "-- Testing an umlaut: ä\nselect * from bar;"
+          ],
+          "expected": [
+            "select * from foo;",
+            "-- Testing an umlaut: ä\nselect * from bar;"
+          ]
+        },
+        {
+          "strip": true,
+          "equal": true,
+          "actual": [
+            "select * from foo",
+            "-- Testing an umlaut: ä\nselect * from bar"
+          ],
+          "expected": [
+            "select * from foo",
+            "-- Testing an umlaut: ä\nselect * from bar"
+          ]
+        }
+      ]
+    }
+  ]
+}

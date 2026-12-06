@@ -1,0 +1,164 @@
+{
+  "canonical_artifact_identical": true,
+  "baseline_source_and_extension_hashes_match": true,
+  "pinned_python_provenance_files_verified": 27,
+  "splitter_probe_identical": true,
+  "inventory": {
+    "tests/format.rs": {
+      "occurrences": 62,
+      "unique": 58,
+      "duplicate_unique": 0
+    },
+    "tests/grouping.rs": {
+      "occurrences": 113,
+      "unique": 111,
+      "duplicate_unique": 0
+    },
+    "tests/parse.rs": {
+      "occurrences": 45,
+      "unique": 43,
+      "duplicate_unique": 7
+    },
+    "tests/regressions.rs": {
+      "occurrences": 40,
+      "unique": 34,
+      "duplicate_unique": 32
+    },
+    "tests/split.rs": {
+      "occurrences": 14,
+      "unique": 14,
+      "duplicate_unique": 11
+    },
+    "tests/tokenize.rs": {
+      "occurrences": 28,
+      "unique": 28,
+      "duplicate_unique": 27
+    }
+  },
+  "original_python_tests": {
+    "test_format.py": {
+      "url": "https://raw.githubusercontent.com/andialbrecht/sqlparse/2f40da99b50d81135aecf96f6b08fcfa338a96de/tests/test_format.py",
+      "sha256": "38095d4f26b43b004214b5e80b62e869de6cfb4f47acc6d10882f1f522d79f58",
+      "rust_test_functions": 33,
+      "same_function_names": [
+        "test_strip_comments_single",
+        "test_strip_comments_multi",
+        "test_strip_comments_preserves_linebreak",
+        "test_notransform_of_quoted_crlf",
+        "test_preserve_ws",
+        "test_strip_ws"
+      ],
+      "literal_substrings": 24
+    },
+    "test_grouping.py": {
+      "url": "https://raw.githubusercontent.com/andialbrecht/sqlparse/2f40da99b50d81135aecf96f6b08fcfa338a96de/tests/test_grouping.py",
+      "sha256": "d8a53b590c5811c904834fcfa5be2af3c48c0bc79fd4fcf4759aa47ff2a8c7f1",
+      "rust_test_functions": 56,
+      "same_function_names": [
+        "test_grouping_parenthesis",
+        "test_grouping_assignment",
+        "test_grouping_typed_literal",
+        "test_compare_expr",
+        "test_grouping_identifiers",
+        "test_grouping_identifier_list",
+        "test_grouping_identifier_wildcard",
+        "test_grouping_identifier_name_wildcard",
+        "test_grouping_identifier_invalid_in_middle",
+        "test_grouping_identifer_as",
+        "test_grouping_identifier_as_invalid",
+        "test_grouping_identifier_function",
+        "test_grouping_operation",
+        "test_grouping_identifier_list_subquery",
+        "test_grouping_identifier_list_case",
+        "test_grouping_identifier_list_other",
+        "test_grouping_identifier_list_with_inline_comments",
+        "test_grouping_identifier_list_with_order",
+        "test_grouping_where",
+        "test_grouping_where_union",
+        "test_returning_kw_ends_where_clause",
+        "test_into_kw_ends_where_clause",
+        "test_grouping_typecast",
+        "test_grouping_alias",
+        "test_grouping_alias_case",
+        "test_grouping_subquery_no_parens",
+        "test_grouping_idlist_function",
+        "test_grouping_comparison_exclude",
+        "test_grouping_function",
+        "test_grouping_function_not_in",
+        "test_grouping_varchar",
+        "test_grouping_as_cte"
+      ],
+      "literal_substrings": 91
+    },
+    "test_parse.py": {
+      "url": "https://raw.githubusercontent.com/andialbrecht/sqlparse/2f40da99b50d81135aecf96f6b08fcfa338a96de/tests/test_parse.py",
+      "sha256": "1a6b78f29812893ccf6b3bffd6aaeb7eff4f42c97558c3d1a8034ed5aa190369",
+      "rust_test_functions": 22,
+      "same_function_names": [
+        "test_parse_float",
+        "test_parse_placeholder",
+        "test_parse_modulo_not_placeholder",
+        "test_parse_access_symbol",
+        "test_parse_square_brackets_notation_isnt_too_greedy",
+        "test_parse_square_brackets_notation_isnt_too_greedy2",
+        "test_parse_keyword_like_identifier",
+        "test_parse_function_parameter",
+        "test_parse_function_param_single_literal",
+        "test_parse_nested_function",
+        "test_single_line_comments"
+      ],
+      "literal_substrings": 41
+    },
+    "test_regressions.py": {
+      "url": "https://raw.githubusercontent.com/andialbrecht/sqlparse/2f40da99b50d81135aecf96f6b08fcfa338a96de/tests/test_regressions.py",
+      "sha256": "b372227d1bd5ed3bca90173092bfd633f53ea6a958c139ca6862edfe53c71510",
+      "rust_test_functions": 18,
+      "same_function_names": [],
+      "literal_substrings": 27
+    },
+    "test_split.py": {
+      "url": "https://raw.githubusercontent.com/andialbrecht/sqlparse/2f40da99b50d81135aecf96f6b08fcfa338a96de/tests/test_split.py",
+      "sha256": "319bc358707464121ef4d89a49628f924ffc0a9c579292e9ff0cb05a2f0b2f28",
+      "rust_test_functions": 11,
+      "same_function_names": [
+        "test_split_semicolon",
+        "test_split_backslash",
+        "test_split_create_function",
+        "test_split_dashcomments",
+        "test_split_dashcomments_eol",
+        "test_split_begintag",
+        "test_split_dropif",
+        "test_split_comment_with_umlaut",
+        "test_split_comment_end_of_line"
+      ],
+      "literal_substrings": 1
+    },
+    "test_tokenize.py": {
+      "url": "https://raw.githubusercontent.com/andialbrecht/sqlparse/2f40da99b50d81135aecf96f6b08fcfa338a96de/tests/test_tokenize.py",
+      "sha256": "d619fec885399357bb64085d8b715e9ffa726fe55eb8f66710a52089d1425df2",
+      "rust_test_functions": 9,
+      "same_function_names": [
+        "test_tokenize_simple",
+        "test_tokenize_backticks",
+        "test_tokenize_linebreaks",
+        "test_tokenize_inline_keywords",
+        "test_tokenize_negative_numbers",
+        "test_parse_join",
+        "test_parse_union",
+        "test_parse_endifloop"
+      ],
+      "literal_substrings": 12
+    }
+  },
+  "hashes": {
+    "audit.py": "c50a157c86517e9551858e8a71d10c83b42fc093e449d4e1b3fb3f22a5f2611a",
+    "frozen.py": "eefafd457c7ca0a59fda16265f10a01158c3d89649ce483352a26088e87526fa",
+    "splitter_probe.py": "8422459e37744a24194302554df186c81e06812a500879267a77a99d17161044",
+    "results-approved-canonical.json": "595831dabba4a1682310703b59ab816988955c26bd1d4b7a4e2ea3b50be4c5b8",
+    "frozen-approved-complete.json": "4e058e4923d3f971ed79ad75668f05c8de6554322fc71e860c40668eb2b935f9",
+    "splitter-probe-results.json": "4cde5ed36fee48022a75ef68900cf3eea39da544df8965d61815f92dcf4bf50b",
+    "Cargo.lock": "7bee247c0f71b213c101260fe2d0a5a2dedec8a44e4226286fcc1824602ac935",
+    "sqlparse-reuse-harness": "416298ba544e43fd02b95842e070dd617035502a730b6a408aae86dc8ac5a288",
+    "splitter_probe": "ff090097425fd4f685aff91e5336169fc8df1fcff37d2c66a58e2e42ab117a14"
+  }
+}

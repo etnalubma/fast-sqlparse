@@ -1,0 +1,32 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "skill": {
+      "sqlparse-compatibility-evidence": "allow"
+    },
+    "bash": {
+      "python scripts/dev.py check": "allow",
+      "python3 scripts/dev.py check": "allow",
+      "python scripts/dev.py native-test": "allow",
+      "python scripts/dev.py native-test *": "allow",
+      "python3 scripts/dev.py native-test": "allow",
+      "python3 scripts/dev.py native-test *": "allow",
+      "python scripts/dev.py snapshot": "allow",
+      "python3 scripts/dev.py snapshot": "allow"
+    }
+  },
+  "mcp": {
+    "servers": {
+      "codegraph": {
+        "type": "local",
+        "command": [
+          "codegraph",
+          "serve",
+          "--mcp"
+        ],
+        "disabled": false,
+        "codemode": false
+      }
+    }
+  }
+}

@@ -1,0 +1,147 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "fast-sqlparse"
+version = "0.2.0rc1"
+description = "Rust-accelerated SQL splitting, sqlparse-compatible parsing and formatting"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+authors = [{ name = "fast-sqlparse contributors" }]
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-sqlparse"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Rust",
+    "Topic :: Database",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/etnalubma/fast-sqlparse"
+Source = "https://github.com/etnalubma/fast-sqlparse"
+Documentation = "https://github.com/etnalubma/fast-sqlparse#readme"
+Issues = "https://github.com/etnalubma/fast-sqlparse/issues"
+Changelog = "https://github.com/etnalubma/fast-sqlparse/blob/master/CHANGELOG.md"
+
+[project.scripts]
+fast-sqlformat = "fast_sqlparse.cli:main"
+
+[tool.maturin]
+manifest-path = "Cargo.toml"
+module-name = "fast_sqlparse._native"
+python-source = "python"
+bindings = "pyo3"
+include = [
+    { path = "LICENSE", format = ["sdist", "wheel"] },
+    { path = "LICENSE-sqlparse", format = ["sdist", "wheel"] },
+    { path = "benchmarks/successor-reference-0.6.1/source-adoption.json", format = ["sdist", "wheel"] },
+    { path = "benchmarks/successor-reference-0.6.1/upstream/LICENSE", format = ["sdist", "wheel"] },
+    { path = "benchmarks/successor-reference-0.6.1/upstream/AUTHORS", format = ["sdist", "wheel"] },
+]
+exclude = [
+    { path = "benchmarks/acceptance-data/**", format = ["sdist", "wheel"] },
+    { path = "benchmarks/**/raw*", format = ["sdist", "wheel"] },
+    { path = "benchmarks/*/raw/**", format = ["sdist", "wheel"] },
+    { path = ".venv/**", format = ["sdist", "wheel"] },
+    { path = ".agents/**", format = ["sdist", "wheel"] },
+    { path = ".claude/**", format = ["sdist", "wheel"] },
+    { path = ".codex/**", format = ["sdist", "wheel"] },
+    { path = ".codegraph/**", format = ["sdist", "wheel"] },
+    { path = ".github/**", format = ["sdist", "wheel"] },
+    { path = ".githooks/**", format = ["sdist", "wheel"] },
+    { path = ".dolt/**", format = ["sdist", "wheel"] },
+    { path = ".beads/**", format = ["sdist", "wheel"] },
+    { path = ".pytest_cache/**", format = ["sdist", "wheel"] },
+    { path = ".ruff_cache/**", format = ["sdist", "wheel"] },
+    { path = ".mypy_cache/**", format = ["sdist", "wheel"] },
+    { path = ".tox/**", format = ["sdist", "wheel"] },
+    { path = ".nox/**", format = ["sdist", "wheel"] },
+    { path = ".idea/**", format = ["sdist", "wheel"] },
+    { path = ".vscode/**", format = ["sdist", "wheel"] },
+    { path = ".cache/**", format = ["sdist", "wheel"] },
+    { path = ".coverage", format = ["sdist", "wheel"] },
+    { path = ".coverage.*", format = ["sdist", "wheel"] },
+    { path = "coverage.xml", format = ["sdist", "wheel"] },
+    { path = ".mcp.json", format = ["sdist", "wheel"] },
+    { path = "AGENTS.md", format = ["sdist", "wheel"] },
+    { path = "opencode.json", format = ["sdist", "wheel"] },
+    { path = "orca.yaml", format = ["sdist", "wheel"] },
+    { path = "bacon.toml", format = ["sdist", "wheel"] },
+    { path = ".gitignore", format = ["sdist", "wheel"] },
+    { path = ".gitattributes", format = ["sdist", "wheel"] },
+    { path = ".gitleaks.toml", format = ["sdist", "wheel"] },
+    { path = "target/**", format = ["sdist", "wheel"] },
+    { path = ".git/**", format = ["sdist", "wheel"] },
+    { path = "reports/**", format = ["sdist", "wheel"] },
+]
+
+[dependency-groups]
+dev = ["maturin>=1.7,<2", "pytest>=8", "pytest-xdist>=3", "pyperf>=2.7", "ruff>=0.8", "sqlparse==0.6.1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+extend-exclude = [
+    "benchmarks/acceptance-data/upstream",
+    "benchmarks/reference-0.6.1/upstream",
+    "benchmarks/successor-reference-0.6.1/upstream",
+    "benchmarks/successor-reference-0.6.1/adapted",
+    # Retained research and historical harness snapshots must remain byte-identical.
+    "benchmarks/research",
+    "benchmarks/issue-20",
+    "benchmarks/issue-29",
+    "benchmarks/formatting_feasibility_original.py",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # Pyflakes (essential bug catching)
+    "I",    # isort (automatic import sorting)
+    "B",    # flake8-bugbear (catches design flaws and subtle bugs)
+    "UP",   # pyupgrade (forces modern Python syntax)
+    "C4",   # flake8-comprehensions (better list/dict/set usage)
+    "SIM",  # flake8-simplify (helps you write cleaner, simpler code)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["fast_sqlparse"]
+# Ensure isort groups imports cleanly
+combine-as-imports = true
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ty]
+# Target Python version and platform environment
+python-version = "3.10"
+platform = "linux"
+
+[tool.ty.rules]
+# Set specific diagnostics to "error", "warn", or "ignore"
+unresolved-import = "ignore"
+unused-ignore-comment = "warn"
+possibly-unresolved-reference = "error"
+
+[[tool.ty.overrides]]
+# Apply loose or strict settings to specific directories
+include = ["src/legacy/**"]
+rules = { unresolved-attribute = "ignore", invalid-assignment = "ignore" }

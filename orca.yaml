@@ -1,0 +1,3 @@
+scripts:
+  setup: python3 scripts/worktree_lifecycle.py setup
+  archive: python3 scripts/worktree_lifecycle.py archive
