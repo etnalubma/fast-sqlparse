@@ -1,4 +1,4 @@
-# Upload-free release rehearsal
+# Linux release rehearsal and promotion
 
 > Publication projection: historical paths/links are presentation-normalized; restricted originals remain private. This is not a new execution or byte-identical capture.
 
@@ -83,12 +83,12 @@ internal tags and changed hashes/sizes. Integrity alone is not acceptance: requi
 
 ## GitHub Actions and retention
 
-Once `.github/workflows/release.yml` is available on the default branch, dispatch
-**Release dry run** at the intended workflow revision:
+Dispatch `.github/workflows/release.yml` (**Release**) at the intended workflow
+revision. The default mode is **dry-run** and remains upload-free:
 
 ```bash
 gh workflow run release.yml --repo etnalubma/fast-sqlparse --ref <branch-or-tag> \
-  -f version=0.2.0rc1 -f source_sha=<full-workflow-commit-sha>
+  -f mode=dry-run -f version=0.2.0rc1 -f source_sha=<full-workflow-commit-sha>
 ```
 
 Checkout uses the dispatch revision and rejects a different `source_sha`. Inputs
@@ -96,7 +96,7 @@ pass through environment variables rather than shell-source interpolation. One
 GitHub-hosted Ubuntu job builds/tests all six files, with no cross-run artifact
 selection or rebuild between tests and retention. Only `contents: read` is granted;
 no publishing environment, index credentials, OIDC identity permission or
-package-index upload is present.
+package-index upload is present in dry-run mode. Publishing jobs are skipped.
 
 SHA-pinned `actions/upload-artifact` retains `dist/` and `evidence/` together as
 `release-dry-run-<run-id>-<attempt>` for **30 days**, including partial failure
@@ -108,6 +108,183 @@ Temporary environments, compiler outputs and the work-dir source archive are
 excluded. Save the same-run bundle before expiry if needed for a later publishing
 ticket. Missing evidence on very early validation failures is reported and does
 not turn the failed job green. Never regenerate an inventory to conceal changes.
+
+## TestPyPI rehearsal
+
+This workflow is deliberately constrained to the Linux-first `0.2.0rc1` launch.
+Implementation and successful local tests are not evidence of a completed index
+upload. The procedure below requires the merged workflow and fresh hosted runs.
+
+### Preparation and identity
+
+1. Merge the reviewed workflow/tooling changes through the protected default branch.
+   Reconcile the final source with distribution/support documentation. Prepare its
+   locked development environment and run `.venv/bin/python scripts/dev.py check`.
+2. Obtain explicit maintainer authorization before creating `v0.2.0rc1` at the
+   final full source SHA. Tag protection prohibits updating/deleting it; do not
+   tag an implementation draft or create the tag merely for a probe.
+3. On that source, manually dispatch `ci.yml` for the full five-interpreter matrix
+   and `security.yml`. Inspect both results. Publishing preflight requires successful
+   manual runs at exactly the release SHA and all five successful CI test jobs.
+4. Verify the effective environment restrictions and account registrations. Each
+   index needs its own GitHub Trusted Publisher for project `fast-sqlparse`, owner
+   `etnalubma`, repository `fast-sqlparse`, workflow filename **`release.yml`**, and
+   environment **`testpypi`** or **`pypi`** respectively. Do not enter the display name
+   or `.github/workflows/` prefix. Account ownership/2FA and pending registration
+   are distinct from successful upload/name acceptance. No API-token secret is used.
+
+Both environments should permit only tag `v0.2.0rc1`, not a branch with that name.
+Verify deployment-time enforcement; saved settings alone are insufficient. Record
+administrator bypass and reviewer settings. The workflow additionally requires the
+canonical repository ID, manual dispatch by the maintainer (including reruns),
+protected exact tag, and matching source/workflow SHA and workflow path. An input
+`tag` does not substitute for dispatching **on** the actual tag.
+
+### Publish and verify
+
+After the tag and TestPyPI rehearsal are authorized:
+
+```bash
+gh workflow run release.yml --repo etnalubma/fast-sqlparse --ref v0.2.0rc1 \
+  -f mode=testpypi -f version=0.2.0rc1 -f source_sha=<full-tagged-source-sha> \
+  -f tag=v0.2.0rc1
+```
+
+The unprivileged build job runs the complete portable acceptance described above.
+It retains `release-dry-run-<run-id>-<attempt>` from that same run. Unprivileged
+preparation downloads **that exact artifact ID**, verifies the six files, completed
+report, source/tag, producer run/attempt, five installed-wheel hashes, build-tooling
+hashes and evidence/checksum hashes. It rejects any existing version by default.
+The resulting `publish-input-<run-id>-<attempt>` contains the original distribution
+bytes, evidence and explicit index/upload selection.
+
+The isolated `testpypi` job downloads only that immutable, same-run input artifact.
+It has `id-token: write` but no repository checkout, package import, build or test
+execution. A small inline check revalidates authorized manifest/plan digests and
+every distribution before copying the selected files to the upload directory.
+The SHA-pinned PyPA action uses Trusted Publishing, metadata checks and distribution
+attestations; `skip-existing` stays **false**.
+
+After upload, an unprivileged job requires the exact six-file TestPyPI inventory,
+matching index-reported hashes/sizes and non-yanked status. It independently
+downloads every file from the index file host, hashes actual bytes, retains the
+Integrity API provenance, and checks its reported publisher repository/workflow/
+environment and publish-attestation filename/digest. **This checks index-reported
+identity and subject; it does not independently verify Sigstore signatures.**
+
+The downloaded wheels install with `--no-index --no-deps --only-binary=:all:` in
+five fresh standard CPython 3.10–3.14 environments. This forbids source builds for
+wheel targets. The existing no-upstream probe checks installed origins, native
+loading/routing, API and CLI/file effects; version is explicitly pinned. Execution
+is outside the checkout, with no source-package `PYTHONPATH`. The downloaded sdist
+is independently rebuilt/installed on 3.14 using locked build constraints and Cargo
+`--locked`, then probed. Rust is needed for that sdist check, not wheel installation.
+
+Require the entire workflow to succeed and `receipt.json` to contain
+`completed: true`, all five versions and successful sdist rebuild. Retain the exact
+run URL/attempt, source SHA, original artifact IDs/digests, inventory/checksums,
+publication logs, provenance and `testpypi-receipt-<run-id>-<attempt>`.
+Artifacts expire after **30 days**; preserve reviewed same-run bundles/receipts
+before expiry. Never upload local private audit packages as release artifacts.
+
+## Separately authorized production promotion
+
+Production is a separate manual dispatch on the **same immutable tag/source**.
+It imports `publish-input` and the installation receipt from one exact successful
+TestPyPI run/attempt in this repository. No build job runs during promotion.
+The receipt must bind those exact bytes, original producer, successful five-version
+installation and sdist rebuild. Expired, ambiguous, wrong-workflow/source/tag or
+failed-run evidence is rejected; there is no “latest successful” lookup.
+
+Only after explicit maintainer authorization for production publication:
+
+```bash
+gh workflow run release.yml --repo etnalubma/fast-sqlparse --ref v0.2.0rc1 \
+  -f mode=pypi -f version=0.2.0rc1 -f source_sha=<full-tagged-source-sha> \
+  -f tag=v0.2.0rc1 -f source_run_id=<successful-TestPyPI-run-id> \
+  -f source_run_attempt=<exact-attempt> \
+  -f production_confirmation='publish fast-sqlparse 0.2.0rc1 to PyPI'
+```
+
+The confirmation is a deliberate operator input, not a secret or independent
+reviewer approval. The constrained `pypi` job uses its own environment/OIDC identity
+and publishes the unchanged six originals, followed by the same downloaded-index
+installation checks and a `pypi-receipt`. The TestPyPI dispatch never uploads to PyPI.
+Neither mode creates a Git tag, GitHub release or prerelease. Those are separate
+maintainer-operated launch actions.
+
+## Duplicate, partial-upload and failed-rehearsal recovery
+
+- One repository-wide concurrency group serializes dry runs, rehearsals, promotion
+  and recovery across refs; active releases are not cancelled. Dispatch one release
+  at a time: GitHub concurrency queues are not FIFO and newer pending runs can
+  replace older pending runs.
+- Upload of multiple files is **not transactional**. A failed upload can expose
+  only a subset. Normal dispatch rejects an existing version, including an identical
+  complete version. Never enable blanket `skip-existing`, rebuild under occupied
+  filenames, rename wheels, or delete/reupload files.
+- Inspect the failed run, original inventory and current index first. Preserve all
+  partial receipts/logs. Use a **fresh explicit recovery dispatch**, including when
+  only installation verification failed. Do not rerun the whole workflow/build.
+  Failed-job-only reruns can inherit input artifacts from an earlier attempt; those
+  mixed-attempt runs are not valid promotion sources. Artifact imports resolve the
+  exact original run attempt, not the latest attempt, and require its exact named
+  input and receipt artifacts. Unmatched/ambiguous attempts fail closed.
+- For an explicitly authorized **TestPyPI recovery**, dispatch `mode=testpypi` on the
+  same source/tag with `source_run_id`/`source_run_attempt` identifying the **original
+  build run**, plus `recover_partial=true`. Its `release-dry-run` artifact must still
+  exist and prove complete acceptance, even if that run failed during upload. The
+  recovery skips building, checks every existing index filename/hash/size and yank
+  status, and uploads **only missing original files**. Extra/different/yanked files
+  abort recovery. If all originals already exist, explicit recovery skips upload
+  and performs index verification. Promote using the successful recovery run's
+  `publish-input` and TestPyPI receipt; these still identify the original build.
+- For authorized **PyPI recovery**, use the promotion command with the same
+  successful TestPyPI run/attempt and add `-f recover_partial=true`. It performs the
+  same strict existing-file reconciliation. It does not rebuild or rerun TestPyPI.
+- If source/tooling needs a fix, evidence expired, or an existing filename contains
+  different bytes, stop. Keep the old evidence and choose a newly versioned RC with
+  reviewed version/policy/tooling changes and fresh acceptance. An immutable tag
+  cannot be repointed to a repair. A fresh build of an occupied version is not recovery.
+- A failed TestPyPI installation/provenance check blocks production. Investigate
+  rather than treating successful upload alone as a successful rehearsal.
+- Yanking is a separately authorized index-owner operation through the project's
+  release-management UI. Record reason, affected version/files and follow-up version;
+  preserve distributions, tag and receipts. Yanking discourages normal resolution
+  but is not deletion and does not prevent exact-version installation.
+
+## Later stable releases
+
+Stable `0.2.0` is not automatic promotion of RC filenames. Review RC feedback and
+regressions, decide support/known-limitations disposition, update Python/Cargo
+versions and both lockfiles, and deliberately extend the launch-specific tooling
+and exact environment-tag policies. Build a fresh newly versioned six-file set,
+repeat local/hosted/source and installed-artifact gates, rehearse on TestPyPI, then
+obtain the stable tag/publication authorization. Keep compatibility, platform and
+performance claims bounded to the evidence for that new source and artifact set.
+
+## Publishing extension: observed local checks
+
+The uncommitted publishing extension based on public source `819fb99` was checked
+locally on Linux x86-64 / CPython 3.13.15:
+
+| Command | Observed outcome |
+| --- | --- |
+| `uv sync --locked --no-install-project` | Locked development environment prepared |
+| `.venv/bin/python -m pytest tests/test_release_publish.py tests/test_release.py tests/test_distribution_audit.py -q` | **48 passed** |
+| `actionlint .github/workflows/release.yml` | Static workflow syntax/expression checks passed |
+| `.venv/bin/python scripts/dev.py check` | Ruff, Rust formatting/Clippy, generated keywords, **17 Rust tests**, rebuilt native-origin/routing probe, **1,569 Python tests**, strict **12/12 native** passed; zero strict mismatches/fallbacks/routing errors |
+| `git diff --check`; `git diff --no-index --check /dev/null <new-file>` for both new Python files | Passed for tracked and untracked changes |
+
+The 30 publishing tests include wrong repository/ref/workflow/actor/confirmation,
+exact historical run-attempt resolution, expired artifacts, failed/incomplete
+acceptance, altered installed-wheel/evidence hashes, divergent/partial index files,
+downloaded-byte corruption, incorrect attestation subject/environment, incomplete
+installation receipts, and execution of both actual privileged staging snippets
+with subset selection and tampered distributions. These use synthetic artifacts
+and mocked index responses, not package-index uploads. Final-source hosted mode
+execution, OIDC/name acceptance, live attestations and downloaded-index installation
+remain to be observed after merge and authorization of the actual release tag/run.
 
 ## Observed local rehearsal — 2026-12-06 UTC
 
@@ -173,9 +350,12 @@ checks and strict **12/12 native**. Rejection controls cover wrong release versi
 malformed/mismatched SHA, inconsistent tag, altered bytes, incomplete/extra files,
 wrong artifact version/platform/ABI and misleading internal wheel tags.
 
-**Remaining evidence gap:** hosted execution and GitHub artifact retention have
-not been observed for this new workflow. This successful local rehearsal binds
-committed package source to external candidate tooling, not a future merged
-workflow commit. Dispatch/retain a fresh same-run bundle after publication. Finite
+At the time of this historical local rehearsal, hosted execution/retention had not
+yet been observed. Subsequently, the clean public source `819fb99` passed
+[full five-version CI](https://github.com/etnalubma/fast-sqlparse/actions/runs/47705165198),
+[Security](https://github.com/etnalubma/fast-sqlparse/actions/runs/47697658048), and
+[hosted upload-free verification](https://github.com/etnalubma/fast-sqlparse/actions/runs/47697658641)
+with retained artifacts. These predate the publishing extension and establish no
+TestPyPI/PyPI upload. Repeat the gates for the final publishing source. Finite
 checks add no performance claim, other architecture/free-threaded/macOS/Windows
 support, complete API coverage or publishing authorization.
