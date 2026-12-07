@@ -26,6 +26,30 @@ checkpoint describe that checkpoint, not a fresh test of this checkout.
 
 ## Current evidence
 
+### Partial identifier completion flow — 2026-12-07
+
+Issue #6 adds an independently written completion-style differential harness in
+`tests/test_successor_grouping.py`. It drives each package's public `parse()`
+through the single-`Identifier` check, name/qualifier lookup, unmatched double-
+quote detection and append-one-quote reparse, using each package's own identifier
+and token classes. Six fixtures pin exact outcomes and parse inputs against
+`sqlparse==0.6.1`: qualified and quoted names, a dangling qualifier (`ledger_data.`),
+an unfinished quoted name, an unfinished quoted member and a keyword with no
+identifier. The dangling qualifier returns an identifier with no name; both
+unfinished quote forms recover after one appended quote; the keyword returns no
+identifier.
+
+The rebuilt native-focused command
+`.venv/bin/python scripts/dev.py native-test tests/test_successor_grouping.py -q`
+passes **55 tests**. `_parse_route("parse", input)` reports the default **hybrid**
+route with the **native resumable Rust cursor** for all original and retry inputs.
+The full `.venv/bin/python scripts/dev.py check` passes Ruff, Rust formatting and
+Clippy, **17 Rust tests**, keyword-table verification, **1,575 Python tests**, and
+strict frozen split acceptance (**12/12 native**, zero token/split/routing gaps).
+No production mismatch was found, so this issue required test and evidence changes
+only. These are local results for this checkout, not installed-artifact or
+cross-platform acceptance.
+
 ### Portable release rehearsal — 2026-12-06
 
 Issue #134's local upload-free rehearsal on committed source `ac94fd967344cb7fea17f3c670bf68251bfdf11d`
