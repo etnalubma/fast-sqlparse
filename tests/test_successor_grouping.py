@@ -5,7 +5,11 @@ from contextlib import redirect_stdout
 from io import StringIO
 
 import pytest
-from sqlparse import parse as reference_parse, sql as reference_sql
+from sqlparse import (
+    parse as reference_parse,
+    sql as reference_sql,
+    tokens as reference_tokens,
+)
 from sqlparse.engine import (
     FilterStack as ReferenceFilterStack,
     grouping as reference_grouping,
@@ -14,7 +18,7 @@ from sqlparse.exceptions import SQLParseError as ReferenceSQLParseError
 
 import fast_sqlparse
 from benchmarks.tree_comparison import tree_shape
-from fast_sqlparse import engine, sql
+from fast_sqlparse import engine, sql, tokens
 from fast_sqlparse.engine import FilterStack, grouping
 from fast_sqlparse.exceptions import SQLParseError
 
@@ -39,6 +43,74 @@ def test_parse_recursive_shape_matches_reference(text):
         tree_shape(item) for item in expected
     ]
     assert all(type(item) is sql.Statement for item in actual)
+
+
+def parse_partial_identifier(parse, identifier_class, error_token, text):
+    """Exercise the completion parser's identifier and quote-retry flow."""
+    parse_inputs = []
+    while True:
+        parse_inputs.append(text)
+        statements = parse(text)
+        if not statements:
+            return None, tuple(parse_inputs)
+
+        statement = statements[0]
+        if (len(statement.tokens) == 1
+                and isinstance(statement.tokens[0], identifier_class)):
+            identifier = statement.tokens[0]
+            return (
+                str(identifier), identifier.get_name(),
+                identifier.get_parent_name(),
+            ), tuple(parse_inputs)
+
+        if statement.token_next_by(m=(error_token, '"'))[1] is None:
+            return None, tuple(parse_inputs)
+        text += '"'
+
+
+@pytest.mark.parametrize(("text", "expected_parse_inputs", "expected_identifier"), [
+    (
+        "ledger_data.month_total",
+        ("ledger_data.month_total",),
+        ("ledger_data.month_total", "month_total", "ledger_data"),
+    ),
+    (
+        '"ledger data"."month total"',
+        ('"ledger data"."month total"',),
+        ('"ledger data"."month total"', "month total", "ledger data"),
+    ),
+    (
+        "ledger_data.",
+        ("ledger_data.",),
+        ("ledger_data.", None, "ledger_data"),
+    ),
+    (
+        '"ledger dat',
+        ('"ledger dat', '"ledger dat"'),
+        ('"ledger dat"', "ledger dat", None),
+    ),
+    (
+        'ledger_data."month_tot',
+        ('ledger_data."month_tot', 'ledger_data."month_tot"'),
+        ('ledger_data."month_tot"', "month_tot", "ledger_data"),
+    ),
+    ("SELECT", ("SELECT",), None),
+])
+def test_partial_identifier_completion_flow_matches_reference(
+    text, expected_parse_inputs, expected_identifier,
+):
+    expected, reference_inputs = parse_partial_identifier(
+        reference_parse, reference_sql.Identifier, reference_tokens.Error, text
+    )
+    actual, actual_inputs = parse_partial_identifier(
+        fast_sqlparse.parse, sql.Identifier, tokens.Error, text
+    )
+
+    assert reference_inputs == expected_parse_inputs
+    assert expected == expected_identifier
+    assert actual_inputs == expected_parse_inputs
+    assert actual == expected_identifier
+    assert actual == expected
 
 
 def test_parse_and_stream_inputs_and_owned_class_identity():
