@@ -27,7 +27,7 @@ specific source/build. A historical outcome does not authorize a new experiment.
 | CI, dependency audits, hooks or merge policy | [Repository safeguards](repository-safeguards.md), current `.github/workflows/` and `.githooks/` |
 | Security reporting | [Private vulnerability reporting policy](../SECURITY.md) |
 | Distribution build and audit | [Prerelease artifact procedure](distributions.md) |
-| Upload-free portable release workflow | [Release rehearsal and observed source-bound results](releasing.md) |
+| Portable release, TestPyPI and PyPI promotion | [Release procedures, recovery and source-bound results](releasing.md) |
 | Supported maintenance commitments | [Successor API and platform maintenance policy](../MAINTENANCE.md) |
 | Contributions and bug reports | [Contribution guide](../CONTRIBUTING.md), [bug-report template](../.github/ISSUE_TEMPLATE/bug_report.yml) |
 | Correctness, installed-artifact or performance evidence | [Harness workflow selector](../benchmarks/README.md#choose-a-workflow) |

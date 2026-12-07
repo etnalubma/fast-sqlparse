@@ -1,8 +1,17 @@
-name: Release dry run
+name: Release
 
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: Dry run, TestPyPI rehearsal, or explicitly authorized PyPI promotion
+        required: true
+        default: dry-run
+        type: choice
+        options:
+          - dry-run
+          - testpypi
+          - pypi
       version:
         description: Exact Python release version
         required: true
@@ -16,18 +25,76 @@ on:
         description: Optional existing v<version> tag, which must identify source_sha
         required: false
         type: string
+      source_run_id:
+        description: Exact successful rehearsal run for promotion; original build run for recovery
+        required: false
+        type: string
+      source_run_attempt:
+        description: Exact attempt of source_run_id (required when importing)
+        required: false
+        type: string
+      recover_partial:
+        description: Explicitly reconcile existing identical files and upload only missing originals
+        required: true
+        default: false
+        type: boolean
+      production_confirmation:
+        description: 'PyPI only: publish fast-sqlparse 0.2.0rc1 to PyPI'
+        required: false
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-dry-run-${{ github.ref }}
+  group: fast-sqlparse-release
   cancel-in-progress: false
 
 jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      bundle_id: ${{ steps.authorize.outputs.bundle_id }}
+      receipt_id: ${{ steps.authorize.outputs.receipt_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Authorize exact dispatch, source, release gates and imported run
+        id: authorize
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_MODE: ${{ inputs.mode }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          SOURCE_RUN: ${{ inputs.source_run_id }}
+          SOURCE_ATTEMPT: ${{ inputs.source_run_attempt }}
+          RECOVER_PARTIAL: ${{ inputs.recover_partial }}
+          CONFIRMATION: ${{ inputs.production_confirmation }}
+        run: |
+          args=()
+          if [[ "$RECOVER_PARTIAL" == true ]]; then args+=(--recover-partial); fi
+          python scripts/release_publish.py dispatch --mode "$RELEASE_MODE" \
+            --version "$RELEASE_VERSION" --source-sha "$SOURCE_SHA" --tag "$RELEASE_TAG" \
+            --source-run "$SOURCE_RUN" --source-attempt "$SOURCE_ATTEMPT" \
+            --confirmation "$CONFIRMATION" "${args[@]}"
+
   dry-run:
+    needs: validate
+    if: inputs.mode != 'pypi' && inputs.source_run_id == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    outputs:
+      bundle_id: ${{ steps.retain.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -71,6 +138,7 @@ jobs:
           --dist "$RUNNER_TEMP/release-output/dist"
           --manifest "$RUNNER_TEMP/release-output/evidence/inventory.json"
       - name: Retain same-run artifacts and verification evidence (including failures)
+        id: retain
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -78,5 +146,244 @@ jobs:
           path: |
             ${{ runner.temp }}/release-output/dist/
             ${{ runner.temp }}/release-output/evidence/
+          retention-days: 30
+          if-no-files-found: warn
+
+  prepare-publish:
+    needs: [validate, dry-run]
+    if: >-
+      always() && needs.validate.result == 'success' && inputs.mode != 'dry-run' &&
+      (needs.dry-run.result == 'success' || inputs.source_run_id != '')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      bundle_id: ${{ steps.retain.outputs.artifact-id }}
+      inventory_sha: ${{ steps.prepare.outputs.inventory_sha }}
+      plan_sha: ${{ steps.prepare.outputs.plan_sha }}
+      upload_count: ${{ steps.prepare.outputs.upload_count }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          artifact-ids: ${{ needs.validate.outputs.bundle_id || needs.dry-run.outputs.bundle_id }}
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run_id || github.run_id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/publish-bundle
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        if: inputs.mode == 'pypi'
+        with:
+          artifact-ids: ${{ needs.validate.outputs.receipt_id }}
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run_id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/rehearsal-receipt
+      - name: Validate completed acceptance, provenance, receipt and index inventory
+        id: prepare
+        env:
+          RELEASE_MODE: ${{ inputs.mode }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          SOURCE_RUN: ${{ inputs.source_run_id }}
+          SOURCE_ATTEMPT: ${{ inputs.source_run_attempt }}
+          RECOVER_PARTIAL: ${{ inputs.recover_partial }}
+        run: |
+          args=()
+          if [[ "$RECOVER_PARTIAL" == true ]]; then args+=(--recover-partial); fi
+          if [[ "$RELEASE_MODE" == pypi ]]; then
+            args+=(--receipt "$RUNNER_TEMP/rehearsal-receipt/receipt.json")
+          fi
+          python scripts/release_publish.py prepare --mode "$RELEASE_MODE" \
+            --version "$RELEASE_VERSION" --source-sha "$SOURCE_SHA" --tag "$RELEASE_TAG" \
+            --source-run "$SOURCE_RUN" --source-attempt "$SOURCE_ATTEMPT" \
+            --bundle "$RUNNER_TEMP/publish-bundle" "${args[@]}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        id: retain
+        with:
+          name: publish-input-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/publish-bundle/
+          retention-days: 30
+          if-no-files-found: error
+
+  publish-testpypi:
+    needs: prepare-publish
+    if: >-
+      !cancelled() && needs.prepare-publish.result == 'success' &&
+      inputs.mode == 'testpypi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/project/fast-sqlparse/0.2.0rc1/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          artifact-ids: ${{ needs.prepare-publish.outputs.bundle_id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/publish-bundle
+      # Deliberately no checkout, package import, build, dependency install or test here.
+      - name: Recheck authorized bytes and stage the explicit upload selection
+        env:
+          INVENTORY_SHA: ${{ needs.prepare-publish.outputs.inventory_sha }}
+          PLAN_SHA: ${{ needs.prepare-publish.outputs.plan_sha }}
+          INDEX: testpypi
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil
+          root = pathlib.Path(os.environ['RUNNER_TEMP'])
+          bundle = root / 'publish-bundle'
+          def read(path, expected):
+              data = path.read_bytes()
+              if hashlib.sha256(data).hexdigest() != expected:
+                  raise SystemExit('authorized manifest changed')
+              return json.loads(data)
+          inventory = read(bundle / 'evidence/inventory.json', os.environ['INVENTORY_SHA'])['artifacts']
+          plan = read(bundle / 'upload-plan.json', os.environ['PLAN_SHA'])
+          if plan['index'] != os.environ['INDEX'] or len(inventory) != 6:
+              raise SystemExit('incorrect index or inventory')
+          if {p.name for p in (bundle / 'dist').iterdir()} != set(inventory):
+              raise SystemExit('incomplete or extra distributions')
+          for name, row in inventory.items():
+              path = bundle / 'dist' / name
+              if pathlib.Path(name).name != name or path.is_symlink() or not path.is_file():
+                  raise SystemExit('invalid distribution path')
+              if path.stat().st_size != row['size'] or hashlib.sha256(path.read_bytes()).hexdigest() != row['sha256']:
+                  raise SystemExit('distribution changed')
+          if len(set(plan['upload'])) != len(plan['upload']) or not set(plan['upload']) <= inventory.keys():
+              raise SystemExit('invalid upload selection')
+          target = root / 'upload'
+          target.mkdir()
+          for name in plan['upload']:
+              shutil.copyfile(bundle / 'dist' / name, target / name)
+          PY
+      - name: Publish exact selection to TestPyPI with attestations
+        if: needs.prepare-publish.outputs.upload_count != '0'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          packages-dir: ${{ runner.temp }}/upload/
+          attestations: true
+          skip-existing: false
+          print-hash: true
+
+  publish-pypi:
+    needs: prepare-publish
+    if: >-
+      !cancelled() && needs.prepare-publish.result == 'success' &&
+      inputs.mode == 'pypi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: pypi
+      url: https://pypi.org/project/fast-sqlparse/0.2.0rc1/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          artifact-ids: ${{ needs.prepare-publish.outputs.bundle_id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/publish-bundle
+      - name: Recheck authorized bytes and stage the explicit upload selection
+        env:
+          INVENTORY_SHA: ${{ needs.prepare-publish.outputs.inventory_sha }}
+          PLAN_SHA: ${{ needs.prepare-publish.outputs.plan_sha }}
+          INDEX: pypi
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil
+          root = pathlib.Path(os.environ['RUNNER_TEMP'])
+          bundle = root / 'publish-bundle'
+          def read(path, expected):
+              data = path.read_bytes()
+              if hashlib.sha256(data).hexdigest() != expected:
+                  raise SystemExit('authorized manifest changed')
+              return json.loads(data)
+          inventory = read(bundle / 'evidence/inventory.json', os.environ['INVENTORY_SHA'])['artifacts']
+          plan = read(bundle / 'upload-plan.json', os.environ['PLAN_SHA'])
+          if plan['index'] != os.environ['INDEX'] or len(inventory) != 6:
+              raise SystemExit('incorrect index or inventory')
+          if {p.name for p in (bundle / 'dist').iterdir()} != set(inventory):
+              raise SystemExit('incomplete or extra distributions')
+          for name, row in inventory.items():
+              path = bundle / 'dist' / name
+              if pathlib.Path(name).name != name or path.is_symlink() or not path.is_file():
+                  raise SystemExit('invalid distribution path')
+              if path.stat().st_size != row['size'] or hashlib.sha256(path.read_bytes()).hexdigest() != row['sha256']:
+                  raise SystemExit('distribution changed')
+          if len(set(plan['upload'])) != len(plan['upload']) or not set(plan['upload']) <= inventory.keys():
+              raise SystemExit('invalid upload selection')
+          target = root / 'upload'
+          target.mkdir()
+          for name in plan['upload']:
+              shutil.copyfile(bundle / 'dist' / name, target / name)
+          PY
+      - name: Promote identical rehearsed files to PyPI with attestations
+        if: needs.prepare-publish.outputs.upload_count != '0'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: ${{ runner.temp }}/upload/
+          attestations: true
+          skip-existing: false
+          print-hash: true
+
+  verify-index:
+    needs: [prepare-publish, publish-testpypi, publish-pypi]
+    if: >-
+      always() && needs.prepare-publish.result == 'success' &&
+      (needs.publish-testpypi.result == 'success' || needs.publish-pypi.result == 'success')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          version: '0.12.5'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          artifact-ids: ${{ needs.prepare-publish.outputs.bundle_id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/publish-bundle
+      - name: Isolate Rust homes to this verification job
+        run: printf 'CARGO_HOME=%s/cargo\nRUSTUP_HOME=%s/rustup\n' "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        with:
+          toolchain: '1.99.1'
+      - run: uv sync --locked --no-install-project
+      - run: uv python install 3.10 3.11 3.12 3.13 3.14
+      - name: Download exact index files, retain attestations and verify clean installations
+        env:
+          RELEASE_MODE: ${{ inputs.mode }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: >-
+          .venv/bin/python scripts/release_publish.py verify-index --mode "$RELEASE_MODE"
+          --version "$RELEASE_VERSION" --source-sha "$SOURCE_SHA" --tag "$RELEASE_TAG"
+          --bundle "$RUNNER_TEMP/publish-bundle" --output "$RUNNER_TEMP/index-verification"
+      - name: Retain index receipts and verification evidence, including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ${{ inputs.mode }}-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/index-verification/evidence/
           retention-days: 30
           if-no-files-found: warn

@@ -105,17 +105,34 @@ PyO3 was upgraded from 0.23.5 to 0.29.3 to address RUSTSEC-2025-0020 and
 RUSTSEC-2026-0177. Python 3.14 builds no longer use the forward-compatibility
 override. Future native dependency changes must pass the platform matrix.
 
-## Upload-free release verification
+## Release verification and isolated publishing
 
 `.github/workflows/release.yml` is manually dispatched on GitHub-hosted Ubuntu.
+Its default `dry-run` mode is upload-free and skips publishing jobs.
 It validates the exact workflow/source revision, builds a six-file manylinux_2_28
 inventory, verifies baseline loading and installed behavior on CPython 3.10–3.14,
 and retains final files and same-run evidence for 30 days with SHA-pinned
-`actions/upload-artifact`. It grants only `contents: read`, isolates checkout
-credentials, and has no publishing environment or OIDC write permission.
+`actions/upload-artifact`. Build/test jobs grant only `contents: read`, isolate
+checkout credentials, and have no publishing environment or OIDC write permission.
 Docker builds use a digest-pinned image and committed dependency locks. See the
-[procedure, observed local outcomes and hosted-run gap](releasing.md); configuration
-alone does not establish a successful hosted run or retained artifact.
+[procedure and source-bound outcomes](releasing.md); configuration alone does not
+establish a successful hosted run or index upload.
+
+Explicit `testpypi` and `pypi` modes require a maintainer dispatch on the exact
+protected release tag, matching workflow/source SHA, canonical repository identity
+and successful full manual CI/Security at that source. Separate environment-bound
+publishing jobs grant only `id-token: write`; they download the exact same-run
+authorized artifact, recheck manifest/plan and distribution hashes, and run the
+SHA-pinned PyPA publisher with attestations. They do not checkout/build/test source.
+Preparation/import jobs additionally grant `actions: read` to inspect source-run
+metadata and retrieve exact artifact IDs. Production imports one successful
+TestPyPI rehearsal's unchanged files and receipt; no rebuild occurs. Default mode
+and TestPyPI mode cannot trigger production. See
+[promotion and recovery](releasing.md#separately-authorized-production-promotion)
+for deliberate production confirmation, duplicate rejection, explicit missing-file
+recovery, immutable filenames and separately authorized yanking. A global
+concurrency group serializes release modes across refs. Downloaded-index verification
+is unprivileged and retains partial failures as well as successful receipts.
 
 ## Security checks and dependency maintenance
 
