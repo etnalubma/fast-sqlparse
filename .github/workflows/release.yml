@@ -140,7 +140,7 @@ jobs:
       - name: Retain same-run artifacts and verification evidence (including failures)
         id: retain
         if: ${{ always() }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-dry-run-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -207,7 +207,7 @@ jobs:
             --version "$RELEASE_VERSION" --source-sha "$SOURCE_SHA" --tag "$RELEASE_TAG" \
             --source-run "$SOURCE_RUN" --source-attempt "$SOURCE_ATTEMPT" \
             --bundle "$RUNNER_TEMP/publish-bundle" "${args[@]}"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: retain
         with:
           name: publish-input-${{ github.run_id }}-${{ github.run_attempt }}
@@ -381,7 +381,7 @@ jobs:
           --bundle "$RUNNER_TEMP/publish-bundle" --output "$RUNNER_TEMP/index-verification"
       - name: Retain index receipts and verification evidence, including failures
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ inputs.mode }}-receipt-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/index-verification/evidence/

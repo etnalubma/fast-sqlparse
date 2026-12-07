@@ -263,6 +263,141 @@ repeat local/hosted/source and installed-artifact gates, rehearse on TestPyPI, t
 obtain the stable tag/publication authorization. Keep compatibility, platform and
 performance claims bounded to the evidence for that new source and artifact set.
 
+## Observed TestPyPI rehearsal — 2026-12-07 UTC
+
+**Successful TestPyPI publication and downloaded-index verification:**
+[run 47740459286](https://github.com/etnalubma/fast-sqlparse/actions/runs/47740459286),
+attempt **1**, source `24820583246bf5b3ad61bc2f4265269f923e1228`, immutable tag
+`v0.2.0rc1`. The published prerelease is
+[fast-sqlparse 0.2.0rc1 on TestPyPI](https://test.pypi.org/project/fast-sqlparse/0.2.0rc1/).
+
+The first tagged producer,
+[run 47738107018](https://github.com/etnalubma/fast-sqlparse/actions/runs/47738107018),
+attempt **1**, passed its 78-command portable build/acceptance and same-run
+preparation but failed before upload: TestPyPI returned `invalid-publisher` during
+OIDC exchange. No distribution was uploaded by that attempt. After the account
+owner confirmed a corrected publisher registration, a fresh explicit recovery
+dispatch imported that original complete six-file bundle. The recovery's build
+job was **skipped**; source, tag and original artifact bytes were retained.
+
+The successful run completed dispatch validation, artifact preparation, isolated
+`testpypi` OIDC publishing with attestations and downloaded-index verification.
+The production job was skipped. Recorded outcomes:
+
+- TestPyPI accepted the intended project/version and matching Trusted Publisher.
+- The live index contains exactly five wheels and one sdist. Filenames, sizes and
+  SHA-256 digests match the original producer's inventory; actual downloaded bytes
+  were also checked before installation.
+- All five fresh standard CPython 3.10–3.14 Linux x86-64 environments installed the
+  exact downloaded wheel with `--no-index --no-deps --only-binary=:all:` and passed
+  pinned-version and no-upstream native/API/CLI/file-effect probes outside checkout.
+- The downloaded sdist passed isolated locked rebuild/install and the same probes
+  on CPython 3.14. All **25 post-upload commands** succeeded.
+- All six Integrity API provenance records were retained. Index-reported GitHub
+  repository/workflow/environment and publish-attestation filename/digest matched.
+  Signatures were retained, not independently cryptographically verified.
+- Local receipt validation confirmed the recovered bundle equals the original
+  tagged producer, checked all 25 command-log hashes and six provenance-file hashes,
+  and independently re-read the live six-file index inventory.
+
+### Published TestPyPI bytes
+
+Wheel filenames below have prefix `fast_sqlparse-0.2.0rc1-` and suffix
+`-manylinux_2_28_x86_64.whl`:
+
+| Distribution | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `cp310-cp310` wheel | 426245 | `61c147f8194218450292fb8e7c23fb960495776a6f07586e359af50bfc3f292a` |
+| `cp311-cp311` wheel | 426049 | `4c34538302bb7f8e631b5e620c9cfdb9b3ad210e23df0ad87a51500732c43a1f` |
+| `cp312-cp312` wheel | 422371 | `1e2d75acd63a3b105ae620e842ae4c449dfa38a1c2773078ec45cbed35cde33d` |
+| `cp313-cp313` wheel | 422244 | `ab450504e43fb56f0980bfdfebee1a024b1cf4a7303259e3970b053e68ae77e3` |
+| `cp314-cp314` wheel | 424137 | `8a399f520845c78a748c91399c67036a604651aa579a48feddc3f35196e3ec30` |
+| `fast_sqlparse-0.2.0rc1.tar.gz` | 1575296 | `a3b19af25c5ccedbbd1cbd67a8fab556e773f08fffc6e3f34b4868dcc3d4e281` |
+
+Inventory SHA-256:
+`4210054b79ff79aca0a8aa1ba7f89e15841532e755cf64613473aa6f80da4c7e`.
+Installation receipt SHA-256:
+`99674b8ca2a990f094649b60edca977938cbccfa1eeaab1d249d8477b214f78e`.
+
+Retained artifacts from the successful recovery:
+
+| Artifact | ID | GitHub artifact SHA-256 | Expiry (UTC) |
+| --- | --- | --- | --- |
+| `publish-input-47740459286-1` | `16024889942` | `f9046a6e5f9eaf5003b5ad2ce45bfe55c90de7e0f6ebcbf79fced3ef88afadc6` | `2027-01-06T03:10:22Z` |
+| `testpypi-receipt-47740459286-1` | `16025666469` | `2c69b30ab0defb98b32492a65c58152c9c45008d61e4cd2095374f6ad6711237` | `2027-01-06T03:11:46Z` |
+
+An eventual authorized PyPI promotion must import **successful recovery run
+`47740459286`, attempt `1`**. Its receipt still identifies original producer
+`47738107018`, attempt `1`; the original failed run is not a successful promotion
+source. This evidence establishes TestPyPI publication and the stated installation
+checks, not production PyPI publication, a GitHub prerelease, new platform support
+or performance acceptance. Production publisher readiness, explicit launch
+authorization, public-PyPI verification and matching GitHub prerelease remain
+separate launch work.
+
+## Observed production launch — 2026-12-07 UTC
+
+**Published and verified:**
+[fast-sqlparse 0.2.0rc1 on PyPI](https://pypi.org/project/fast-sqlparse/0.2.0rc1/)
+and the matching
+[GitHub prerelease](https://github.com/etnalubma/fast-sqlparse/releases/tag/v0.2.0rc1).
+The maintainer explicitly authorized production launch after reviewing the RC
+notes, including acceptance that the disclosed splitting memory-use limitation
+remains follow-up work for this RC.
+
+[Production run 47743980737](https://github.com/etnalubma/fast-sqlparse/actions/runs/47743980737),
+attempt **1**, imported successful TestPyPI run `47740459286`, attempt `1`, at
+source `24820583246bf5b3ad61bc2f4265269f923e1228` / existing tag `v0.2.0rc1`.
+The source, original producer `47738107018` / attempt `1`, and six distribution
+bytes remain identical to the [TestPyPI inventory above](#published-testpypi-bytes).
+Build and TestPyPI publishing jobs were skipped; no rebuild or retag occurred.
+
+Dispatch validation, exact original-byte/receipt preparation, isolated `pypi`
+OIDC publishing with attestations and downloaded-index verification all succeeded.
+Production completed `2026-12-07T03:42:18Z`. Observed results:
+
+- Exactly five wheels and one sdist on production PyPI match the original
+  filenames, sizes and SHA-256 values. Downloaded bytes were checked before use.
+- All five standard CPython 3.10–3.14 Linux x86-64 environments passed exact
+  wheel-only installation, pinned version and installed no-upstream/native/API/
+  CLI/file-effect checks. The downloaded sdist passed isolated locked rebuild/
+  installation and probes on Python 3.14. **25/25 post-upload commands passed.**
+- All six production provenance records were retained and their index-reported
+  GitHub publisher/environment and publish-attestation subjects matched. This
+  retains signatures but does not independently verify them cryptographically.
+- Private receipt validation checked original/TestPyPI/production bundle identity,
+  all 25 command-log hashes, six provenance-file hashes/subjects and a fresh live
+  production inventory read. Metadata reports Python `>=3.10`, no runtime
+  dependencies, MIT license expression and canonical public project URLs.
+
+| Production artifact | ID | GitHub artifact SHA-256 | Expiry (UTC) |
+| --- | --- | --- | --- |
+| `publish-input-47743980737-1` | `16026204406` | `c3c07b2f7c503efbbf538a0cdb295eef23ee602e50fd4fb1dfaf44309b66ebee` | `2027-01-06T03:40:44Z` |
+| `pypi-receipt-47743980737-1` | `16027246774` | `588cb09dd76946812fa331447f9528f1c313b9656c00f3a51e870b068cb72669` | `2027-01-06T03:42:12Z` |
+
+Production installation receipt SHA-256:
+`93b812d037764edd92e6babaa947a65261356598bf4884b52a1591f5b16fa816`.
+
+After production verification, the GitHub release was staged as a draft. All
+**eight assets** (six originals, `SHA256SUMS`, `release-manifest.json`) were
+downloaded and hash-checked before publication and again afterward. An anonymous
+GitHub API read confirmed public release/asset metadata and matching server asset
+digests. The release tag still resolves to the exact original source. The release
+was published `2026-12-07T04:10:14Z` with **prerelease true, draft false, latest
+false**; its approved notes include source/platform/compatibility boundaries,
+maintenance/reporting routes, the unresolved memory limitation and separate
+stable-release criteria. No private raw evidence was attached.
+
+Install the pinned release on a supported wheel target with:
+
+```bash
+python -m pip install --only-binary=:all: fast-sqlparse==0.2.0rc1
+```
+
+This completes the initial Linux-first RC publication. Feedback, confirmed
+supported-scope regressions and known limitations must still be reviewed before
+the separately authorized, newly built `0.2.0` stable release.
+
 ## Publishing extension: observed local checks
 
 The uncommitted publishing extension based on public source `819fb99` was checked
