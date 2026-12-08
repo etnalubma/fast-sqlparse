@@ -15,7 +15,7 @@ on:
       version:
         description: Exact Python release version
         required: true
-        default: '0.2.0rc1'
+        default: '0.2.0'
         type: string
       source_sha:
         description: Full 40-character source commit SHA (must match workflow revision)
@@ -39,7 +39,7 @@ on:
         default: false
         type: boolean
       production_confirmation:
-        description: 'PyPI only: publish fast-sqlparse 0.2.0rc1 to PyPI'
+        description: 'PyPI only: publish fast-sqlparse 0.2.0 to PyPI'
         required: false
         type: string
 
@@ -224,7 +224,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: testpypi
-      url: https://test.pypi.org/project/fast-sqlparse/0.2.0rc1/
+      url: https://test.pypi.org/project/fast-sqlparse/0.2.0/
     permissions:
       id-token: write
     steps:
@@ -287,7 +287,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: pypi
-      url: https://pypi.org/project/fast-sqlparse/0.2.0rc1/
+      url: https://pypi.org/project/fast-sqlparse/0.2.0/
     permissions:
       id-token: write
     steps:

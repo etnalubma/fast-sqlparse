@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Reduce peak memory for large native `split()` calls by consuming scanner
+  tokens incrementally. The public return type and semicolon handling are
+  unchanged. See the [benchmark results](BENCHMARKS.md#issue-7-incremental-native-split--2026-12-08).
+- Add end-to-end compatibility tests for SQL inspector HTML rendering and
+  grouping-error recovery, and for partial identifiers used by SQL shell
+  completion.
+
 - Repair the automatic grouping guard for in-place changes to list-valued markers
   such as `TypedLiteral.M_OPEN`, preserving owned execution for customized markers
   and native execution after restoration. The repaired final source passes the
