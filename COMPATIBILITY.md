@@ -26,6 +26,27 @@ checkpoint describe that checkpoint, not a fresh test of this checkout.
 
 ## Current evidence
 
+### SQL inspector HTML and grouping recovery — 2026-12-07
+
+Issue #5 adds [`tests/test_sql_inspector_html.py`](tests/test_sql_inspector_html.py),
+a consumer-style harness with no Django dependency. It compares complete
+`FilterStack` runs against `sqlparse==0.6.1`. The test-only statement filter adds
+a fixed display label; the serializer preserves that label and the recognized
+aligned indentation markup while escaping ordinary SQL text. A 101-level SQL fixture
+exercises the unchanged default depth limit of 100: both grouped runs raise
+`SQLParseError`, then rendering the same input with grouping disabled produces
+identical HTML. The default 10,000-token limit is also asserted unchanged.
+
+Both checks ran locally in the Issue #5 working tree based on `8ab159e`, on
+Linux x86-64 with CPython 3.13.15 and a rebuilt native `dev` extension.
+`.venv/bin/python scripts/dev.py native-test tests/test_sql_inspector_html.py -q`
+passes **2 tests** after rebuilding the checkout's native extension. Both the
+normal HTML-rendering workflow and grouping-error recovery match the pinned
+reference exactly; no production mismatch was demonstrated. The full
+`.venv/bin/python scripts/dev.py check` also passes: Ruff, Rust formatting and
+Clippy, **17 Rust tests**, keyword-table verification, **1,577 Python tests**, and
+strict frozen split acceptance (**12/12 native**, zero token/split/routing gaps).
+
 ### Partial identifier completion flow — 2026-12-07
 
 Issue #6 adds an independently written completion-style differential harness in
