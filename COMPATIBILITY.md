@@ -20,11 +20,26 @@ checkpoint describe that checkpoint, not a fresh test of this checkout.
 | Hybrid parsing and earlier candidate coverage | [Integrated hybrid parser](#integrated-hybrid-parser), [token delivery](#resumable-token-delivery), [other investigations](#earlier-parsing-and-grouping-investigations) |
 | Successor installed integration and acceptance | [Recorded checkpoints](#successor-installed-integration-and-acceptance), [stage-specific reports](docs/README.md#assessments-and-retained-evidence) |
 | Portable prerelease artifact rehearsal | [Issue #134](#portable-release-rehearsal--2026-12-06), [procedure and exact inventory](docs/releasing.md) |
-| Split refactor or migration coverage | [Rust refactor](#rust-complexity-refactor), [local split assessment](#milestone-1-local-split-assessment), [0.6.1 migration](#sqlparse-061-migration--2026-11-04) |
+| Split refactor or migration coverage | [Incremental split](#incremental-native-split--2026-12-08), [Rust refactor](#rust-complexity-refactor), [local split assessment](#milestone-1-local-split-assessment), [0.6.1 migration](#sqlparse-061-migration--2026-11-04) |
 | What split routes and customization boundaries are described? | [Split routing](#current-routing-limitations), [Milestone 1 boundary](#accepted-completion-boundary) |
 | How do I verify a change? | [Compatibility evidence skill](.agents/skills/sqlparse-compatibility-evidence/SKILL.md) |
 
 ## Current evidence
+
+### Incremental native split — 2026-12-08
+
+Issue #7 streams scanner tokens into the native splitter. New differential
+cases check whitespace-only tails, semicolon-only statements and line/block
+comment attachment in both `strip_semicolon` modes, requiring native routing
+and exact output against `sqlparse==0.6.1`. The three large scripts used in the
+[RSS comparison](BENCHMARKS.md#issue-7-incremental-native-split--2026-12-08)
+also passed exact split and native route checks in both modes.
+
+`.venv/bin/python scripts/dev.py check` passed **17 Rust tests** and **1,583
+Python tests**, including the fallback and tokenizer suites. Strict frozen
+acceptance passed in both dev and release builds: **12/12 native batches**,
+exact tokens and splits, zero fallback or routing errors. These are local
+checkout results.
 
 ### Partial identifier completion flow — 2026-12-07
 

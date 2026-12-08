@@ -1,7 +1,5 @@
 //! Reference-compatible statement state transitions over borrowed token spans.
-use crate::{
-    Kind, LexToken, characters::Characters, emit_statement, first_whitespace_word, is_keyword,
-};
+use crate::{Kind, LexToken, characters::Characters, first_whitespace_word, is_keyword};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Block {
@@ -182,39 +180,41 @@ impl SplitState {
 
 pub(super) fn split_tokens(
     sql: &str,
-    tokens: &[LexToken],
+    tokens: impl Iterator<Item = LexToken>,
     strip_semicolon: bool,
     characters: &Characters,
 ) -> Vec<String> {
     let mut result = Vec::new();
     let mut statement_start = 0;
+    let mut statement_end = 0;
+    let mut has_content = false;
     let mut state = SplitState::default();
-    for (index, token) in tokens.iter().enumerate() {
-        let value = &sql[token.start..token.end];
-        if state.emits_before(token.kind) {
-            emit_statement(
-                sql,
-                &tokens[statement_start..index],
-                strip_semicolon,
-                characters,
-                &mut result,
-            );
-            statement_start = index;
+    let emit = |start, end| {
+        let span: &str = &sql[start..end];
+        span.trim_matches(|ch| characters.whitespace(ch)).to_owned()
+    };
+    for LexToken { kind, start, end } in tokens {
+        if state.emits_before(kind) {
+            result.push(emit(statement_start, statement_end));
+            statement_start = start;
+            statement_end = start;
+            has_content = false;
             state.reset();
         }
-        state.accept(token.kind, value, characters);
+        let value = &sql[start..end];
+        state.accept(kind, value, characters);
+        let whitespace = matches!(kind, Kind::Whitespace | Kind::Newline);
+        has_content |= !whitespace;
+        // With stripping, remember the end before the trailing run of whitespace
+        // and semicolon tokens. A later comment or other token includes the run.
+        if !strip_semicolon || !(whitespace || kind == Kind::Punctuation && value == ";") {
+            statement_end = end;
+        }
     }
-    if tokens[statement_start..]
-        .iter()
-        .any(|token| !matches!(token.kind, Kind::Whitespace | Kind::Newline))
-    {
-        emit_statement(
-            sql,
-            &tokens[statement_start..],
-            strip_semicolon,
-            characters,
-            &mut result,
-        );
+    // A semicolon-only statement still emits an empty string when stripped;
+    // only a whitespace-only tail is discarded.
+    if has_content {
+        result.push(emit(statement_start, statement_end));
     }
     result
 }

@@ -423,15 +423,18 @@ fn scan_next(
     Some(LexToken { kind, start, end })
 }
 
-fn scan(sql: &str, characters: &Characters) -> Vec<LexToken> {
+fn scan_tokens(sql: &str, characters: &Characters) -> impl Iterator<Item = LexToken> {
     let delimiters = delimiters::Delimiters::new(sql, characters);
-    let mut tokens = Vec::new();
     let mut index = 0;
-    while let Some(token) = scan_next(sql, index, &delimiters, characters) {
+    std::iter::from_fn(move || {
+        let token = scan_next(sql, index, &delimiters, characters)?;
         index = token.end;
-        tokens.push(token);
-    }
-    tokens
+        Some(token)
+    })
+}
+
+fn scan(sql: &str, characters: &Characters) -> Vec<LexToken> {
+    scan_tokens(sql, characters).collect()
 }
 
 #[pyclass]
@@ -592,12 +595,6 @@ fn scan_word_or_symbol(sql: &str, start: usize, characters: &Characters) -> (Kin
     (Kind::Error, start + 1)
 }
 
-#[cfg(test)]
-fn split_with_characters(sql: &str, strip_semicolon: bool, characters: &Characters) -> Vec<String> {
-    let tokens = scan(sql, characters);
-    split_tokens(sql, &tokens, strip_semicolon, characters)
-}
-
 fn first_whitespace_word<'a>(value: &'a str, characters: &Characters) -> &'a str {
     let end = value
         .char_indices()
@@ -606,40 +603,13 @@ fn first_whitespace_word<'a>(value: &'a str, characters: &Characters) -> &'a str
     &value[..end]
 }
 
-fn split_if_supported_with_characters(
-    sql: &str,
-    strip_semicolon: bool,
-    characters: &Characters,
-) -> Option<Vec<String>> {
-    let tokens = scan(sql, characters);
-    Some(split_tokens(sql, &tokens, strip_semicolon, characters))
-}
-
-fn emit_statement(
-    sql: &str,
-    tokens: &[LexToken],
-    strip_semicolon: bool,
-    characters: &Characters,
-    result: &mut Vec<String>,
-) {
-    let Some(first) = tokens.first() else {
-        result.push(String::new());
-        return;
-    };
-    let mut end = tokens.last().unwrap().end;
-    if strip_semicolon {
-        for token in tokens.iter().rev() {
-            if matches!(token.kind, Kind::Whitespace | Kind::Newline)
-                || (token.kind == Kind::Punctuation && &sql[token.start..token.end] == ";")
-            {
-                end = token.start;
-            } else {
-                break;
-            }
-        }
-    }
-    let piece = sql[first.start..end].trim_matches(|ch| characters.whitespace(ch));
-    result.push(piece.to_owned());
+fn split_with_characters(sql: &str, strip_semicolon: bool, characters: &Characters) -> Vec<String> {
+    split_tokens(
+        sql,
+        scan_tokens(sql, characters),
+        strip_semicolon,
+        characters,
+    )
 }
 
 fn is_format_whitespace(kind: Kind) -> bool {
@@ -966,11 +936,11 @@ fn split_if_supported(
     let characters = module
         .getattr("_characters")?
         .extract::<PyRef<'_, Characters>>()?;
-    Ok(split_if_supported_with_characters(
+    Ok(Some(split_with_characters(
         sql,
         strip_semicolon,
         &characters,
-    ))
+    )))
 }
 
 #[pyfunction(pass_module)]
