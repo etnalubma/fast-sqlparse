@@ -11,6 +11,7 @@ new measurement, and the assigned contract for its acceptance gate.
 
 | Question | Record |
 | --- | --- |
+| Native split peak RSS before and after incremental token delivery | [Issue #7](#issue-7-incremental-native-split--2026-12-08) |
 | Shared token pipeline investigation | [Issue #113, 2026-11-25 UTC](#issue-113-shared-token-pipeline--2026-11-25-utc) |
 | Final guarded formatter acceptance | [Final-source outcome, 2026-11-25](#final-guarded-formatter-outcome--2026-11-25); narrow final-source timing/RSS and installed gates passed, unreleased |
 | Earlier narrow formatter investment GO | [Isolated formatter, 2026-11-25](#isolated-formatter-investment-go--2026-11-25); prototype-specific decision |
@@ -35,6 +36,48 @@ their recorded source/build boundaries; relocation establishes no new acceptance
 Archive links below lead to the [restricted-evidence scope](docs/evidence-access.md),
 not the underlying captures. Historical measurements and their qualifications are
 unchanged; private locators remain part of the separate sanitization plan.
+
+## Issue #7: incremental native split — 2026-12-08
+
+Removing the full-input token buffer reduced median peak process RSS by
+**27.5–50.5%** on three large synthetic scripts. At fixed input size, median
+elapsed time was **3.97% higher** on the mixed migration, **1.05% higher** on
+the repeated inserts, and **0.13% lower** on the bulk insert. These are local
+observations from consecutive runs, with overlapping timing ranges and outliers;
+they do not establish a general throughput regression or improvement.
+
+| Script | UTF-8 bytes | Statements | Pre-call RSS (KiB), before → after | Peak RSS (KiB), before → after | Elapsed ms, before → after (median [range]) |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Mixed migration (DDL, comments, Unicode, procedure, dollar-quoted literal) | 2,880,000 | 60,000 | 41,744 → 41,772 | 58,316 → 42,268 (-27.5%) | 322.46 [317.98–342.83] → 335.27 [331.10–345.06] |
+| Repeated single-row inserts | 3,680,000 | 80,000 | 42,540 → 42,540 | 70,164 → 44,488 (-36.6%) | 464.75 [453.52–714.65] → 469.64 [458.03–483.66] |
+| One bulk insert with 200,000 rows | 3,800,027 | 1 | 42,784 → 42,788 | 86,480 → 42,788 (-50.5%) | 610.41 [600.64–641.21] → 609.62 [595.84–868.51] |
+
+The [driver and input generators](benchmarks/split_peak_rss.py) check exact
+`sqlparse==0.6.1` output and the native route with both `strip_semicolon` values
+in separate validation processes. Each build then runs nine fresh Linux
+processes per script, one timed public `split(sql)` call per process with default
+options. Timing uses `perf_counter()` and excludes imports and input generation.
+RSS is the process lifetime high-water mark (`ru_maxrss`) after imports and
+input generation, then again immediately after the call with the result still
+live. An unchanged high-water mark does not imply zero allocations. The input,
+delimiter indexes, and output list still contribute to memory use.
+
+Both builds used the same checkout and lockfiles, CPython 3.13.15, Rust 1.99.1,
+Maturin 1.16.0, and Linux 7.0.0-44-generic x86-64 (glibc 2.43) on an Intel Core
+i7-10875H, pinned to logical CPU 2 for measurement. The baseline native source
+was `8ab159efe29e3aeded409f6ecbe17241b058caf1`; the candidate was that base plus
+the issue #7 changes to `src/lib.rs` and `src/splitter.rs`. The baseline worktree
+already contained the benchmark driver. Release extension SHA-256 values:
+
+- Before: `c7ac419e6e5d32e9521baa199fb260fd95b8284ae9bf696a31de80664887394e`
+- After: `efe7da3c8c5b10fed9bd802acaf157b862aefef5524430677b96d24781e49581`
+
+Run from each source state with the same driver and a new report path:
+
+```bash
+.venv/bin/maturin develop --locked --release
+FAST_SQLPARSE_BUILD_PROFILE=release taskset -c 2 .venv/bin/python -m benchmarks.split_peak_rss --output /path/to/work/split-rss.json
+```
 
 ## Mutable-marker final source — 2026-12-05
 

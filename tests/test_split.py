@@ -105,6 +105,20 @@ def test_malformed_unicode_nul_and_quoted_markers_route_natively(
     assert_native_split_matches(sql, strip, expected)
 
 
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "\u2003\r\n\t",
+        " \t; ;\n\u2003; \t",
+        "SELECT (1; 2); \t-- keep the semicolon;\r\nSELECT 3; \u2003",
+        "SELECT 1; /* starts the next statement; */ SELECT 2; \n\t",
+    ],
+)
+@pytest.mark.parametrize("strip", [False, True])
+def test_native_split_preserves_trim_and_comments(sql: str, strip: bool) -> None:
+    assert_native_split_matches(sql, strip, sqlparse.split(sql, strip_semicolon=strip))
+
+
 def test_native_routing_reuses_the_splitter_scan(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
