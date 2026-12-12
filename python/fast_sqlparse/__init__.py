@@ -274,7 +274,7 @@ class _NativeTokenStream:
         if self._cursor is not None and self._check_configuration:
             self._check_configuration = False
             if not _default_configuration(self._lexer):
-                self._start_owned(self._sql[self._position :])
+                self._start_owned(self._sql, start=self._position)
                 self._route = "hybrid" if self._native_tokens else "owned"
 
         if self._cursor is not None:
@@ -293,13 +293,19 @@ class _NativeTokenStream:
     def _statement_resumed(self):
         self._check_configuration = True
 
-    def _start_owned(self, sql: Any, *, use_tokenize: bool = False):
+    def _start_owned(
+        self, sql: Any, *, use_tokenize: bool = False, start: int | None = None
+    ):
         self._cursor = None
-        self._owned = (
-            _owned_lexer.tokenize(sql, self._encoding)
-            if use_tokenize
-            else self._lexer.get_tokens(sql, self._encoding)
-        )
+        if use_tokenize:
+            self._owned = _owned_lexer.tokenize(sql, self._encoding)
+        elif start is not None:
+            # Keep the full source so custom regexes can inspect left context.
+            self._owned = self._lexer._get_tokens_owned(
+                sql, self._encoding, _start=start
+            )
+        else:
+            self._owned = self._lexer.get_tokens(sql, self._encoding)
         if self._route == "pending":
             self._route = "owned"
 

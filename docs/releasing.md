@@ -263,6 +263,36 @@ repeat local/hosted/source and installed-artifact gates, rehearse on TestPyPI, t
 obtain the stable tag/publication authorization. Keep compatibility, platform and
 performance claims bounded to the evidence for that new source and artifact set.
 
+### Public installed-wheel benchmark
+
+For each stable release, measure the exact Linux CPython 3.12 wheel from the fresh
+release inventory. Prepare a clean environment, install the wheel and
+`sqlparse==0.6.1`, then run the benchmark from the repository checkout:
+
+```bash
+BENCH_ENV=/tmp/fast-sqlparse-release-benchmark
+WHEEL=/path/to/fast_sqlparse-0.2.0-cp312-cp312-manylinux_2_28_x86_64.whl
+uv venv --python 3.12 "$BENCH_ENV"
+uv pip install --python "$BENCH_ENV/bin/python" "$WHEEL" 'sqlparse==0.6.1'
+FAST_SQLPARSE_BUILD_PROFILE=release \
+  "$BENCH_ENV/bin/python" -m benchmarks.release_benchmark --wheel "$WHEEL"
+```
+
+The runner verifies the installed Python/native bytes against the wheel, requires
+exact reference output and native routing before timing, and writes raw samples to
+a fresh ignored report under `reports/evidence/`. The JSON identifies the wheel
+hash, runtime/machine, inputs, outputs and routes; it reports short and batch split,
+first statement, fully consumed stream and complete parse. These are release
+observations, not a GO decision for a separate optimization investment. See the
+[benchmark protocol](../benchmarks/README.md#installed-wheel-release-benchmark)
+for row definitions. The surrogate-scan optimization experiment was inconclusive
+under its baseline-control requirement and is not in the release candidate.
+
+Review the report against the release inventory and attach that sanitized JSON as a
+GitHub release asset after the stable release exists. Use the authorized release
+operator workflow; this benchmark command does not publish. Do not substitute the
+published RC wheel or a locally rebuilt wheel for the final stable wheel.
+
 ## Observed TestPyPI rehearsal — 2026-12-07 UTC
 
 **Successful TestPyPI publication and downloaded-index verification:**

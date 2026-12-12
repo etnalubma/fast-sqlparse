@@ -57,7 +57,8 @@ The split speedup is separate from the [final formatter evidence](https://github
 
 The initial accepted release target is Linux x86-64 with standard CPython
 3.10–3.14. macOS, Windows, PyPy and free-threaded CPython are not verified release
-targets. The prerelease is `0.2.0rc1`; once it is published, install the wheel with:
+targets. The `0.2.0rc1` prerelease is available on
+[PyPI](https://pypi.org/project/fast-sqlparse/0.2.0rc1/); install it with:
 
 ```bash
 python -m pip install --pre fast-sqlparse==0.2.0rc1
@@ -67,9 +68,13 @@ python -m pip install --pre fast-sqlparse==0.2.0rc1
 build. When no compatible wheel is available, pip may build from the source
 distribution and requires a Rust toolchain; the project toolchain is pinned in
 [`rust-toolchain.toml`](https://github.com/etnalubma/fast-sqlparse/blob/master/rust-toolchain.toml).
-The release target and current availability are listed on the
-[releases page](https://github.com/etnalubma/fast-sqlparse/releases); publication
-is not implied by these installation instructions.
+The published RC wheel is built from tag `v0.2.0rc1`. Changes merged after that tag
+are not present in its files. For example, the later native-split change reduced
+median peak process memory by 27.5–50.5% across three large scripts; its timing
+differences were inconclusive. See the source-bound
+[Issue #7 measurements](https://github.com/etnalubma/fast-sqlparse/blob/master/BENCHMARKS.md#issue-7-incremental-native-split--2026-12-08)
+and [release history](https://github.com/etnalubma/fast-sqlparse/releases) before
+attributing current-checkout improvements to the RC wheel.
 
 To build from a source checkout, Git and a Rust toolchain available through
 [rustup](https://rustup.rs/) are required:
@@ -257,6 +262,13 @@ ones, remain included; all regression, control-quality and meaningful-RSS gates
 pass. These compare the narrow slice with this package's owned formatter, not
 upstream or general formatting. Installed correctness passes CPython 3.10–3.14;
 the changes are unreleased and Milestone 3 remains partial.
+
+Each stable release also publishes a compact, sanitized benchmark report tied to
+the exact Linux CPython 3.12 wheel. It contains public inputs, raw timing samples,
+machine/runtime details, exact-output checks and observed routes for short split,
+batch split, first `parsestream()` yield, a fully consumed stream and complete
+`parse()`. The measurement command and interpretation gates are in the
+[release procedure](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/releasing.md#public-installed-wheel-benchmark).
 
 See [all results and interpretation](https://github.com/etnalubma/fast-sqlparse/blob/master/BENCHMARKS.md),
 [raw release timing data (restricted)](docs/evidence-access.md#historical-source-reports), and

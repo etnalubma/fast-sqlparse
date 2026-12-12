@@ -19,6 +19,7 @@ not extend an investigation's authorization or stopping boundary.
 | Retain pytest or full split timing evidence | [Capture and verify](#capture-acceptance-evidence), [storage rules](#raw-evidence-storage) |
 | Measure a split optimization | [Before/after protocol](#plan-a-beforeafter-timing-decision), [frozen timing and aggregation](#frozen-acceptance-collection-v1) |
 | Measure an M3 candidate | [Controlled timing](#controlled-m3-timing-and-the-14-pass-grouping-kernel), [M3 investment gate](../docs/milestone-3-rust-migration.md#performance-and-memory-investment-gate), applicable later amendments |
+| Capture a compact public release-wheel benchmark | [Installed-wheel release benchmark](#installed-wheel-release-benchmark) |
 | Isolated split RSS or adversarial scaling | [Scaling and memory](#adversarial-scaling-and-isolated-memory) |
 | Diagnose dispatch or native leaf costs | [Dispatch profile](#dispatch-cost-profile), [native sampling](#native-leaf-sampling) |
 | Diagnose M3 kernel control drift | [Issue #130 batch-level diagnosis](#issue-130-batch-level-control-drift-diagnosis) |
@@ -256,6 +257,42 @@ no publication authorization or measured-source identity is inferred from them.
 For PR #107, a cleanup commit followed by squash merge keeps the intermediate
 artifact additions out of `master` ancestry; the existing PR branch still retains
 them. No history rewrite is part of this migration.
+
+## Installed-wheel release benchmark
+
+`release_benchmark` creates the compact, sanitized JSON report attached to each
+stable release. It requires Linux x86-64 / CPython 3.12, an installed candidate
+wheel, and `sqlparse==0.6.1`. The wheel's SHA-256 and every installed Python/native
+file are checked before measurement. Public input text, raw nanosecond samples,
+machine/runtime details, exact-output digests and observed candidate routes are
+retained. The report contains no checkout, interpreter or home-directory paths.
+
+Create a clean environment and install the exact wheel to be released. Run from the
+repository root so the benchmark harness and pinned reference sources are available:
+
+```bash
+BENCH_ENV=/tmp/fast-sqlparse-release-benchmark
+WHEEL=/path/to/fast_sqlparse-0.2.0-cp312-cp312-manylinux_2_28_x86_64.whl
+uv venv --python 3.12 "$BENCH_ENV"
+uv pip install --python "$BENCH_ENV/bin/python" "$WHEEL" 'sqlparse==0.6.1'
+FAST_SQLPARSE_BUILD_PROFILE=release \
+  "$BENCH_ENV/bin/python" -m benchmarks.release_benchmark --wheel "$WHEEL"
+```
+
+The command selects a fresh ignored report path under `reports/evidence/`; an
+explicit `--output` path must also be fresh. It records separate rows for short
+split, 100-line batch split, time to the first `parsestream()` statement, fully
+consumed `parsestream()`, and complete `parse()`. It checks native routing and exact
+reference output before timing. These release measurements describe the final
+wheel; they are not a comparison against an earlier source version or a performance
+GO decision for a new optimization. The surrogate-scan attempt was inconclusive and
+is not part of the release path; see the [source-bound result](../BENCHMARKS.md#local-cpython-312-candidate-benchmark-and-scan-experiment--2026-12-11).
+
+After reviewing the report and confirming its wheel SHA-256 matches the release
+inventory, attach the JSON to the GitHub release with the release operator's
+authorized publication workflow. The benchmark command itself never uploads or
+publishes artifacts. Do not attach a source-tree or prerelease-candidate report as
+evidence for a different wheel.
 
 ## Controlled M3 timing and the 14-pass grouping kernel
 
