@@ -45,9 +45,10 @@ Repository settings configured for this baseline:
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs on pull requests and pushes to `master`. It runs lint
-once and the full pytest suite plus bounded differential verification on Linux with
-CPython 3.10 and 3.14 for pull requests and default-branch pushes. Manually dispatch
-it before release to run the complete Linux x86-64 CPython 3.10–3.14 matrix. Each
+once, the full pytest suite plus bounded differential verification on Linux with
+CPython 3.10 and 3.14, and a dedicated Django downstream job on CPython 3.12 for pull
+requests and default-branch pushes. Manually dispatch it before release to run the
+complete Linux x86-64 CPython 3.10–3.14 matrix. Each
 matrix job builds its own release wheel; the 3.14 job also installs it with
 `sqlparse==0.6.1` into a clean virtual environment, and smoke-tests it outside the
 checkout. The smoke test requires the installed extension, exact public split
@@ -68,6 +69,17 @@ results through `scripts/ci_aggregate.sh`; `tests/test_ci_aggregate.py` exercise
 the failed-test-job status for Rust, strict-acceptance and formatter-activation
 failures, along with the all-success case. The formatter and strict-acceptance
 probes also have direct negative controls in their focused tests.
+
+The `downstream-django` job installs `Django==5.2.17` and `sqlparse==0.6.1`, builds
+the local native extension, and runs `benchmarks.django_sql_script`. The driver
+directly invokes `django.db.backends.base.operations.BaseDatabaseOperations.prepare_sql_script()`
+against the upstream import and an explicit candidate substitution at that module's
+`sqlparse` binding. It checks ordered split and prepared outputs, requires three
+candidate native split calls and eight candidate format calls on its fixed scripts,
+records each route, and retains descriptive complete-operation and split timings.
+It requires no database service. The aggregate `CI passed` job now requires
+`downstream-django` as well as lint and test; `tests/test_ci_aggregate.py` exercises
+failure of each required result.
 
 Manually dispatching CI runs the full five-combination Linux x86-64 matrix,
 diagnostic acceptance baseline, and wheel build/smoke checks in every matrix job.

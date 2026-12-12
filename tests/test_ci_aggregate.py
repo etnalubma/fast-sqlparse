@@ -13,15 +13,23 @@ AGGREGATE = ROOT / "scripts" / "ci_aggregate.sh"
 
 
 @pytest.mark.parametrize(
-    "failed_test_gate",
-    ["Rust unit tests", "strict native acceptance", "installed formatter activation"],
+    "failed_job,environment_key",
+    [
+        ("lint", "LINT_RESULT"),
+        ("test", "TEST_RESULT"),
+        ("downstream-django", "DOWNSTREAM_RESULT"),
+    ],
 )
-def test_failed_test_gate_fails_aggregate(failed_test_gate: str) -> None:
+def test_failed_required_job_fails_aggregate(
+    failed_job: str, environment_key: str
+) -> None:
     env = {
         **os.environ,
         "LINT_RESULT": "success",
-        "TEST_RESULT": "failure",
+        "TEST_RESULT": "success",
+        "DOWNSTREAM_RESULT": "success",
     }
+    env[environment_key] = "failure"
     result = subprocess.run(
         ["bash", str(AGGREGATE)],
         env=env,
@@ -29,14 +37,19 @@ def test_failed_test_gate_fails_aggregate(failed_test_gate: str) -> None:
         text=True,
         check=False,
     )
-    assert result.returncode == 1, failed_test_gate
-    assert "test=failure" in result.stderr
+    assert result.returncode == 1, failed_job
+    assert f"{failed_job}=failure" in result.stderr
 
 
 def test_aggregate_passes_only_when_all_required_jobs_succeed() -> None:
     result = subprocess.run(
         ["bash", str(AGGREGATE)],
-        env={**os.environ, "LINT_RESULT": "success", "TEST_RESULT": "success"},
+        env={
+            **os.environ,
+            "LINT_RESULT": "success",
+            "TEST_RESULT": "success",
+            "DOWNSTREAM_RESULT": "success",
+        },
         capture_output=True,
         text=True,
         check=False,

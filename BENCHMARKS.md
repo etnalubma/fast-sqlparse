@@ -11,6 +11,7 @@ new measurement, and the assigned contract for its acceptance gate.
 
 | Question | Record |
 | --- | --- |
+| First-statement scan experiment and compact release-wheel benchmark driver | [Local CPython 3.12 candidate, 2026-12-11](#local-cpython-312-candidate-benchmark-and-scan-experiment--2026-12-11); wheel is not a published release artifact |
 | Native split peak RSS before and after incremental token delivery | [Issue #7](#issue-7-incremental-native-split--2026-12-08) |
 | Shared token pipeline investigation | [Issue #113, 2026-11-25 UTC](#issue-113-shared-token-pipeline--2026-11-25-utc) |
 | Final guarded formatter acceptance | [Final-source outcome, 2026-11-25](#final-guarded-formatter-outcome--2026-11-25); narrow final-source timing/RSS and installed gates passed, unreleased |
@@ -36,6 +37,67 @@ their recorded source/build boundaries; relocation establishes no new acceptance
 Archive links below lead to the [restricted-evidence scope](docs/evidence-access.md),
 not the underlying captures. Historical measurements and their qualifications are
 unchanged; private locators remain part of the separate sanitization plan.
+
+## Local CPython 3.12 candidate benchmark and scan experiment — 2026-12-11
+
+`benchmarks/release_benchmark.py` produces a sanitized JSON report from an
+installed wheel after verifying its Python and extension bytes against the wheel
+SHA-256. It preflights exact output and native routes, then records raw samples for
+short split, a 100-line split batch, first `parsestream()` yield, fully consumed
+`parsestream()`, and complete `parse()`. It describes the measured wheel; it is not
+an optimization GO gate.
+
+A separate scan-removal experiment compared the old Python `_has_surrogate()`
+preflight with a candidate that deferred surrogate handling to native cursor
+construction. One full two-order capture passed its 50% large first-yield, 5%
+short/full-stream, and 5% control-drift thresholds. A follow-up full capture failed
+the control-stability criterion: short-input baseline controls drifted by **12.8%**.
+Under the pre-agreed rule, this makes the investment **inconclusive**. The
+optimization is **not shipped**; current parse eligibility retains the Python
+surrogate scan. The delimiter index was not changed.
+
+| Complete public operation, experimental scan-removal wheel | sqlparse 0.6.1 median | experimental candidate median | Candidate route |
+| --- | ---: | ---: | --- |
+| `split("SELECT 1;")` | 38.3 µs | 28.0 µs | native |
+| `split()` on 100 repeated SELECT lines | 3.735 ms | 176.0 µs | native |
+| First statement from 100,000-character `parsestream()` | 195.8 µs | 286.2 µs | native cursor, then Python statement/grouping pipeline |
+| Fully consumed 100,000-character `parsestream()` | 1.154 s | 1.532 s | native cursor, then Python statement/grouping pipeline |
+| `parse()` of the same 100,000-character input | 1.123 s | 1.509 s | native cursor, then Python statement/grouping pipeline |
+
+The first table's local wheel included the experimental scan removal, so these
+candidate parse timings do not describe the code retained after the inconclusive decision.
+Even that experimental candidate remained slower than upstream on the measured
+first-yield and full-parse workloads. No broad parser performance claim follows.
+
+The experimental measurements came from a **local, dirty-tree candidate wheel**,
+not the published `0.2.0rc1` wheel and not a stable-release artifact. That
+experimental wheel's SHA-256 was
+`fc6378c7c9ac01346a75c209b41f769ab01ca43cbb5ccf2c7af7a9b3420d8a9f`; its loaded
+extension SHA-256 was `724947eb51ba0161784f2c1544bb56c788a84586a2e90bd98a24e937df06504f`.
+The two raw gate captures are under ignored
+`reports/evidence/release-benchmark-20261211T233120821122Z.json` (initial pass) and
+`reports/evidence/release-benchmark-20261211T234251830007Z.json` (inconclusive
+control drift). Neither is a release attachment.
+
+After retaining the Python surrogate pre-scan, the compact benchmark was rerun on a
+local wheel containing the continuation fix and updated source-adoption hash. The
+raw JSON is `reports/evidence/release-benchmark-20261212T005333066554Z.json`;
+`source_tree_clean` is false, the wheel uses the local `manylinux_2_34` tag, and its
+SHA-256 is `55776dcba471e4231c5554850c8707c306332f2a947e64276bc7c320cd80b3e4`.
+It is an implementation check, not a release attachment.
+
+| Complete public operation, retained-scan wheel | sqlparse 0.6.1 median | local candidate median | Candidate route |
+| --- | ---: | ---: | --- |
+| `split("SELECT 1;")` | 33.9 µs | 22.9 µs | native |
+| `split()` on 100 repeated SELECT lines | 3.565 ms | 172.8 µs | native |
+| First statement from 100,000-character `parsestream()` | 207.1 µs | 6.079 ms | native cursor, then Python statement/grouping pipeline |
+| Fully consumed 100,000-character `parsestream()` | 1.181 s | 1.560 s | native cursor, then Python statement/grouping pipeline |
+| `parse()` of the same 100,000-character input | 1.195 s | 1.558 s | native cursor, then Python statement/grouping pipeline |
+
+The retained path therefore shows the full-input Python surrogate scan as the
+first-yield cost on this input. The second, inconclusive experiment means that cost
+is not removed in this release candidate; the compact benchmark records it without
+claiming performance acceptance for parsing.
 
 ## Issue #7: incremental native split — 2026-12-08
 
