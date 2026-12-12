@@ -26,6 +26,27 @@ verification, and strict frozen native acceptance. See
 verification. Do not use `uv run` to resynchronize dependencies for each check;
 prepare the environment once with the locked command above.
 
+## Orca worktree lifecycle
+
+[`orca.yaml`](orca.yaml) runs `scripts/worktree_lifecycle.py setup` when Orca
+prepares a worktree. This creates that checkout's locked `.venv` with
+`uv sync --locked --no-install-project`; it does not build the native extension
+or install global Rust helper tools. The native extension is built by
+`scripts/dev.py native-test` or `scripts/dev.py check` when required.
+
+Before removing a worktree, stop its agents and terminals through Orca, then run
+the archive hook:
+
+```bash
+orca worktree rm --worktree <selector> --run-hooks
+```
+
+The archive script refuses to proceed if Git reports tracked or untracked
+changes. For a clean worktree it removes only its `.venv/` and `target/`
+directories; shared Cargo caches and source files are retained. A failed hook
+blocks removal. Do not add `--force` or `--allow-failed-archive-hook` to the normal
+removal flow.
+
 ## Pull requests
 
 - Keep changes focused and explain user-visible behavior, compatibility impact,
