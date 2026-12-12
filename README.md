@@ -1,160 +1,147 @@
 # fast-sqlparse
 
-**Rust-accelerated SQL splitting, with sqlparse-compatible parsing and formatting.**
+**Split large SQL scripts faster with a familiar Python API.**
 
 [![Python: >=3.10](https://img.shields.io/badge/Python-%3E%3D3.10-blue)](https://github.com/etnalubma/fast-sqlparse/blob/master/pyproject.toml)
 [![Reference: sqlparse 0.6.1](https://img.shields.io/badge/reference-sqlparse%200.6.1-blue)](https://github.com/etnalubma/fast-sqlparse/blob/master/COMPATIBILITY.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/etnalubma/fast-sqlparse/blob/master/LICENSE)
 
-`fast-sqlparse` splits SQL scripts, parses them into editable token trees, and
-formats SQL through a Python API and command-line tool. Rust accelerates statement
-splitting and a restricted flat-SELECT formatting bundle; the package runs
-independently of upstream sqlparse. Its behavioral
-reference is **sqlparse 0.6.1**.
+`fast-sqlparse` uses Rust to split SQL scripts into statements for tools such as
+database migrations and batch SQL processing. It also provides editable token
+trees, formatting, and a command-line formatter compatible with the supported
+`sqlparse 0.6.1` APIs. It runs without upstream `sqlparse` installed.
 
-The accepted Linux release benchmark measured a **27.27× geometric-mean split
-speedup** across all 12 frozen batches. This is a local, reduced-sampling result
-with pyperf instability warnings; see [benchmarks](#benchmarks) for context.
+**27.27× geometric-mean speedup for batch `split()`** versus `sqlparse 0.6.1`
+across 12 workloads on one Linux release build. See the
+[benchmark results](#benchmarks) for the individual workloads and measurement limits.
 
-[Installation](#installation) · [Examples](#quick-start) ·
+[Installation](#installation) · [Quick start](#quick-start) ·
 [Benchmarks](#benchmarks) · [Compatibility](#compatibility-and-status) ·
-[Development](#development) · [Documentation](#documentation)
-
-## Why use it?
-
-- **Faster batch splitting:** useful when splitting large SQL scripts is a
-  bottleneck in migration tooling, script processing, or SQL ingestion.
-- **A familiar API:** replace calls to `sqlparse.split()` with
-  `fast_sqlparse.split()`, keeping the same arguments and ordered list of strings.
-- **Compatibility first:** the pinned `sqlparse==0.6.1` reference defines input
-  handling, statement boundaries, errors, and quirks. Supported inputs or lexer
-  configurations outside the native path use the owned Python fallback.
-- **Evidence you can inspect:** frozen inputs, exact-output checks, routing
-  checks and upstream provenance are retained in the repository. Historical raw
-  reports containing private metadata are restricted; public readers cannot
-  independently inspect those captures. See [evidence access](docs/evidence-access.md).
-
-### Available operations
-
-| API or tool | Use | Implementation |
-| --- | --- | --- |
-| `split()` | Return a list of statement strings | Rust for default string inputs; Python compatibility fallback |
-| `parse()` | Return a tuple of grouped `Statement` trees | Hybrid: native scanning for eligible default strings; Python segmentation, grouping and trees |
-| `parsestream()` | Iterate lazily over grouped statements | Same hybrid path, preserving live lexer changes and Python compatibility routes |
-| `format()` | Change case, indentation, comments, and layout | Rust for the restricted flat-SELECT/reindent-uppercase bundle; Python otherwise |
-| `fast_sqlparse.lexer.tokenize()` / `Lexer` | Iterate over tokens and configure lexical rules | Python |
-| `fast-sqlformat` / `python -m fast_sqlparse` | Format SQL from files or stdin | Same guarded native/owned formatter dispatch |
-
-Mutable token trees, filters, grouping helpers, and a repository pre-commit hook
-are also available. Parsing uses a resumable native token cursor for exact strings
-with no encoding under the pristine default lexer. Supported non-string inputs,
-encodings, lone surrogates and customization retain Python compatibility routes.
-Parsing statement segmentation, grouping and public trees remain Python-owned.
-Formatting uses Rust only for the [accepted narrow boundary](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/milestone-3-rust-migration.md#frozen-115-production-boundary).
-The split speedup is separate from the [final formatter evidence](https://github.com/etnalubma/fast-sqlparse/blob/master/BENCHMARKS.md#final-guarded-formatter-outcome--2026-11-25).
+[Documentation](#documentation)
 
 ## Installation
 
-The initial accepted release target is Linux x86-64 with standard CPython
-3.10–3.14. macOS, Windows, PyPy and free-threaded CPython are not verified release
-targets. The `0.2.0rc1` prerelease is available on
-[PyPI](https://pypi.org/project/fast-sqlparse/0.2.0rc1/); install it with:
+Install the [0.2.0rc1 prerelease on PyPI](https://pypi.org/project/fast-sqlparse/0.2.0rc1/)
+using a prebuilt wheel for **Linux x86-64 with glibc 2.28 or newer** and
+**standard CPython 3.10–3.14**.
 
 ```bash
-python -m pip install --pre fast-sqlparse==0.2.0rc1
+python -m pip install --only-binary=:all: fast-sqlparse==0.2.0rc1
 ```
 
-`--pre` allows pip to select the prerelease. A compatible wheel avoids a local Rust
-build. When no compatible wheel is available, pip may build from the source
-distribution and requires a Rust toolchain; the project toolchain is pinned in
-[`rust-toolchain.toml`](https://github.com/etnalubma/fast-sqlparse/blob/master/rust-toolchain.toml).
-The published RC wheel is built from tag `v0.2.0rc1`. Changes merged after that tag
-are not present in its files. For example, the later native-split change reduced
-median peak process memory by 27.5–50.5% across three large scripts; its timing
-differences were inconclusive. See the source-bound
-[Issue #7 measurements](https://github.com/etnalubma/fast-sqlparse/blob/master/BENCHMARKS.md#issue-7-incremental-native-split--2026-12-08)
-and [release history](https://github.com/etnalubma/fast-sqlparse/releases) before
-attributing current-checkout improvements to the RC wheel.
-
-To build from a source checkout, Git and a Rust toolchain available through
-[rustup](https://rustup.rs/) are required:
-
-```bash
-git clone https://github.com/etnalubma/fast-sqlparse.git
-cd fast-sqlparse
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install .
-```
-
-Installation builds the Rust extension through Maturin. The package does not
-require upstream sqlparse at runtime; `sqlparse==0.6.1` remains the development
-and test oracle. Independent wheel and sdist installations are documented in the
-[S13 report](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/successor-s13-independence.md).
-The Linux x86-64 / CPython 3.10–3.14 wheel evidence is recorded in the
-[S14 report](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/successor-s14-linux-matrix.md).
-That evidence identifies its tested source revision; consult the reports for exact
-scope and limitations.
-The current prerelease build and archive audit commands are in the
-[distribution procedure](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/distributions.md); artifact creation does not
-publish to an index.
+The wheel needs no local Rust toolchain. For a source build, see
+[build from source](#build-from-source). The
+[release verification report](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/releasing.md#observed-production-launch--2026-12-07-utc)
+records the installed-wheel checks for all five Python versions.
 
 ## Quick start
 
-```python
-import fast_sqlparse
-
-statements = fast_sqlparse.split("SELECT 1; SELECT 2;")
-print(statements)
-# ['SELECT 1;', 'SELECT 2;']
-```
-
 ### Replace an existing split call
 
-```python
-from fast_sqlparse import split  # replaces: from sqlparse import split
-
-print(split("SELECT 1; SELECT 2;"))
-# ['SELECT 1;', 'SELECT 2;']
-```
-
-Since version `0.2.0`, split observes `fast_sqlparse.lexer.Lexer`, rather than
-upstream's lexer. Move lexer customizations to the `fast_sqlparse` namespace;
-upstream and successor token objects are not interchangeable. See the
-[split transition and migration guide](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/successor-s10-split-transition.md).
-
-### Remove trailing statement semicolons
+Change the import from `from sqlparse import split` to
+`from fast_sqlparse import split`. The signature stays
+`split(sql, encoding=None, strip_semicolon=False)` and the result is a
+`list[str]` in statement order.
 
 ```python
 from fast_sqlparse import split
 
-print(split("SELECT 1; SELECT 2;", strip_semicolon=True))
-# ['SELECT 1', 'SELECT 2']
-```
-
-### Preserve semicolons inside quoted text and handle Unicode
-
-```python
-from fast_sqlparse import split
-
-sql = "SELECT 'hello; world'; SELECT 'こんにちは';"
+sql = "SELECT 'hello; world'; SELECT 'café';"
 print(split(sql))
-# ["SELECT 'hello; world';", "SELECT 'こんにちは';"]
+# ["SELECT 'hello; world';", "SELECT 'café';"]
+
+print(split(sql, strip_semicolon=True))
+# ["SELECT 'hello; world'", "SELECT 'café'"]
 ```
 
-### Split encoded input through compatibility fallback
+Pass `encoding` for byte input. If you customize the lexer, move that setup to
+`fast_sqlparse.lexer`. See the
+[migration guide](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/successor-s10-split-transition.md)
+for configuration and import changes.
 
-```python
-from fast_sqlparse import split
+## Benchmarks
 
-sql = "SELECT 'café'; SELECT 2;".encode("utf-8")
-print(split(sql, encoding="utf-8"))
-# ["SELECT 'café';", 'SELECT 2;']
-```
+![Horizontal bar chart of batch split speedups across six SQL families and two script sizes. Speedups range from 18.40× to 34.30×, with a 27.27× overall geometric mean.](docs/assets/split-benchmark.png)
 
-The public signature is `split(sql, encoding=None, strip_semicolon=False)`.
-It returns a `list[str]`; `encoding` controls decoding for byte inputs, and
-`strip_semicolon=True` removes trailing statement semicolons.
+The chart compares complete public `split()` calls, including Python dispatch
+and Rust binding overhead. Each SQL family was measured at 1,000 and 10,000
+**script repetitions**. A single repetition can emit multiple statements.
+Every batch passed exact token and split output checks against `sqlparse 0.6.1`
+and used the native split route before timing.
+
+<details>
+<summary>Wall-clock means for 10,000 script repetitions</summary>
+
+| SQL family | sqlparse 0.6.1 | fast-sqlparse | Speedup |
+| --- | ---: | ---: | ---: |
+| Simple SELECTs | 1.319 s | 47.2 ms | 27.93× |
+| Joins | 3.303 s | 101.8 ms | 32.46× |
+| Nested subqueries | 3.279 s | 119.1 ms | 27.52× |
+| Comments and comment attachment | 1.915 s | 77.3 ms | 24.78× |
+| Unicode | 1.423 s | 52.1 ms | 27.35× |
+| Mixed procedural scripts | 11.939 s | 648.9 ms | 18.40× |
+
+</details>
+
+The November 11, 2026 benchmark used a release extension on an Intel Core
+i7-10875H with Linux x86-64, CPython 3.12.14, and Rust 1.99.1. All 24
+measurements emitted pyperf instability warnings under reduced sampling. The
+figures describe this local batch-splitting run. Speedups for short queries,
+parsing, and formatting require their own measurements.
+
+The benchmarked build predates the published `0.2.0rc1` wheel. The RC notes also
+document higher peak memory in a separate split comparison. The subsequent
+incremental splitter reduced median peak process memory by **27.5–50.5%** across
+three large scripts compared with its pre-change build. That improvement landed
+after the RC tag, and timing differences were inconclusive.
+
+[Full results and reproduction commands](https://github.com/etnalubma/fast-sqlparse/blob/master/BENCHMARKS.md#milestone-2-final-release-split-measurement--2026-11-11) ·
+[RC release notes](https://github.com/etnalubma/fast-sqlparse/releases/tag/v0.2.0rc1) ·
+[Later memory measurements](https://github.com/etnalubma/fast-sqlparse/blob/master/BENCHMARKS.md#issue-7-incremental-native-split--2026-12-08) ·
+[Historical raw data access](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/evidence-access.md#historical-source-reports)
+
+## Compatibility and status
+
+The behavioral reference is **`sqlparse 0.6.1`**. The recorded Linux x86-64
+acceptance builds and downstream checks provide these results.
+
+| Check | Observed result |
+| --- | --- |
+| Adapted upstream suite | 540 cases on each of CPython 3.10–3.14. On each interpreter, 537 passed, 2 were expected failures and 1 was an unexpected pass. |
+| Frozen benchmark inputs | 12/12 batches matched split output and token streams exactly, with native split routing throughout. |
+| Extended differential checks | 2,048 exact token comparisons and 4,096 exact native split comparisons. |
+| Published RC wheels | Installed API, CLI, and file-effect checks passed on all five target interpreters with no upstream dependency. |
+| Django script preparation | A post-RC source probe matched `prepare_sql_script()` output for three fixed scripts with Django 5.2.17. The probe used no database. |
+
+Ordinary Unicode strings under the default lexer use native splitting, including
+the tested comments and procedural SQL. Supported bytes and text streams,
+strings containing lone surrogates, and custom lexer configurations use the
+Python compatibility path. If you migrate code that works with tokens,
+exceptions, filters, or lexer state, update those imports together.
+`fast_sqlparse` and upstream maintain separate objects and configuration.
+
+The verified release scope is standard CPython on Linux x86-64. macOS, Windows,
+PyPy, and free-threaded CPython remain outside that scope. Concurrent lexer
+mutation and arbitrary monkeypatching are also outside the compatibility
+guarantee.
+
+[Compatibility ledger](https://github.com/etnalubma/fast-sqlparse/blob/master/COMPATIBILITY.md) ·
+[Supported APIs and extension contracts](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/sqlparse-successor-spec.md#compatibility-boundaries) ·
+[Linux acceptance report](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/successor-s15-acceptance.md) ·
+[Django probe](https://github.com/etnalubma/fast-sqlparse/blob/master/COMPATIBILITY.md#parsestream-continuation-and-cursor-routing--2026-12-11)
+
+## Usage
+
+### Available operations
+
+| API | Use |
+| --- | --- |
+| `split()` | Get an ordered list of statement strings. |
+| `parse()` | Get a tuple of grouped, editable `Statement` trees. |
+| `parsestream()` | Iterate lazily over grouped statements from a string or text stream. |
+| `format()` | Change keyword case, indentation, comments, or layout. |
+| `fast_sqlparse.lexer.tokenize()` / `Lexer` | Iterate over lexical tokens or configure lexer rules. |
+| `fast-sqlformat` / `python -m fast_sqlparse` | Format SQL from files or stdin. |
 
 ### Parse statements and format SQL
 
@@ -169,38 +156,11 @@ print(fast_sqlparse.format("select id from users;", keyword_case="upper"))
 # SELECT id FROM users;
 ```
 
-`parse(sql, encoding=None)` returns a tuple of grouped `Statement` objects.
-Use `parsestream(stream, encoding=None)` for a lazy statement iterator over a
-string or text stream. `format(sql, encoding=None, **options)` returns a string.
-
-The complete grouping pipeline automatically uses a guarded **14-pass native
-expression/identifier cluster**, retaining Python-owned mutable trees. Unsupported
-trees, customized grouping behavior and nondefault limits use owned execution.
-The other 11 passes, statement segmentation and public direct-pass grouping remain
-Python. This is partial native parsing; see the
-[verified boundary and acceptance](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/milestone-3-rust-migration.md#issue-114-final-grouping-outcome--2026-12-03).
-The subsequent [mutable-marker final outcome](docs/milestone-3-rust-migration.md#mutable-marker-final-outcome--2026-12-05)
-verifies the repaired source's local gate, five-version installed artifacts and
-numerical/RSS gates with ADR 0005 control variance accepted; the strict verdict
-remains inconclusive. The slice is unreleased.
-
-Native formatting is automatic for eligible ASCII flat SELECTs with
-`reindent=True, keyword_case="upper"`, default normalized options, a pristine
-default lexer/pipeline and default grouping limits. For example:
-
-```python
-print(fast_sqlparse.format(
-    "select id from items where id=1;", reindent=True, keyword_case="upper"
-))
-# SELECT id
-# FROM items
-# WHERE id=1;
-```
-
-The recognized shape is `SELECT columns FROM table [bare_alias] WHERE name=integer`;
-the [exact grammar and input/option restrictions](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/milestone-3-rust-migration.md#frozen-115-production-boundary)
-also specify permitted column expressions and multi-statement separators. Other
-supported SQL/options/inputs and custom configurations use owned Python formatting.
+See the
+[parsing and formatting implementation notes](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/milestone-3-rust-migration.md#reading-paths)
+for native routing, including guarded grouping and the narrow flat-SELECT
+formatter. The [changelog](https://github.com/etnalubma/fast-sqlparse/blob/master/CHANGELOG.md)
+tracks changes made since the published RC.
 
 ### Format SQL from the command line
 
@@ -221,85 +181,6 @@ show a working configuration pinned to an existing commit. The hook selects SQL
 files and defaults to `--in-place --reindent`. A clean installation from the
 repository hook has been verified on Linux/CPython 3.13.
 
-## Benchmarks
-
-The accepted [Milestone 2 release measurement](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/successor-s15-acceptance.md)
-timed complete public `split()` calls, including Python dispatch and Rust binding
-overhead. The frozen workload covers six SQL families at 1,000 and 10,000
-**script repetitions** each. Below are the 10,000-repetition results, rounded
-from the recorded means:
-
-| SQL family | sqlparse 0.6.1 | fast-sqlparse | Speedup |
-| --- | ---: | ---: | ---: |
-| Simple SELECTs | 1.319 s | 47.2 ms | 27.93× |
-| Joins | 3.303 s | 101.8 ms | 32.46× |
-| Nested subqueries | 3.279 s | 119.1 ms | 27.52× |
-| Comments and comment attachment | 1.915 s | 77.3 ms | 24.78× |
-| Unicode | 1.423 s | 52.1 ms | 27.35× |
-| Mixed procedural scripts | 11.939 s | 648.9 ms | 18.40× |
-
-**Across all 12 cases: 27.27× equally weighted geometric-mean speedup.**
-Every case passed exact token/split and native-routing checks before timing.
-Script repetitions are not necessarily returned statement counts; comment and
-procedural scripts emit multiple statements per repetition.
-
-Measured on an Intel Core i7-10875H, Linux x86-64, CPython 3.12.14, Rust 1.99.1,
-with a release extension and pyperf's reduced 6-process × 3-value protocol.
-All 24 measurements emitted instability warnings; the maintainer accepted the
-complete result as meeting the numeric 3× criterion. These are local, host-noisy
-measurements, not a stable high-precision estimate or cross-machine guarantee.
-
-In the older local assessment, short-input public-call means were about
-**26–31 µs**; the batch speedup should not be applied to tiny queries. In a separate isolated-process
-comparison, median lifetime peak RSS was **39.99 MiB native vs 23.21 MiB
-reference**, including interpreter/import state. The native call retains the GIL.
-
-The separate [final guarded-formatter evaluation](https://github.com/etnalubma/fast-sqlparse/blob/master/BENCHMARKS.md#final-guarded-formatter-outcome--2026-11-25)
-on Linux/CPython 3.13 measured final-dispatch / forced-owned family ratios of
-**0.1650 / 0.1656** for multi-statement and **0.0470 / 0.0475** for wide-statement
-in two opposite-order runs. All frozen family members, including owned-routed
-ones, remain included; all regression, control-quality and meaningful-RSS gates
-pass. These compare the narrow slice with this package's owned formatter, not
-upstream or general formatting. Installed correctness passes CPython 3.10–3.14;
-the changes are unreleased and Milestone 3 remains partial.
-
-Each stable release also publishes a compact, sanitized benchmark report tied to
-the exact Linux CPython 3.12 wheel. It contains public inputs, raw timing samples,
-machine/runtime details, exact-output checks and observed routes for short split,
-batch split, first `parsestream()` yield, a fully consumed stream and complete
-`parse()`. The measurement command and interpretation gates are in the
-[release procedure](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/releasing.md#public-installed-wheel-benchmark).
-
-See [all results and interpretation](https://github.com/etnalubma/fast-sqlparse/blob/master/BENCHMARKS.md),
-[raw release timing data (restricted)](docs/evidence-access.md#historical-source-reports), and
-[reproduction instructions](https://github.com/etnalubma/fast-sqlparse/blob/master/benchmarks/README.md).
-
-## Compatibility and status
-
-**Milestone 2 is accepted for Linux x86-64 / CPython 3.10–3.14** on the recorded
-source revision. The [final acceptance report](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/successor-s15-acceptance.md)
-and [Linux matrix report](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/successor-s14-linux-matrix.md) record:
-
-| Check | Observed result |
-| --- | --- |
-| Adapted sqlparse 0.6.1 suite | All 540 cases on each of five interpreters: 537 passed, 2 xfailed, 1 xpassed |
-| Frozen acceptance corpus | 12/12 exact split outputs and token streams; all native |
-| Extended verification | 2,048 exact token checks and 4,096 exact native splits |
-| Stable-configuration concurrency | 256 exact native calls across 8 threads |
-| Installed Linux wheels | No-upstream probes, coexistence, hook/file effects, and attribution audits passed on all five interpreters |
-
-Ordinary UTF-8-representable strings under the default lexer route natively,
-including comments, Unicode, procedural SQL, and malformed SQL. Supported
-non-string inputs (such as bytes and text streams), lone-surrogate strings, and
-custom lexer configurations use compatibility fallback. Concurrent lexer
-mutation and arbitrary monkeypatching are outside the current guarantee.
-
-These are finite checks, not a universal compatibility claim or transparent
-upstream object interchangeability. macOS/Windows successor support, PyPy, and
-free-threaded CPython are outside this accepted Linux scope. Milestone 1's
-independent cross-platform gate remains incomplete; see its
-[completion specification](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/milestone-1-completion-spec.md).
-
 ## Documentation
 
 - [Task-oriented documentation index](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/README.md): contracts, development,
@@ -316,6 +197,26 @@ independent cross-platform gate remains incomplete; see its
 - [Architecture decisions](https://github.com/etnalubma/fast-sqlparse/tree/master/docs/adr) and [project terminology](https://github.com/etnalubma/fast-sqlparse/blob/master/GLOSSARY.md)
 
 ## Development
+
+### Build from source
+
+Install Git and the Rust toolchain through [rustup](https://rustup.rs/), then build
+the extension via Maturin.
+
+```bash
+git clone https://github.com/etnalubma/fast-sqlparse.git
+cd fast-sqlparse
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+```
+
+The Rust version is pinned in
+[`rust-toolchain.toml`](https://github.com/etnalubma/fast-sqlparse/blob/master/rust-toolchain.toml).
+See the [distribution procedure](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/distributions.md)
+for building and auditing wheels and source archives.
+
+### Local development checks
 
 ```bash
 uv sync --locked --no-install-project
@@ -352,48 +253,14 @@ and recent commits. It prints all sections and returns failure if any inspection
 well as staged and unstaged changes. Git does not include untracked files in these
 diffs; stage intended new files before the final check. Use a locally available base.
 
-### Orca worktree lifecycle
-
-`orca.yaml` runs `scripts/worktree_lifecycle.py setup` when Orca prepares a
-worktree. This creates that checkout's locked `.venv` with
-`uv sync --locked --no-install-project`; it does not build the native extension
-or install global Rust helper tools. The native extension is built by
-`scripts/dev.py native-test` or `scripts/dev.py check` when required.
-
-Before removing a worktree, stop its agents and terminals through Orca, then run
-the archive hook:
-
-```bash
-orca worktree rm --worktree <selector> --run-hooks
-```
-
-The archive script refuses to proceed if Git reports tracked or untracked
-changes. For a clean worktree it removes only its `.venv/` and `target/`
-directories; shared Cargo caches and source files are retained. A failed hook
-blocks removal. Do not add `--force` or
-`--allow-failed-archive-hook` to the normal removal flow.
-
 Full compatibility and release/performance evidence use the separate
 [acceptance workflow](https://github.com/etnalubma/fast-sqlparse/blob/master/benchmarks/README.md). The local gate includes strict native
 acceptance; performance and broader platform acceptance require separate evidence.
 
-The Rust toolchain is pinned in `rust-toolchain.toml`. See
-[repository safeguards](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/repository-safeguards.md) for CI, dependency audits,
-secret scanning, and repository contribution safeguards.
-
-Enable local staged-content and dependency security checks with:
-
-```bash
-git config core.hooksPath .githooks
-```
-
-The hook requires Gitleaks 8.30.1; Python and Rust dependency audits also require
-`uv` and `cargo-audit` when their dependency files are staged. CI runs automatically
-on pull requests and pushes to `master`; manually dispatch CI before release to run
-the full Linux CPython 3.10–3.14 matrix. The complete security workflow runs weekly
-and can also be manually dispatched as part of release preparation. See
-[repository safeguards](docs/repository-safeguards.md) for the required hosted-run
-evidence and remaining platform boundaries.
+See the [contributor guide](https://github.com/etnalubma/fast-sqlparse/blob/master/CONTRIBUTING.md#orca-worktree-lifecycle)
+for Orca worktree setup and cleanup, and
+[repository safeguards](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/repository-safeguards.md)
+for CI, local security hooks, dependency audits, and release checks.
 
 ## Architecture
 
