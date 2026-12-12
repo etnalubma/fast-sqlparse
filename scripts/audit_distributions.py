@@ -16,7 +16,7 @@ NOTICES = (
     "benchmarks/successor-reference-0.6.1/upstream/LICENSE",
     "benchmarks/successor-reference-0.6.1/upstream/AUTHORS",
 )
-RELEASE_VERSION = "0.2.0rc1"
+RELEASE_VERSION = "0.2.0"
 SDIST_BUILD_INPUTS = (
     "pyproject.toml",
     "Cargo.toml",

@@ -7,7 +7,7 @@ from scripts import audit_distributions
 
 def test_audit_does_not_allow_version_override_to_bypass_project_validation():
     with pytest.raises(ValueError, match="does not match configured release version"):
-        audit_distributions.audit(Path("missing.whl"), expected_version="0.2.0")
+        audit_distributions.audit(Path("missing.whl"), expected_version="0.2.0rc1")
 
 
 @pytest.mark.parametrize(

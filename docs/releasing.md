@@ -2,11 +2,10 @@
 
 > Publication projection: historical paths/links are presentation-normalized; restricted originals remain private. This is not a new execution or byte-identical capture.
 
-Issue [#134](evidence-access.md#historical-development-records) targets
-`0.2.0rc1`: exactly five standard, interpreter-specific CPython 3.10–3.14
-Linux x86-64 wheels and one sdist. The portable baseline is **manylinux_2_28**
-(glibc 2.28). Python, Cargo (`0.2.0-rc.1`) and both committed lockfiles must
-agree. Existing CI and Security release-preparation runs remain separate
+The stable release target is `0.2.0`: exactly five standard,
+interpreter-specific CPython 3.10–3.14 Linux x86-64 wheels and one sdist.
+The portable baseline is **manylinux_2_28** (glibc 2.28). Python, Cargo and
+both committed lockfiles must agree. CI and Security runs remain separate
 prerequisites; record their source SHA and actual outcomes using
 [repository safeguards](repository-safeguards.md).
 
@@ -27,16 +26,16 @@ under ignored `reports/evidence/`:
 ```bash
 SOURCE_SHA="$(git rev-parse HEAD)"
 .venv/bin/python scripts/release.py validate \
-  --version 0.2.0rc1 --source-sha "$SOURCE_SHA"
+  --version 0.2.0 --source-sha "$SOURCE_SHA"
 .venv/bin/python scripts/release.py dry-run \
-  --version 0.2.0rc1 --source-sha "$SOURCE_SHA" \
+  --version 0.2.0 --source-sha "$SOURCE_SHA" \
   --output reports/evidence/release-dry-run-new
-.venv/bin/python scripts/release.py verify --version 0.2.0rc1 \
+.venv/bin/python scripts/release.py verify --version 0.2.0 \
   --dist reports/evidence/release-dry-run-new/dist \
   --manifest reports/evidence/release-dry-run-new/evidence/inventory.json
 ```
 
-Optional `--tag v0.2.0rc1` must identify an existing tag at the requested full
+Optional `--tag v0.2.0` must identify an existing tag at the requested full
 40-character commit SHA. Neither command creates a tag. A dirty source or reused
 output destination fails. `--source-dir /absolute/path/to/clean-checkout` permits
 testing committed source with an external candidate coordinator; the report
@@ -88,7 +87,7 @@ revision. The default mode is **dry-run** and remains upload-free:
 
 ```bash
 gh workflow run release.yml --repo etnalubma/fast-sqlparse --ref <branch-or-tag> \
-  -f mode=dry-run -f version=0.2.0rc1 -f source_sha=<full-workflow-commit-sha>
+  -f mode=dry-run -f version=0.2.0 -f source_sha=<full-workflow-commit-sha>
 ```
 
 Checkout uses the dispatch revision and rejects a different `source_sha`. Inputs
@@ -111,7 +110,7 @@ not turn the failed job green. Never regenerate an inventory to conceal changes.
 
 ## TestPyPI rehearsal
 
-This workflow is deliberately constrained to the Linux-first `0.2.0rc1` launch.
+This workflow revision is constrained to the Linux-first stable `0.2.0` release.
 Implementation and successful local tests are not evidence of a completed index
 upload. The procedure below requires the merged workflow and fresh hosted runs.
 
@@ -120,7 +119,7 @@ upload. The procedure below requires the merged workflow and fresh hosted runs.
 1. Merge the reviewed workflow/tooling changes through the protected default branch.
    Reconcile the final source with distribution/support documentation. Prepare its
    locked development environment and run `.venv/bin/python scripts/dev.py check`.
-2. Obtain explicit maintainer authorization before creating `v0.2.0rc1` at the
+2. Obtain explicit maintainer authorization before creating `v0.2.0` at the
    final full source SHA. Tag protection prohibits updating/deleting it; do not
    tag an implementation draft or create the tag merely for a probe.
 3. On that source, manually dispatch `ci.yml` for the full five-interpreter matrix
@@ -133,7 +132,10 @@ upload. The procedure below requires the merged workflow and fresh hosted runs.
    or `.github/workflows/` prefix. Account ownership/2FA and pending registration
    are distinct from successful upload/name acceptance. No API-token secret is used.
 
-Both environments should permit only tag `v0.2.0rc1`, not a branch with that name.
+Before rehearsal, replace the RC deployment rule in each environment with an
+exact **tag** rule for `v0.2.0`, and verify the tag is covered by repository
+protection. Do not allow a branch with that name or a wildcard tag rule in either
+environment.
 Verify deployment-time enforcement; saved settings alone are insufficient. Record
 administrator bypass and reviewer settings. The workflow additionally requires the
 canonical repository ID, manual dispatch by the maintainer (including reruns),
@@ -145,9 +147,9 @@ protected exact tag, and matching source/workflow SHA and workflow path. An inpu
 After the tag and TestPyPI rehearsal are authorized:
 
 ```bash
-gh workflow run release.yml --repo etnalubma/fast-sqlparse --ref v0.2.0rc1 \
-  -f mode=testpypi -f version=0.2.0rc1 -f source_sha=<full-tagged-source-sha> \
-  -f tag=v0.2.0rc1
+gh workflow run release.yml --repo etnalubma/fast-sqlparse --ref v0.2.0 \
+  -f mode=testpypi -f version=0.2.0 -f source_sha=<full-tagged-source-sha> \
+  -f tag=v0.2.0
 ```
 
 The unprivileged build job runs the complete portable acceptance described above.
@@ -199,11 +201,11 @@ failed-run evidence is rejected; there is no “latest successful” lookup.
 Only after explicit maintainer authorization for production publication:
 
 ```bash
-gh workflow run release.yml --repo etnalubma/fast-sqlparse --ref v0.2.0rc1 \
-  -f mode=pypi -f version=0.2.0rc1 -f source_sha=<full-tagged-source-sha> \
-  -f tag=v0.2.0rc1 -f source_run_id=<successful-TestPyPI-run-id> \
+gh workflow run release.yml --repo etnalubma/fast-sqlparse --ref v0.2.0 \
+  -f mode=pypi -f version=0.2.0 -f source_sha=<full-tagged-source-sha> \
+  -f tag=v0.2.0 -f source_run_id=<successful-TestPyPI-run-id> \
   -f source_run_attempt=<exact-attempt> \
-  -f production_confirmation='publish fast-sqlparse 0.2.0rc1 to PyPI'
+  -f production_confirmation='publish fast-sqlparse 0.2.0 to PyPI'
 ```
 
 The confirmation is a deliberate operator input, not a secret or independent
@@ -255,13 +257,36 @@ maintainer-operated launch actions.
 
 ## Later stable releases
 
-Stable `0.2.0` is not automatic promotion of RC filenames. Review RC feedback and
-regressions, decide support/known-limitations disposition, update Python/Cargo
-versions and both lockfiles, and deliberately extend the launch-specific tooling
-and exact environment-tag policies. Build a fresh newly versioned six-file set,
-repeat local/hosted/source and installed-artifact gates, rehearse on TestPyPI, then
-obtain the stable tag/publication authorization. Keep compatibility, platform and
-performance claims bounded to the evidence for that new source and artifact set.
+Stable `0.2.0` needs a fresh six-file build from the final merged revision. Run
+the local gate, full hosted CI (including the pinned Django SQL-script check),
+Security, and the upload-free installed-artifact rehearsal on that revision.
+Review release feedback and remaining limitations. Confirm the exact environment
+tag rules and obtain authorization for the stable tag before rehearsing on
+TestPyPI. Production publication is separately authorized and uses the verified
+TestPyPI bytes. Keep compatibility, platform, and performance claims tied to the
+source and artifacts actually checked.
+
+### Post-RC readiness check — 2026-12-08
+
+The merged source at `2a722c596ddb0323c08f12e42bd915156d9925a1` includes
+the two consumer-workflow tests and incremental native splitting. No open
+issues or issue comments were present on the public tracker at review time.
+The memory reduction does not introduce an input or work budget; the
+[caller input-limit guidance](../MAINTENANCE.md) still applies.
+
+- `.venv/bin/python scripts/dev.py check` passed: 1,585 Python tests,
+  17 Rust tests, and 12/12 strict frozen native batches.
+- [Manual CI](https://github.com/etnalubma/fast-sqlparse/actions/runs/48065393726)
+  passed on Linux x86-64 / CPython 3.10–3.14, and
+  [Security](https://github.com/etnalubma/fast-sqlparse/actions/runs/48065394899)
+  passed on the same source.
+- The [upload-free release rehearsal](https://github.com/etnalubma/fast-sqlparse/actions/runs/48065397084)
+  passed all 78 recorded steps, including installed checks on five manylinux
+  wheels and an isolated sdist rebuild. The downloaded bundle matched all six
+  distribution hashes and the verification report's evidence hashes.
+
+This historical check used `0.2.0rc1` metadata and predates the `parsestream()`
+continuation fix and Django CI job. It does not satisfy the stable release gates.
 
 ### Public installed-wheel benchmark
 

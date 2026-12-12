@@ -23,16 +23,16 @@ def context():
             "GITHUB_REPOSITORY": publish.REPOSITORY,
             "GITHUB_REPOSITORY_ID": publish.REPOSITORY_ID,
             "GITHUB_SHA": sha, "GITHUB_WORKFLOW_SHA": sha,
-            "GITHUB_REF": "refs/tags/v0.2.0rc1", "GITHUB_REF_PROTECTED": "true",
+            "GITHUB_REF": "refs/tags/v0.2.0", "GITHUB_REF_PROTECTED": "true",
             "GITHUB_WORKFLOW_REF": (f"{publish.REPOSITORY}/{publish.WORKFLOW}"
-                                    "@refs/tags/v0.2.0rc1"),
+                                    "@refs/tags/v0.2.0"),
             "GITHUB_ACTOR": "etnalubma", "GITHUB_RUN_ID": "100",
             "GITHUB_TRIGGERING_ACTOR": "etnalubma",
             "GITHUB_RUN_ATTEMPT": "1"}
 
 
 def dispatch(context, mode="testpypi", **overrides):
-    arguments = {"mode": mode, "sha": "a" * 40, "tag": "v0.2.0rc1", "source_run": "",
+    arguments = {"mode": mode, "sha": "a" * 40, "tag": "v0.2.0", "source_run": "",
                  "attempt": "", "recover": False, "confirmation": "", "env": context}
     arguments.update(overrides)
     return publish.dispatch(**arguments)
@@ -42,6 +42,9 @@ def test_dispatch_requires_deliberate_production_and_original_run(context):
     dispatch(context)
     with pytest.raises(ValueError, match="confirmation"):
         dispatch(context, mode="pypi", source_run="99", attempt="1")
+    with pytest.raises(ValueError, match="confirmation"):
+        dispatch(context, mode="pypi", source_run="99", attempt="1",
+                 confirmation="publish fast-sqlparse 0.2.0rc1 to PyPI")
     dispatch(context, mode="pypi", source_run="99", attempt="1",
              confirmation=publish.CONFIRMATION)
     with pytest.raises(ValueError, match="positive"):
@@ -57,11 +60,11 @@ def test_dispatch_requires_deliberate_production_and_original_run(context):
 @pytest.mark.parametrize(("field", "value"), [
     ("GITHUB_REPOSITORY", "someone/fork"), ("GITHUB_REPOSITORY_ID", "42"),
     ("GITHUB_EVENT_NAME", "pull_request"), ("GITHUB_SHA", "b" * 40),
-    ("GITHUB_WORKFLOW_SHA", "b" * 40), ("GITHUB_REF", "refs/heads/v0.2.0rc1"),
+    ("GITHUB_WORKFLOW_SHA", "b" * 40), ("GITHUB_REF", "refs/heads/v0.2.0"),
     ("GITHUB_REF_PROTECTED", "false"), ("GITHUB_ACTOR", "other-maintainer"),
     ("GITHUB_TRIGGERING_ACTOR", "other-maintainer"),
     ("GITHUB_WORKFLOW_REF", "etnalubma/fast-sqlparse/.github/workflows/other.yml"
-                            "@refs/tags/v0.2.0rc1"),
+                            "@refs/tags/v0.2.0"),
 ])
 def test_dispatch_rejects_wrong_execution_identity(context, field, value):
     context[field] = value
@@ -82,7 +85,7 @@ def bundle(tmp_path):
             archive.writestr(f"fast_sqlparse-{build.VERSION}.dist-info/WHEEL",
                              f"Tag: {tag}-{tag}-manylinux_2_28_x86_64\n")
     (dist / f"fast_sqlparse-{build.VERSION}.tar.gz").write_bytes(b"synthetic sdist")
-    identity = {"commit": "a" * 40, "version": build.VERSION, "tag": "v0.2.0rc1"}
+    identity = {"commit": "a" * 40, "version": build.VERSION, "tag": "v0.2.0"}
     inventory = build.artifact_inventory(dist, build.VERSION)
     build.write_json(evidence / "inventory.json", {
         "version": build.VERSION, "source": identity, "artifacts": inventory})
@@ -178,19 +181,20 @@ def imported_run():
     return {"id": 99, "repository": {"id": int(publish.REPOSITORY_ID)},
             "path": publish.WORKFLOW, "event": "workflow_dispatch",
             "head_sha": "a" * 40,
-            "head_branch": "v0.2.0rc1", "status": "completed", "run_attempt": 1,
+            "head_branch": "v0.2.0", "status": "completed", "run_attempt": 1,
             "actor": {"login": "etnalubma"}, "conclusion": "success"}
 
 
 def test_promotion_pins_run_attempt_and_artifact_ids(imported_run):
     artifacts = [{"id": 40, "name": "publish-input-99-1", "expired": False},
                  {"id": 41, "name": "testpypi-receipt-99-1", "expired": False}]
-    args = (artifacts, "pypi", "a" * 40, "v0.2.0rc1", "1")
+    args = (artifacts, "pypi", "a" * 40, "v0.2.0", "1")
     assert publish.imported_artifacts(imported_run, *args) == {
         "bundle_id": "40", "receipt_id": "41"}
     for field, value in (("head_sha", "b" * 40), ("run_attempt", 2),
                          ("conclusion", "failure"), ("path", "other.yml"),
-                         ("repository", {"id": 42}), ("head_branch", "master")):
+                         ("repository", {"id": 42}), ("head_branch", "master"),
+                         ("head_branch", "v0.2.0rc1")):
         with pytest.raises(ValueError):
             publish.imported_artifacts({**imported_run, field: value}, *args)
     artifacts[0]["expired"] = True
@@ -217,7 +221,7 @@ def test_dispatch_cli_resolves_requested_attempt_not_latest(
 
     monkeypatch.setattr(publish, "github", github)
     monkeypatch.setattr(sys, "argv", ["release_publish.py", "dispatch", "--mode",
-                        "pypi", "--source-sha", "a" * 40, "--tag", "v0.2.0rc1",
+                        "pypi", "--source-sha", "a" * 40, "--tag", "v0.2.0",
                         "--source-run", "99", "--source-attempt", "1",
                         "--confirmation", publish.CONFIRMATION])
     assert publish.main() == 0

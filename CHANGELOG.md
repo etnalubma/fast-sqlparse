@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Reduce peak memory for large native `split()` calls by consuming scanner
+  tokens incrementally. The public return type and semicolon handling are
+  unchanged. See the [benchmark results](BENCHMARKS.md#issue-7-incremental-native-split--2026-12-08).
+- Add end-to-end compatibility tests for SQL inspector HTML rendering and
+  grouping-error recovery, and for partial identifiers used by SQL shell
+  completion.
+
 - Resume owned lexer continuation for `parsestream()` on the original SQL at the
   saved character offset after a yielded statement. This preserves left context
   when callers change lexer regexes between iterations; exact flattened token
