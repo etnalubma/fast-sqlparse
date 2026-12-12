@@ -7,6 +7,7 @@ from io import StringIO
 
 import pytest
 from sqlparse import (
+    lexer as reference_lexer_module,
     parse as reference_parse,
     parsestream as reference_parsestream,
     tokens as reference_tokens,
@@ -211,6 +212,83 @@ def test_changed_keyword_does_not_reclassify_buffered_lookahead():
     ]
     assert route["tokens"]["native"] > 0
     assert route["tokens"]["owned"] > 0
+
+
+@pytest.mark.parametrize("first_statement", ["select 1;", "select 'é';"])
+def test_public_parsestream_continuation_keeps_regex_lookbehind_context(
+    monkeypatch, first_statement
+):
+    text = f"{first_statement} foo+bar;"
+    current = lexer.Lexer.get_default_instance()
+    reference_current = ReferenceLexer.get_default_instance()
+    sources = []
+    original_factory = fast_sqlparse._native_token_stream
+
+    def capture_source(value, encoding):
+        source = original_factory(value, encoding)
+        sources.append(source)
+        return source
+
+    monkeypatch.setattr(fast_sqlparse, "_native_token_stream", capture_source)
+    actual_stream = fast_sqlparse.parsestream(text)
+    expected_stream = reference_parsestream(text)
+
+    actual_first = next(actual_stream)
+    expected_first = next(expected_stream)
+    assert tree_shape(actual_first) == tree_shape(expected_first)
+    assert sources[-1].route_report()["tokens"]["native"] > 0
+
+    current.set_SQL_REGEX([(r"(?<=foo)\+", tokens.Keyword), *lexer.keywords.SQL_REGEX])
+    reference_current.set_SQL_REGEX(
+        [
+            (r"(?<=foo)\+", reference_tokens.Keyword),
+            *reference_lexer_module.keywords.SQL_REGEX,
+        ]
+    )
+
+    actual_second = next(actual_stream)
+    expected_second = next(expected_stream)
+    actual_pairs = [
+        (tuple(token.ttype), token.value) for token in actual_second.flatten()
+    ]
+    expected_pairs = [
+        (tuple(token.ttype), token.value) for token in expected_second.flatten()
+    ]
+
+    assert actual_pairs == expected_pairs
+    assert (tuple(tokens.Keyword), "+") in actual_pairs
+    assert sources[-1].route_report()["tokens"]["owned"] > 0
+    with pytest.raises(StopIteration):
+        next(actual_stream)
+    with pytest.raises(StopIteration):
+        next(expected_stream)
+
+
+def test_surrogate_input_falls_back_lazily_and_keeps_route(monkeypatch):
+    text = "SELECT '\ud800'; SELECT 2;"
+    sources = []
+    original_factory = fast_sqlparse._native_token_stream
+
+    def capture_source(value, encoding):
+        source = original_factory(value, encoding)
+        sources.append(source)
+        return source
+
+    monkeypatch.setattr(fast_sqlparse, "_native_token_stream", capture_source)
+    stream = fast_sqlparse.parsestream(text)
+    assert sources == []
+
+    actual = tuple(stream)
+    expected = reference_parse(text)
+    assert [tree_shape(statement) for statement in actual] == [
+        tree_shape(statement) for statement in expected
+    ]
+    assert len(sources) == 1
+    route = sources[0].route_report()
+    assert route["backend"] == "owned"
+    assert route["tokens"]["native"] == 0
+    assert route["tokens"]["owned"] > 0
+    assert fast_sqlparse._parse_route("parsestream", text)["backend"] == "owned"
 
 
 @pytest.mark.parametrize(

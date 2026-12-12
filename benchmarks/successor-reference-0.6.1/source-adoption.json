@@ -31,10 +31,10 @@
   "schema": 1,
   "source_mapping": [
     {
-      "local_modifications": "Added owned parse, format, split transition and S11 CLI/module exports; retains owned compatibility execution and enables guarded native flat-SELECT formatting after the isolated formatter investment GO, with strict normalized-option, lexer-instance, pipeline-callback and grouping-limit boundaries. S13 restores the upstream notice and exposes the installed successor distribution version. M3-A adds resumable native scanner token delivery for eligible parse/parsestream calls while preserving Python segmentation/grouping and owned fallback; M3-D adds per-operation parse/parsestream stage-route diagnostics. Issue #113 adds disabled private statement-batch selection for investigation.",
+      "local_modifications": "Added owned parse, format, split transition and S11 CLI/module exports; retains owned compatibility execution and enables guarded native flat-SELECT formatting after the isolated formatter investment GO, with strict normalized-option, lexer-instance, pipeline-callback and grouping-limit boundaries. S13 restores the upstream notice and exposes the installed successor distribution version. M3-A adds resumable native scanner token delivery for eligible parse/parsestream calls while preserving Python segmentation/grouping and owned fallback; M3-D adds per-operation parse/parsestream stage-route diagnostics. Issue #113 adds disabled private statement-batch selection for investigation. A 2026-12-11 regression fix resumes the owned lexer on the full source at the saved character offset after yielded parsestream statements, preserving contextual regex matching after live lexer changes.",
       "notice": "BSD-3-Clause attribution; retain copyright/license notice in adopted file",
       "owned_path": "python/fast_sqlparse/__init__.py",
-      "owned_sha256": "b3e454e76067bba9c5caf3820c7224f6fef739d1575259e9b05c01f2506ff83c",
+      "owned_sha256": "6ec100db97b1c4d533bb21826ef1f6931d0e9731ea2c5a60d30d4420d2bb0fd2",
       "reference_path": "sqlparse/__init__.py",
       "reference_sha256": "64510252a1dbc3fac769521b1de2c007c9b9e9906229e4090ca036abdafafefc"
     },

@@ -9,6 +9,14 @@
   grouping-error recovery, and for partial identifiers used by SQL shell
   completion.
 
+- Resume owned lexer continuation for `parsestream()` on the original SQL at the
+  saved character offset after a yielded statement. This preserves left context
+  when callers change lexer regexes between iterations; exact flattened token
+  types and values are checked against `sqlparse==0.6.1`.
+- Add a pinned Django 5.2.17 `prepare_sql_script()` compatibility job that compares
+  upstream and candidate output and records actual split/format candidate routes.
+  Add a sanitized installed-wheel release benchmark with raw samples and wheel
+  hash, covering short/batch split, first yield, full stream and complete parse.
 - Repair the automatic grouping guard for in-place changes to list-valued markers
   such as `TypedLiteral.M_OPEN`, preserving owned execution for customized markers
   and native execution after restoration. The repaired final source passes the

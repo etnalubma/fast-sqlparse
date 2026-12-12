@@ -12,6 +12,7 @@ checkpoint describe that checkpoint, not a fresh test of this checkout.
 
 | Question | Read |
 | --- | --- |
+| `parsestream()` lexer continuation and lazy surrogate fallback | [Continuation and cursor routing](#parsestream-continuation-and-cursor-routing--2026-12-11) |
 | Shared public-token and native-segmentation prototype | [Issue #113](#shared-token-pipeline-prototype) |
 | Narrow formatter candidate acceptance | [Flat-SELECT candidate](#flat-select-formatter-candidate); fresh investment GO, production rollout separate |
 | What behavior is required? | [Successor deliverables](docs/sqlparse-successor-spec.md#required-deliverables), assigned milestone contract |
@@ -25,6 +26,34 @@ checkpoint describe that checkpoint, not a fresh test of this checkout.
 | How do I verify a change? | [Compatibility evidence skill](.agents/skills/sqlparse-compatibility-evidence/SKILL.md) |
 
 ## Current evidence
+
+### `parsestream()` continuation and cursor routing — 2026-12-11
+
+The public `parsestream()` path now resumes a changed owned lexer on the original
+SQL string at the saved character offset. The regression changes `SQL_REGEX`
+between yielded statements and classifies `+` with `(?<=foo)\+`; exact flattened
+token types and values match `sqlparse==0.6.1`, including an input with multibyte
+text before the continuation point. The observed route uses the native cursor for
+the first statement and owned Python scanning after the lexer change.
+
+Lone-surrogate inputs continue to select the owned route before cursor
+construction, and `_parse_route()` reports that route. A candidate that deferred
+this scan to native cursor construction was not retained after a repeated timing
+capture exceeded the 5% baseline-control drift limit; see the local
+[investment result](BENCHMARKS.md#local-cpython-312-candidate-benchmark-and-scan-experiment--2026-12-11).
+The focused rebuilt-native command
+`.venv/bin/python scripts/dev.py native-test tests/test_m3a_token_delivery.py -q`
+passes **28 tests** on Linux x86-64 / CPython 3.13.15. These checks cover public
+continuation and exact lazy fallback; they are local source checks, not a
+cross-version acceptance matrix.
+
+The downstream probe `benchmarks.django_sql_script` also passes when run on CPython
+3.12.14 with Django 5.2.17 and sqlparse 0.6.1. Its three
+fixed SQL scripts produce exact ordered split and `prepare_sql_script()` results;
+the consumer's imported candidate receives **3 native split calls** and **8 owned
+format calls**. The probe uses no database and is narrower than Django's full
+backend suite. The rejected scan experiment and release-wheel benchmark workflow are
+recorded separately in [BENCHMARKS](BENCHMARKS.md#local-cpython-312-candidate-benchmark-and-scan-experiment--2026-12-11).
 
 ### Incremental native split — 2026-12-08
 

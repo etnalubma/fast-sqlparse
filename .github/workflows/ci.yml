@@ -104,10 +104,36 @@ jobs:
             --wheel "$1" --work-dir "$PWD" --output "$PWD/formatter-probe.json" \
             --reference
 
+  downstream-django:
+    name: Django SQL script compatibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.12.5'
+      - name: Isolate Rust homes to this runner job
+        run: printf 'CARGO_HOME=%s/cargo\nRUSTUP_HOME=%s/rustup\n' "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        with:
+          toolchain: '1.99.1'
+      - run: uv sync --locked --no-install-project
+      - run: uv run --locked --no-sync maturin develop --locked
+      - name: Install pinned downstream and reference versions
+        run: uv pip install --python .venv/bin/python 'Django==5.2.17' 'sqlparse==0.6.1'
+      - name: Compare Django prepare_sql_script and record candidate routes
+        run: .venv/bin/python -m benchmarks.django_sql_script
+
   ci:
     name: CI passed
     if: ${{ always() }}
-    needs: [lint, test]
+    needs: [lint, test, downstream-django]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -118,4 +144,5 @@ jobs:
         env:
           LINT_RESULT: ${{ needs.lint.result }}
           TEST_RESULT: ${{ needs.test.result }}
+          DOWNSTREAM_RESULT: ${{ needs.downstream-django.result }}
         run: bash scripts/ci_aggregate.sh
