@@ -21,7 +21,7 @@ except ModuleNotFoundError:  # Python 3.10 development/test environment
     import tomli as tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.2.0rc1"
+VERSION = "0.2.0"
 VERSIONS = ("3.10", "3.11", "3.12", "3.13", "3.14")
 IMAGE = (
     "quay.io/pypa/manylinux_2_28_x86_64@sha256:"
@@ -50,11 +50,10 @@ def source_identity(root: Path, version: str, sha: str, tag: str = "") -> dict:
     cargo = tomllib.loads((root / "Cargo.toml").read_text())
     cargo_lock = tomllib.loads((root / "Cargo.lock").read_text())
     uv_lock = tomllib.loads((root / "uv.lock").read_text())
-    cargo_version = "0.2.0-rc.1"
     if (version != VERSION or project["project"]["version"] != version
-            or cargo["package"]["version"] != cargo_version
+            or cargo["package"]["version"] != version
             or [p["version"] for p in cargo_lock["package"]
-                if p["name"] == "fast-sqlparse"] != [cargo_version]
+                if p["name"] == "fast-sqlparse"] != [version]
             or [p["version"] for p in uv_lock["package"]
                 if p["name"] == "fast-sqlparse"] != [version]):
         raise ValueError("release version mismatch in input, manifests or lockfiles")

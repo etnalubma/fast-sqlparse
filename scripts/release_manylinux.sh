@@ -32,7 +32,7 @@ for tag in cp310 cp311 cp312 cp313 cp314; do
     python="/opt/python/$tag-$tag/bin/python"
     "$python" -m venv "/tmp/baseline-$tag"
     python="/tmp/baseline-$tag/bin/python"
-    wheel="/out/dist/fast_sqlparse-0.2.0rc1-$tag-$tag-manylinux_2_28_x86_64.whl"
+    wheel="/out/dist/fast_sqlparse-0.2.0-$tag-$tag-manylinux_2_28_x86_64.whl"
     "$python" -m pip install --no-deps "$wheel"
     "$python" --version
     "$python" /tmp/source/scripts/probe_no_upstream.py

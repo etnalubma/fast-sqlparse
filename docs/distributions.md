@@ -2,7 +2,7 @@
 
 > Publication projection: historical paths/links are presentation-normalized; restricted originals remain private. This is not a new execution or byte-identical capture.
 
-The prerelease target is `0.2.0rc1` (Cargo SemVer `0.2.0-rc.1`). The Python
+The stable release target is `0.2.0` for both Python and Cargo. The Python
 project version is the source for archive metadata; `scripts/audit_distributions.py`
 checks that Cargo and Python versions agree before auditing artifacts. This
 procedure builds artifacts only; it does not publish them or create a release tag.
@@ -33,7 +33,7 @@ must load the installed native extension without adding sqlparse as a runtime
 dependency. Installing the sdist must build a wheel in its isolated build
 environment. The established five-interpreter Linux matrix is documented in
 [S14](successor-s14-linux-matrix.md); its historical results do not attest a newly
-built prerelease. Release-wide installed checks and portable manylinux builds use
+built release. Release-wide installed checks and portable manylinux builds use
 the [upload-free release workflow](releasing.md), which verifies and retains the
 complete six-file inventory and same-run evidence.
 
