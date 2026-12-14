@@ -11,7 +11,7 @@ verification are tracked in [issue #136](docs/evidence-access.md#historical-deve
 If the private form is unavailable, do not publish exploit details or use a public
 issue; wait until the private route is available.
 
-The policy covers the currently supported release, **0.2.0rc1**, and subsequent
+The policy covers the currently supported release, **0.2.0**, and subsequent
 releases as their support status is stated in their release documentation. Include
 the affected fast-sqlparse version, Python and platform versions, installation
 method, impact, and a minimal sanitized reproducer where possible. Include whether
