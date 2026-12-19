@@ -10,6 +10,11 @@ defines the native migration. The evidence ledger below contains multiple dated
 source/build checkpoints. Counts, routes and phrases such as "current" inside a
 checkpoint describe that checkpoint, not a fresh test of this checkout.
 
+**Stable 0.2.0:** the guarded formatter and grouping paths shipped. The
+[stable production verification](docs/releasing.md#observed-stable-production-launch--2026-12-13-utc)
+covers standard CPython 3.10–3.14 on Linux x86-64. Earlier "unreleased" entries
+describe their dated checkpoints.
+
 | Question | Read |
 | --- | --- |
 | `parsestream()` lexer continuation and lazy surrogate fallback | [Continuation and cursor routing](#parsestream-continuation-and-cursor-routing--2026-12-11) |
@@ -17,7 +22,7 @@ checkpoint describe that checkpoint, not a fresh test of this checkout.
 | Narrow formatter candidate acceptance | [Flat-SELECT candidate](#flat-select-formatter-candidate); fresh investment GO, production rollout separate |
 | What behavior is required? | [Successor deliverables](docs/sqlparse-successor-spec.md#required-deliverables), assigned milestone contract |
 | Grouping-kernel or predicate coverage | [Kernel and predicate matrix](#grouping-kernel-and-predicate-matrix) |
-| Automatic 14-pass grouping rollout | [Repaired final source](#mutable-marker-final-acceptance--2026-12-05); verified Linux CPython 3.10–3.14, control variance accepted, unreleased. Earlier records remain source-bound |
+| Automatic 14-pass grouping rollout | [Repaired final source](#mutable-marker-final-acceptance--2026-12-05); verified Linux CPython 3.10–3.14, control variance accepted. Earlier records remain source-bound |
 | Hybrid parsing and earlier candidate coverage | [Integrated hybrid parser](#integrated-hybrid-parser), [token delivery](#resumable-token-delivery), [other investigations](#earlier-parsing-and-grouping-investigations) |
 | Successor installed integration and acceptance | [Recorded checkpoints](#successor-installed-integration-and-acceptance), [stage-specific reports](docs/README.md#assessments-and-retained-evidence) |
 | Portable prerelease artifact rehearsal | [Issue #134](#portable-release-rehearsal--2026-12-06), [procedure and exact inventory](docs/releasing.md) |

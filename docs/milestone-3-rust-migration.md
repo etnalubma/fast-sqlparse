@@ -84,6 +84,10 @@ Read the contract and applicable amendments for the assigned task, then its
 relevant outcome. Dated experiments preserve their measured source/build and do
 not themselves reopen an investigation window.
 
+The guarded flat-SELECT formatter and repaired 14-pass grouping slice shipped in
+[0.2.0](https://pypi.org/project/fast-sqlparse/0.2.0/). "Unreleased" in the dated
+records refers to those checkpoints. Full Milestone 3 remains incomplete.
+
 | Task | Sections |
 | --- | --- |
 | Establish required scope and ownership | [Completion boundary](#objective-and-completion-boundary), [architecture](#architecture-and-parallel-workstreams) |

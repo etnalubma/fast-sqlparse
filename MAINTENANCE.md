@@ -49,10 +49,9 @@ Unsupported or deferred upstream surfaces remain identified in the
 extend support to them. Upstream's maintenance status does not imply that every
 sqlparse API is provided here.
 
-The initial supported release is **0.2.0rc1** on Linux x86-64 / standard CPython
-3.10–3.14. A prerelease is subject to the same best-effort investigation policy,
-but may change before a stable release. Later versions and platforms are supported
-only as stated by their release documentation and demonstrated evidence.
+The current stable release is **0.2.0** on Linux x86-64 / standard CPython
+3.10–3.14. Later versions and platforms are supported only as stated by their
+release documentation and demonstrated evidence.
 
 ## Report a bug
 
