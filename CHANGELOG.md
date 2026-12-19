@@ -2,13 +2,20 @@
 
 ## Unreleased
 
+- Update the README for stable installation and prepare improved PyPI metadata
+  for the next release.
+
+## 0.2.0 — 2026-12-13
+
+First stable release. See [PyPI](https://pypi.org/project/fast-sqlparse/0.2.0/)
+and the [full comparison with 0.2.0rc1](https://github.com/etnalubma/fast-sqlparse/compare/v0.2.0rc1...v0.2.0).
+
 - Reduce peak memory for large native `split()` calls by consuming scanner
   tokens incrementally. The public return type and semicolon handling are
   unchanged. See the [benchmark results](BENCHMARKS.md#issue-7-incremental-native-split--2026-12-08).
 - Add end-to-end compatibility tests for SQL inspector HTML rendering and
   grouping-error recovery, and for partial identifiers used by SQL shell
   completion.
-
 - Resume owned lexer continuation for `parsestream()` on the original SQL at the
   saved character offset after a yielded statement. This preserves left context
   when callers change lexer regexes between iterations; exact flattened token
@@ -17,6 +24,12 @@
   upstream and candidate output and records actual split/format candidate routes.
   Add a sanitized installed-wheel release benchmark with raw samples and wheel
   hash, covering short/batch split, first yield, full stream and complete parse.
+
+## 0.2.0rc1 — 2026-12-07
+
+First public release candidate. The following changes are also included in 0.2.0.
+See the [historical release notes](https://github.com/etnalubma/fast-sqlparse/releases/tag/v0.2.0rc1).
+
 - Repair the automatic grouping guard for in-place changes to list-valued markers
   such as `TypedLiteral.M_OPEN`, preserving owned execution for customized markers
   and native execution after restoration. The repaired final source passes the

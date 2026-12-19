@@ -257,7 +257,7 @@ maintainer-operated launch actions.
 
 ## Later stable releases
 
-Stable `0.2.0` needs a fresh six-file build from the final merged revision. Run
+Each later stable version needs a fresh six-file build from its final merged revision. Run
 the local gate, full hosted CI (including the pinned Django SQL-script check),
 Security, and the upload-free installed-artifact rehearsal on that revision.
 Review release feedback and remaining limitations. Confirm the exact environment
@@ -265,6 +265,18 @@ tag rules and obtain authorization for the stable tag before rehearsing on
 TestPyPI. Production publication is separately authorized and uses the verified
 TestPyPI bytes. Keep compatibility, platform, and performance claims tied to the
 source and artifacts actually checked.
+
+### Observed stable production launch — 2026-12-13 UTC
+
+[PyPI 0.2.0](https://pypi.org/project/fast-sqlparse/0.2.0/) corresponds to the
+existing tag `v0.2.0` at `3feaab5ffb1f2711aaacbe5af431ee39c9d3b154`.
+The [TestPyPI rehearsal](https://github.com/etnalubma/fast-sqlparse/actions/runs/49070459072)
+and [production promotion](https://github.com/etnalubma/fast-sqlparse/actions/runs/49124605896)
+succeeded on that tag. The completed production receipt records matching
+inventory and downloaded-index checks: five Linux x86-64 `manylinux_2_28`
+wheels, one per standard CPython 3.10–3.14 interpreter, and an isolated rebuild
+and install of the source distribution on Linux x86-64 with CPython 3.14. That
+verification establishes artifact and installation coverage, not performance.
 
 ### Post-RC readiness check — 2026-12-08
 
@@ -290,9 +302,10 @@ continuation fix and Django CI job. It does not satisfy the stable release gates
 
 ### Public installed-wheel benchmark
 
-For each stable release, measure the exact Linux CPython 3.12 wheel from the fresh
-release inventory. Prepare a clean environment, install the wheel and
-`sqlparse==0.6.1`, then run the benchmark from the repository checkout:
+For each stable release, download the exact Linux x86-64 CPython 3.12 wheel from
+PyPI and verify its SHA-256 against the production release receipt before
+installing it. Prepare a clean environment, install the wheel and
+`sqlparse==0.6.1`, then run the benchmark from a clean checkout of the release tag:
 
 ```bash
 BENCH_ENV=/tmp/fast-sqlparse-release-benchmark
@@ -311,12 +324,19 @@ first statement, fully consumed stream and complete parse. These are release
 observations, not a GO decision for a separate optimization investment. See the
 [benchmark protocol](../benchmarks/README.md#installed-wheel-release-benchmark)
 for row definitions. The surrogate-scan optimization experiment was inconclusive
-under its baseline-control requirement and is not in the release candidate.
+under its baseline-control requirement and is not in 0.2.0.
 
-Review the report against the release inventory and attach that sanitized JSON as a
-GitHub release asset after the stable release exists. Use the authorized release
-operator workflow; this benchmark command does not publish. Do not substitute the
-published RC wheel or a locally rebuilt wheel for the final stable wheel.
+### GitHub release checklist
+
+1. Review the sanitized benchmark JSON. Confirm its wheel filename and SHA-256
+   match the production receipt, its source revision matches the tag, and all
+   benchmark rows passed output and routing checks. Do not substitute an RC
+   wheel or a locally rebuilt wheel for the published stable wheel.
+2. After draft approval, create a GitHub draft with `gh release create --draft
+   --verify-tag`, or use the existing release if one already exists. Attach the
+   reviewed report to the draft. This is a separate action from PyPI promotion.
+3. Verify the draft notes and download the attached report to confirm its SHA-256
+   matches the reviewed local JSON. Publish the draft only after separate approval.
 
 ## Observed TestPyPI rehearsal — 2026-12-07 UTC
 

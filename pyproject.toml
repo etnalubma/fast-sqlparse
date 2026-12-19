@@ -5,19 +5,30 @@ build-backend = "maturin"
 [project]
 name = "fast-sqlparse"
 version = "0.2.0"
-description = "Rust-accelerated SQL splitting, sqlparse-compatible parsing and formatting"
+description = "Rust-powered SQL statement splitting for Python with sqlparse-compatible parsing and formatting."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
 authors = [{ name = "fast-sqlparse contributors" }]
 license = "MIT"
 license-files = ["LICENSE", "LICENSE-sqlparse"]
+keywords = [
+    "sql",
+    "sqlparse",
+    "sql-parser",
+    "sql-splitter",
+    "sql-tokenizer",
+    "sql-formatter",
+    "rust",
+    "performance",
+    "database",
+]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -35,6 +46,8 @@ Source = "https://github.com/etnalubma/fast-sqlparse"
 Documentation = "https://github.com/etnalubma/fast-sqlparse#readme"
 Issues = "https://github.com/etnalubma/fast-sqlparse/issues"
 Changelog = "https://github.com/etnalubma/fast-sqlparse/blob/master/CHANGELOG.md"
+Benchmarks = "https://github.com/etnalubma/fast-sqlparse/blob/master/BENCHMARKS.md"
+Compatibility = "https://github.com/etnalubma/fast-sqlparse/blob/master/COMPATIBILITY.md"
 
 [project.scripts]
 fast-sqlformat = "fast_sqlparse.cli:main"
