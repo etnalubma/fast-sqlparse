@@ -1,19 +1,22 @@
 # fast-sqlparse
 
-**Split large SQL scripts faster with a familiar Python API.**
+**Fast SQL statement splitting for Python, powered by Rust.**
 
-[![Python: >=3.10](https://img.shields.io/badge/Python-%3E%3D3.10-blue)](https://github.com/etnalubma/fast-sqlparse/blob/master/pyproject.toml)
+[![PyPI](https://img.shields.io/pypi/v/fast-sqlparse)](https://pypi.org/project/fast-sqlparse/)
 [![Reference: sqlparse 0.6.1](https://img.shields.io/badge/reference-sqlparse%200.6.1-blue)](https://github.com/etnalubma/fast-sqlparse/blob/master/COMPATIBILITY.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/etnalubma/fast-sqlparse/blob/master/LICENSE)
 
-`fast-sqlparse` uses Rust to split SQL scripts into statements for tools such as
-database migrations and batch SQL processing. It also provides editable token
-trees, formatting, and a command-line formatter compatible with the supported
-`sqlparse 0.6.1` APIs. It runs without upstream `sqlparse` installed.
+`fast-sqlparse` is a Python alternative to `sqlparse` for splitting large SQL
+scripts, such as database migrations. Rust scans and splits eligible inputs
+without building Python token objects for the intermediate tokens. The library
+also provides a SQL tokenizer, editable statement trees, and SQL formatting from
+Python or the command line. Parsing and formatting use a mix of Rust and the
+library's own Python implementation; upstream `sqlparse` is not a runtime dependency.
 
-**27.27× geometric-mean speedup for batch `split()`** versus `sqlparse 0.6.1`
-across 12 workloads on one Linux release build. See the
-[benchmark results](#benchmarks) for the individual workloads and measurement limits.
+**27.27× geometric-mean speedup for end-to-end batch `split()`** versus
+`sqlparse 0.6.1` across 12 workloads on one pre-0.2.0 Linux release build. This
+is a historical batch result, not a measurement of the published wheel or of
+`parse()` or `format()`. See [benchmarks](#benchmarks) for methodology and limits.
 
 [Installation](#installation) · [Quick start](#quick-start) ·
 [Benchmarks](#benchmarks) · [Compatibility](#compatibility-and-status) ·
@@ -21,27 +24,30 @@ across 12 workloads on one Linux release build. See the
 
 ## Installation
 
-Install the [0.2.0rc1 prerelease on PyPI](https://pypi.org/project/fast-sqlparse/0.2.0rc1/)
-using a prebuilt wheel for **Linux x86-64 with glibc 2.28 or newer** and
-**standard CPython 3.10–3.14**.
+Install the stable release from [PyPI](https://pypi.org/project/fast-sqlparse/):
 
 ```bash
-python -m pip install --only-binary=:all: fast-sqlparse==0.2.0rc1
+pip install fast-sqlparse
 ```
 
-The wheel needs no local Rust toolchain. For a source build, see
-[build from source](#build-from-source). The
-[release verification report](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/releasing.md#observed-production-launch--2026-12-07-utc)
-records the installed-wheel checks for all five Python versions.
+Or add it to a project managed with uv:
+
+```bash
+uv add fast-sqlparse
+```
+
+**Prebuilt wheels:** standard CPython 3.10–3.14 on Linux x86-64 with glibc 2.28
+or newer (`manylinux_2_28`). No Rust toolchain is needed for a wheel install.
+The [0.2.0 release verification](https://github.com/etnalubma/fast-sqlparse/actions/runs/49124605896)
+also rebuilt the PyPI source distribution on Linux x86-64 with CPython 3.14.
+
+**Without a matching wheel:** the installer attempts to build from the source
+distribution, which requires Rust, a system linker, and Maturin (the build
+backend). See [build from source](#build-from-source). Other platforms and
+interpreters, including macOS, Windows, musl Linux, other CPU architectures, PyPy,
+and free-threaded CPython, are outside the verified support scope.
 
 ## Quick start
-
-### Replace an existing split call
-
-Change the import from `from sqlparse import split` to
-`from fast_sqlparse import split`. The signature stays
-`split(sql, encoding=None, strip_semicolon=False)` and the result is a
-`list[str]` in statement order.
 
 ```python
 from fast_sqlparse import split
@@ -53,95 +59,6 @@ print(split(sql))
 print(split(sql, strip_semicolon=True))
 # ["SELECT 'hello; world'", "SELECT 'café'"]
 ```
-
-Pass `encoding` for byte input. If you customize the lexer, move that setup to
-`fast_sqlparse.lexer`. See the
-[migration guide](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/successor-s10-split-transition.md)
-for configuration and import changes.
-
-## Benchmarks
-
-![Horizontal bar chart of batch split speedups across six SQL families and two script sizes. Speedups range from 18.40× to 34.30×, with a 27.27× overall geometric mean.](docs/assets/split-benchmark.png)
-
-The chart compares complete public `split()` calls, including Python dispatch
-and Rust binding overhead. Each SQL family was measured at 1,000 and 10,000
-**script repetitions**. A single repetition can emit multiple statements.
-Every batch passed exact token and split output checks against `sqlparse 0.6.1`
-and used the native split route before timing.
-
-<details>
-<summary>Wall-clock means for 10,000 script repetitions</summary>
-
-| SQL family | sqlparse 0.6.1 | fast-sqlparse | Speedup |
-| --- | ---: | ---: | ---: |
-| Simple SELECTs | 1.319 s | 47.2 ms | 27.93× |
-| Joins | 3.303 s | 101.8 ms | 32.46× |
-| Nested subqueries | 3.279 s | 119.1 ms | 27.52× |
-| Comments and comment attachment | 1.915 s | 77.3 ms | 24.78× |
-| Unicode | 1.423 s | 52.1 ms | 27.35× |
-| Mixed procedural scripts | 11.939 s | 648.9 ms | 18.40× |
-
-</details>
-
-The November 11, 2026 benchmark used a release extension on an Intel Core
-i7-10875H with Linux x86-64, CPython 3.12.14, and Rust 1.99.1. All 24
-measurements emitted pyperf instability warnings under reduced sampling. The
-figures describe this local batch-splitting run. Speedups for short queries,
-parsing, and formatting require their own measurements.
-
-The benchmarked build predates the published `0.2.0rc1` wheel. The RC notes also
-document higher peak memory in a separate split comparison. The subsequent
-incremental splitter reduced median peak process memory by **27.5–50.5%** across
-three large scripts compared with its pre-change build. That improvement landed
-after the RC tag, and timing differences were inconclusive.
-
-[Full results and reproduction commands](https://github.com/etnalubma/fast-sqlparse/blob/master/BENCHMARKS.md#milestone-2-final-release-split-measurement--2026-11-11) ·
-[RC release notes](https://github.com/etnalubma/fast-sqlparse/releases/tag/v0.2.0rc1) ·
-[Later memory measurements](https://github.com/etnalubma/fast-sqlparse/blob/master/BENCHMARKS.md#issue-7-incremental-native-split--2026-12-08) ·
-[Historical raw data access](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/evidence-access.md#historical-source-reports)
-
-## Compatibility and status
-
-The behavioral reference is **`sqlparse 0.6.1`**. The recorded Linux x86-64
-acceptance builds and downstream checks provide these results.
-
-| Check | Observed result |
-| --- | --- |
-| Adapted upstream suite | 540 cases on each of CPython 3.10–3.14. On each interpreter, 537 passed, 2 were expected failures and 1 was an unexpected pass. |
-| Frozen benchmark inputs | 12/12 batches matched split output and token streams exactly, with native split routing throughout. |
-| Extended differential checks | 2,048 exact token comparisons and 4,096 exact native split comparisons. |
-| Published RC wheels | Installed API, CLI, and file-effect checks passed on all five target interpreters with no upstream dependency. |
-| Django script preparation | A post-RC source probe matched `prepare_sql_script()` output for three fixed scripts with Django 5.2.17. The probe used no database. |
-
-Ordinary Unicode strings under the default lexer use native splitting, including
-the tested comments and procedural SQL. Supported bytes and text streams,
-strings containing lone surrogates, and custom lexer configurations use the
-Python compatibility path. If you migrate code that works with tokens,
-exceptions, filters, or lexer state, update those imports together.
-`fast_sqlparse` and upstream maintain separate objects and configuration.
-
-The verified release scope is standard CPython on Linux x86-64. macOS, Windows,
-PyPy, and free-threaded CPython remain outside that scope. Concurrent lexer
-mutation and arbitrary monkeypatching are also outside the compatibility
-guarantee.
-
-[Compatibility ledger](https://github.com/etnalubma/fast-sqlparse/blob/master/COMPATIBILITY.md) ·
-[Supported APIs and extension contracts](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/sqlparse-successor-spec.md#compatibility-boundaries) ·
-[Linux acceptance report](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/successor-s15-acceptance.md) ·
-[Django probe](https://github.com/etnalubma/fast-sqlparse/blob/master/COMPATIBILITY.md#parsestream-continuation-and-cursor-routing--2026-12-11)
-
-## Usage
-
-### Available operations
-
-| API | Use |
-| --- | --- |
-| `split()` | Get an ordered list of statement strings. |
-| `parse()` | Get a tuple of grouped, editable `Statement` trees. |
-| `parsestream()` | Iterate lazily over grouped statements from a string or text stream. |
-| `format()` | Change keyword case, indentation, comments, or layout. |
-| `fast_sqlparse.lexer.tokenize()` / `Lexer` | Iterate over lexical tokens or configure lexer rules. |
-| `fast-sqlformat` / `python -m fast_sqlparse` | Format SQL from files or stdin. |
 
 ### Parse statements and format SQL
 
@@ -155,12 +72,6 @@ print(statement.get_type())
 print(fast_sqlparse.format("select id from users;", keyword_case="upper"))
 # SELECT id FROM users;
 ```
-
-See the
-[parsing and formatting implementation notes](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/milestone-3-rust-migration.md#reading-paths)
-for native routing, including guarded grouping and the narrow flat-SELECT
-formatter. The [changelog](https://github.com/etnalubma/fast-sqlparse/blob/master/CHANGELOG.md)
-tracks changes made since the published RC.
 
 ### Format SQL from the command line
 
@@ -181,6 +92,65 @@ show a working configuration pinned to an existing commit. The hook selects SQL
 files and defaults to `--in-place --reindent`. A clean installation from the
 repository hook has been verified on Linux/CPython 3.13.
 
+## Migration from sqlparse
+
+For code that only splits statements, change `from sqlparse import split` to
+`from fast_sqlparse import split`. The signature remains
+`split(sql, encoding=None, strip_semicolon=False)`, and it returns an ordered
+`list[str]`. Pass `encoding` when specifying how to decode byte input.
+
+If you work with token types, exceptions, filters, or custom lexer rules, migrate
+those imports together. The two packages can coexist but do not share classes
+or configuration. For example, configure `fast_sqlparse.lexer.Lexer`, not
+`sqlparse.lexer.Lexer`. See the
+[migration guide](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/successor-s10-split-transition.md).
+
+## Compatibility and status
+
+The behavioral reference is **`sqlparse 0.6.1`**. Compatibility covers the
+documented APIs and extension points; it is not a universal drop-in replacement.
+
+### Available operations
+
+| Surface | Implementation and scope |
+| --- | --- |
+| `split()` | Rust scanning and statement splitting for eligible Unicode strings under the default lexer. |
+| `parse()` / `parsestream()` | Hybrid: Rust token scanning and guarded grouping passes for eligible calls. Python handles statement segmentation, builds mutable trees, and runs the remaining grouping passes. `parse()` returns a tuple; `parsestream()` yields statements lazily. |
+| `format()` | Python formatting for most supported inputs and options. Rust handles a restricted flat ASCII `SELECT` grammar with `reindent=True`, `keyword_case="upper"`, and compatible defaults. |
+| `fast_sqlparse.lexer.tokenize()` | Python lexer yields `(token_type, text)` pairs. The Rust scanners used internally are not the public tokenizer. |
+| `fast_sqlparse.sql` / `fast_sqlparse.tokens` | Python-owned token classes and token types. Upstream objects are not interchangeable. |
+| Lexer customization | Configure the package's own `Lexer`; custom rules select Python scanning rather than the Rust scanner. Concurrent lexer mutation and arbitrary monkeypatching are outside the compatibility contract. |
+| `fast-sqlformat` / `python -m fast_sqlparse` | Package-specific CLI names for formatting from files or stdin. The Python CLI calls the same formatter and supports `--in-place`; it does not replace the upstream executable. |
+
+Supported byte inputs, text streams, lone surrogates, and custom lexer settings
+can use Python paths instead of native scanning or splitting. Those paths are
+implemented within `fast-sqlparse`; they do not delegate to upstream. Native
+`split()` holds the GIL and has no built-in input or work budget. Apply a caller-side
+input limit when processing untrusted SQL.
+
+[Compatibility evidence](https://github.com/etnalubma/fast-sqlparse/blob/master/COMPATIBILITY.md) ·
+[Supported APIs and extension contracts](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/sqlparse-successor-spec.md#compatibility-boundaries)
+
+## Benchmarks
+
+![Horizontal bar chart of batch split speedups across six SQL families and two script sizes. Speedups range from 18.40× to 34.30×, with a 27.27× overall geometric mean.](https://raw.githubusercontent.com/etnalubma/fast-sqlparse/v0.2.0/docs/assets/split-benchmark.png)
+
+The 2026-11-11 Linux x86-64 run (CPython 3.12.14, Intel Core i7-10875H) timed
+complete public `split()` calls, including Python dispatch and Rust binding
+overhead. These are not Rust-only microbenchmarks. Six SQL families were measured
+at 1,000 and 10,000 script repetitions; a repetition can emit multiple statements.
+All batches matched `sqlparse 0.6.1` token and split output and used the native
+split route in preflight checks. All 24 measurements emitted pyperf instability
+warnings under reduced sampling, so the ratios are not high-precision estimates.
+
+Separately, the incremental splitter shipped in 0.2.0 reduced median peak process
+memory by **27.5–50.5%** on three large scripts versus its own pre-change build,
+not versus `sqlparse`. Timing differences were inconclusive.
+
+[Full batch results and reproduction commands](https://github.com/etnalubma/fast-sqlparse/blob/master/BENCHMARKS.md#milestone-2-final-release-split-measurement--2026-11-11) ·
+[Memory comparison](https://github.com/etnalubma/fast-sqlparse/blob/master/BENCHMARKS.md#issue-7-incremental-native-split--2026-12-08) ·
+[Benchmark workflows](https://github.com/etnalubma/fast-sqlparse/blob/master/benchmarks/README.md#choose-a-workflow)
+
 ## Documentation
 
 - [Task-oriented documentation index](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/README.md): contracts, development,
@@ -200,8 +170,11 @@ repository hook has been verified on Linux/CPython 3.13.
 
 ### Build from source
 
-Install Git and the Rust toolchain through [rustup](https://rustup.rs/), then build
-the extension via Maturin.
+Install Git, a system linker (for example, the C toolchain on Linux), and Rust
+through [rustup](https://rustup.rs/). For the PyPI source distribution, use
+`python -m pip install --no-binary fast-sqlparse fast-sqlparse`. To build from a
+checkout, use the steps below; pip installs the Maturin build backend in an
+isolated build environment.
 
 ```bash
 git clone https://github.com/etnalubma/fast-sqlparse.git
@@ -261,10 +234,6 @@ See the [contributor guide](https://github.com/etnalubma/fast-sqlparse/blob/mast
 for Orca worktree setup and cleanup, and
 [repository safeguards](https://github.com/etnalubma/fast-sqlparse/blob/master/docs/repository-safeguards.md)
 for CI, local security hooks, dependency audits, and release checks.
-
-## Architecture
-
-The Python boundary preserves reference input handling and dispatches ordinary UTF-8-representable strings under the default lexer to the private PyO3 extension. Rust scans lexical spans and splits statements without creating Python token objects. The owned Python implementation provides compatibility fallback for non-string inputs, lone surrogates, and custom lexer configurations; SQL content does not define routing eligibility. The current native split call retains the GIL.
 
 ## Maintenance and reporting
 

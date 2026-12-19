@@ -9,17 +9,22 @@ original qualifications; "current" and "pending" in older sections refer to thos
 checkpoints. Use [harness workflows](benchmarks/README.md#choose-a-workflow) for a
 new measurement, and the assigned contract for its acceptance gate.
 
+The guarded grouping and formatter paths shipped in 0.2.0. Earlier "unreleased"
+notes describe their dated builds. The 27.27× batch split result below predates
+the stable wheel and does not measure it.
+
 | Question | Record |
 | --- | --- |
+| Published 0.2.0 wheel: short and batch split, first yield, full stream, and complete parse | [Stable wheel observation](#published-020-wheel-observation--2026-12-14) |
 | First-statement scan experiment and compact release-wheel benchmark driver | [Local CPython 3.12 candidate, 2026-12-11](#local-cpython-312-candidate-benchmark-and-scan-experiment--2026-12-11); wheel is not a published release artifact |
 | Native split peak RSS before and after incremental token delivery | [Issue #7](#issue-7-incremental-native-split--2026-12-08) |
 | Shared token pipeline investigation | [Issue #113, 2026-11-25 UTC](#issue-113-shared-token-pipeline--2026-11-25-utc) |
-| Final guarded formatter acceptance | [Final-source outcome, 2026-11-25](#final-guarded-formatter-outcome--2026-11-25); narrow final-source timing/RSS and installed gates passed, unreleased |
+| Final guarded formatter acceptance | [Final-source outcome, 2026-11-25](#final-guarded-formatter-outcome--2026-11-25); narrow final-source timing/RSS and installed gates passed |
 | Earlier narrow formatter investment GO | [Isolated formatter, 2026-11-25](#isolated-formatter-investment-go--2026-11-25); prototype-specific decision |
 | Final guarded formatter measurement preparation | [Final-source protocol, 2026-11-25](#final-guarded-formatter-protocol--2026-11-25); pre-capture checkpoint |
 | Issue #130 control-drift diagnosis | [Protocol-v1 partial capture, 2026-12-02](#issue-130-control-drift-diagnostic--2026-12-02); allocation incomplete, not an outcome |
 | M3 kernel/formatting timing outcome | [Controlled timing, 2026-11-18](#controlled-timing-and-14-pass-kernel--2026-11-18) |
-| Final 14-pass grouping acceptance | [Mutable-marker final source, 2026-12-05](#mutable-marker-final-source--2026-12-05); numerical/RSS gates pass with ADR 0005 control variance accepted, unreleased. Earlier results remain source-bound |
+| Final 14-pass grouping acceptance | [Mutable-marker final source, 2026-12-05](#mutable-marker-final-source--2026-12-05); numerical/RSS gates pass with ADR 0005 control variance accepted. Earlier results remain source-bound |
 | Integrated M3 outcome and active hybrid parser evidence | [Follow-through, 2026-11-17](#milestone-3-integrated-follow-through--2026-11-17), [A token delivery](#milestone-3-a-resumable-native-token-delivery--2026-11-17) |
 | Accepted Milestone 2 split speedup | [Final release measurement, 2026-11-11](#milestone-2-final-release-split-measurement--2026-11-11) |
 | Rust complexity refactor measurements | [Refactor, 2026-11-16](#rust-complexity-refactor--2026-11-16) |
@@ -37,6 +42,30 @@ their recorded source/build boundaries; relocation establishes no new acceptance
 Archive links below lead to the [restricted-evidence scope](docs/evidence-access.md),
 not the underlying captures. Historical measurements and their qualifications are
 unchanged; private locators remain part of the separate sanitization plan.
+
+## Published 0.2.0 wheel observation — 2026-12-14
+
+The [release harness](benchmarks/README.md#installed-wheel-release-benchmark) ran
+from clean tag `v0.2.0` against the published `manylinux_2_28` x86-64 CPython
+3.12 wheel. The downloaded bytes matched the PyPI digest and production receipt
+(`35758c8d02d80070dcaf339d4bffcae794dee581c6d64bab6619336df04ce99c`).
+All five workloads matched `sqlparse 0.6.1`; the two split workloads routed
+natively, and the three parsing workloads used the hybrid route with native
+scanning. These are public-call medians on one Linux x86-64 host (Intel Core
+i7-10875H, CPython 3.12.14), with two warmups and seven samples per operation
+and implementation.
+
+| Workload | sqlparse 0.6.1 | fast-sqlparse 0.2.0 |
+| --- | ---: | ---: |
+| Short `split()` (`SELECT 1;`) | 33.4 µs | 24.4 µs |
+| Batch `split()` (100 repeated SELECT lines) | 3.76 ms | 0.190 ms |
+| First `parsestream()` yield (100,000 characters) | 0.198 ms | 5.32 ms |
+| Fully consumed `parsestream()` (same input) | 1.21 s | 1.65 s |
+| Complete `parse()` (same input) | 1.23 s | 1.65 s |
+
+This small workload set does not repeat the historical 12-batch benchmark or
+measure formatting. The raw samples and provenance are in the sanitized JSON
+prepared for the [GitHub release checklist](docs/releasing.md#github-release-checklist).
 
 ## Local CPython 3.12 candidate benchmark and scan experiment — 2026-12-11
 
