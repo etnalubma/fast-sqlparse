@@ -102,7 +102,7 @@ exclude = [
 ]
 
 [dependency-groups]
-dev = ["maturin>=1.7,<2", "pytest>=8", "pytest-xdist>=3", "pyperf>=2.7", "ruff>=0.8", "sqlparse==0.6.1"]
+dev = ["maturin>=1.7,<2", "pytest>=8", "pytest-xdist>=3.9.0", "pyperf>=2.7", "ruff>=0.17.8", "sqlparse==0.6.1"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
